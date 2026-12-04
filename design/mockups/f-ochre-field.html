@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction F: Ochre field</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{--ochre:#F2B632;--ink:#111111;--white:#FFFFFF;--soft:#FFE7A6;--alarm:#C8321B}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--ochre);color:var(--ink);font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 34px 50px}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:4px solid var(--ink)}
+  .top b{font-size:18px;font-weight:800}
+  .tag{font-size:12px;border:2px solid var(--ink);padding:2px 9px}
+  .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;padding:30px 0 26px;border-bottom:4px solid var(--ink);align-items:end}
+  .hero h1{font-weight:800;font-size:clamp(48px,6.4vw,92px);line-height:.95;letter-spacing:-.035em}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:4px solid var(--ink);background:var(--soft)}
+  .trio div{padding:12px 14px;border-left:4px solid var(--ink)}.trio div:first-child{border-left:0}
+  .trio b{display:block;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}
+  .trio span{font-size:13.5px}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-bottom:4px solid var(--ink)}
+  .cell{padding:22px 0 26px}
+  .cell+.cell{border-left:4px solid var(--ink);padding-left:30px}
+  .cell:first-child{padding-right:30px}
+  h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+  .sub{font-size:14px;max-width:62ch;margin-bottom:14px}
+  /* latency bars */
+  .lat{display:grid;grid-template-columns:120px 1fr 120px;gap:10px 14px;align-items:center}
+  .lat .n{font-weight:700}
+  .tr{position:relative;height:30px;background:rgba(17,17,17,.12)}
+  .tr .med{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+  .tr .slow{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px);opacity:.7}
+  .tr .tg{position:absolute;top:-5px;bottom:-5px;border-left:4px solid var(--white)}
+  .lat .v{font-size:13.5px;text-align:right}
+  .lat .v b{font-size:17px}
+  .over{color:var(--alarm);font-weight:800}
+  .lat .v.bad b{background:var(--ink);color:var(--ochre);padding:0 5px}
+  .key{display:flex;gap:18px;font-size:13px;margin-top:12px;flex-wrap:wrap}
+  .key i{display:inline-block;width:22px;height:11px;margin-right:6px;vertical-align:0}
+  /* panels */
+  .panel{background:var(--white);border:4px solid var(--ink)}
+  table{width:100%;border-collapse:collapse}
+  td,th{padding:9px 12px;border-top:2px solid var(--ink);text-align:left;vertical-align:middle}
+  th{border-top:0;font-size:13px;font-weight:700;background:var(--soft)}
+  tr:first-child th,tr:first-child td{border-top:0}
+  .r{text-align:right}
+  .st{font-weight:800}
+  .st.hand{color:var(--alarm)}
+  .live{background:var(--ink);color:var(--ochre);padding:1px 8px;font-weight:800;font-size:13px}
+  button{font:800 13.5px "Bricolage Grotesque";border:3px solid var(--ink);padding:5px 13px;background:var(--white);color:var(--ink);cursor:pointer;border-radius:0}
+  button.yes{background:var(--ink);color:var(--ochre)}
+  button:focus-visible{outline:4px solid var(--alarm);outline-offset:2px}
+  .lower{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding-top:24px}
+  /* credits */
+  .cr{margin:0 0 16px}.cr .t{display:flex;justify-content:space-between;margin-bottom:5px;font-weight:600}
+  .blocks{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+  .blocks i{height:18px;background:rgba(17,17,17,.12)}
+  .blocks i.f{background:var(--ink)}
+  .blocks i.w{background:repeating-linear-gradient(135deg,var(--alarm) 0 3px,var(--ink) 3px 6px)}
+  .blocks i.m{box-shadow:inset 3px 0 0 var(--white)}
+  @media (max-width:1000px){.hero,.grid,.lower{grid-template-columns:1fr}.cell+.cell{border-left:0;padding-left:0;border-top:4px solid var(--ink)}.cell:first-child{padding-right:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>Lumen Mobile support desk</b><span class="tag">Layout mockup. All values are placeholders.</span></div>
+
+  <div class="hero">
+    <h1>9 of 12 calls resolved without a human.</h1>
+    <div class="trio">
+      <div><b>12</b><span>calls</span></div>
+      <div><b>3</b><span>handoffs</span></div>
+      <div><b>2</b><span>plan requests waiting</span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="cell">
+      <h2>Latency per component</h2>
+      <p class="sub">Solid bar is the median. Hatched bar reaches the slowest call. The white line is the target.</p>
+      <div class="lat" role="img" aria-label="Median and slowest latency per component against targets">
+        <span class="n">Speech to text</span><div class="tr"><i class="slow" style="width:31%"></i><i class="med" style="width:15.5%"></i><i class="tg" style="left:25%"></i></div><span class="v"><b>0.31 s</b><br>slowest 0.62 s</span>
+        <span class="n">Model</span><div class="tr"><i class="slow" style="width:47.5%"></i><i class="med" style="width:21%"></i><i class="tg" style="left:25%"></i></div><span class="v"><b>0.42 s</b><br>slowest <span class="over">0.95 s</span></span>
+        <span class="n">Tools</span><div class="tr"><i class="slow" style="width:10.5%"></i><i class="med" style="width:4%"></i><i class="tg" style="left:15%"></i></div><span class="v"><b>80 ms</b><br>slowest 210 ms</span>
+        <span class="n">Voice</span><div class="tr"><i class="slow" style="width:25.5%"></i><i class="med" style="width:12%"></i><i class="tg" style="left:15%"></i></div><span class="v"><b>0.24 s</b><br>slowest <span class="over">0.51 s</span></span>
+        <span class="n"><b>End to end</b></span><div class="tr"><i class="slow" style="width:95%"></i><i class="med" style="width:54%"></i><i class="tg" style="left:50%"></i></div><span class="v bad"><b>1.08 s</b><br>slowest 1.90 s</span>
+      </div>
+      <div class="key"><span><i style="background:var(--ink)"></i>Median</span><span><i style="background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px)"></i>Slowest</span><span><i style="background:var(--white);border:2px solid var(--ink)"></i>Target. Scale runs 0 to 2 s.</span></div>
+    </section>
+
+    <section class="cell">
+      <h2>Live call feed</h2>
+      <p class="sub">Newest first.</p>
+      <div class="panel"><table>
+        <tr><th>Time</th><th>Caller and topic</th><th>Status</th></tr>
+        <tr><td>02:14</td><td>Priya Nair, plan change</td><td><span class="live">Live</span></td></tr>
+        <tr><td>18:31</td><td>Rahul Menon, bill question</td><td class="st">Resolved</td></tr>
+        <tr><td>18:12</td><td>Not verified, asked for a human</td><td class="st hand">Handoff</td></tr>
+        <tr><td>17:48</td><td>Priya Nair, outage in Riverside</td><td class="st">Ticket T-00001</td></tr>
+        <tr><td>17:20</td><td>Tenzin Wangchuk, plan and renewal</td><td class="st">Resolved</td></tr>
+      </table></div>
+    </section>
+  </div>
+
+  <div class="lower">
+    <section>
+      <h2>Plan change requests</h2>
+      <p class="sub">The agent only records these. You decide.</p>
+      <div class="panel"><table>
+        <tr><td>Priya Nair<br><small>Lumen Plus 50GB to 5G Unlimited</small></td><td class="r"><button class="yes">Approve</button> <button>Reject</button></td></tr>
+        <tr><td>Meera Iyer<br><small>Lumen Plus 50GB to Lumen Family Share</small></td><td class="r"><button class="yes">Approve</button> <button>Reject</button></td></tr>
+      </table></div>
+      <h2 style="margin-top:22px">Cost and tests</h2>
+      <p>$0.09 per call and $0.018 per minute, both estimates. 14 of 17 test lines pass.</p>
+    </section>
+
+    <section>
+      <h2>Credits used this month</h2>
+      <p class="sub">Each block is 5%. Hatched red blocks are past the 70% warning.</p>
+      <div class="cr"><div class="t"><span>LiveKit Inference, $1.80 of $2.50</span><span class="over">72%</span></div><div class="blocks" aria-label="72 percent used"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cr"><div class="t"><span>OpenRouter, $0.60 of $5 limit</span><span>12%</span></div><div class="blocks"><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cr"><div class="t"><span>Agent minutes, 31 of 1,000</span><span>3%</span></div><div class="blocks"><i class="f" style="opacity:.5"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="cr"><div class="t"><span>Web call minutes, 62 of 5,000</span><span>1%</span></div><div class="blocks"><i class="f" style="opacity:.25"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

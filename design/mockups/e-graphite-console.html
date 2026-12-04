@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction E: Graphite console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#111214;--panel:#181A1D;--panel2:#1E2024;--line:#2A2D33;--text:#E7E8EA;--muted:#8A8F98;
+    --stt:#7FA6C9;--model:#E39B5B;--tools:#9DBB8B;--voice:#D8C89A;--wait:#59606A;--alarm:#E5604D;--ok:#9DBB8B}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+  .bar{display:flex;align-items:center;gap:30px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .bar h1{font-size:15px;font-weight:800;margin-right:8px}
+  .kv b{font-size:22px;font-weight:700;margin-right:6px}.kv span{color:var(--muted);font-size:13px}
+  .tag{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:4px}
+  .layout{display:grid;grid-template-columns:300px 1fr 360px;min-height:calc(100vh - 62px);max-width:1600px;margin:0 auto}
+  .col{padding:18px 20px;border-right:1px solid var(--line)}.col:last-child{border-right:0}
+  h2{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:10px}
+  .feed{list-style:none;padding:0}
+  .feed li{padding:10px 12px;margin:0 -12px;border-radius:8px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;cursor:pointer}
+  .feed li.sel{background:var(--panel2);box-shadow:inset 3px 0 0 var(--voice)}
+  .feed li small{color:var(--muted);font-size:12.5px;grid-column:1}
+  .feed time{color:var(--muted);font-size:13px;grid-row:1;grid-column:2}
+  .st{font-weight:700;font-size:12px}
+  .st.live{color:var(--voice)}.st.hand{color:var(--alarm)}.st.ok{color:var(--ok)}
+  .feed li:focus-visible{outline:2px solid var(--stt)}
+  .detail h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+  .meta{color:var(--muted);margin:2px 0 16px}
+  .tx{margin:0 0 18px;max-width:64ch}
+  .tx p{margin:4px 0;display:grid;grid-template-columns:62px 1fr}.tx .who{color:var(--muted);font-size:12.5px}
+  .wfwrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px 10px}
+  .wfrow{display:grid;grid-template-columns:70px 1fr 58px;align-items:center;gap:10px;height:42px}
+  .wfrow .t{color:var(--muted);font-size:13px}
+  .wtrack{position:relative;height:100%;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+  .wtrack::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--alarm)}
+  .wtrack span{position:absolute;top:11px;height:20px;border-radius:2px}
+  .wfrow .tot{text-align:right;font-weight:700}.tot.bad{color:var(--alarm)}
+  .axis{display:grid;grid-template-columns:70px 1fr 58px;gap:10px;color:var(--muted);font-size:12px;margin-top:2px}
+  .axis div{position:relative;height:16px}.axis div i{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+  .axis div i:first-child{transform:none}.axis div i:last-child{transform:translateX(-100%)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin:10px 0 18px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{color:var(--muted);font-weight:600;text-align:left;padding:6px 6px 6px 0;font-size:12.5px}
+  td{padding:7px 6px 7px 0;border-top:1px solid var(--line)}
+  .r{text-align:right}th.r{text-align:right}
+  .over{color:var(--alarm);font-weight:700}
+  .side section{margin-bottom:26px}
+  .req{padding:10px 0;border-top:1px solid var(--line)}.req:first-of-type{border-top:0}
+  .req small{display:block;color:var(--muted)}
+  .req .row{display:flex;gap:8px;margin-top:8px}
+  button{font:700 13px Manrope;border-radius:6px;padding:6px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer}
+  button.yes{background:var(--ok);border-color:var(--ok);color:#12210F}
+  button:focus-visible{outline:2px solid var(--stt);outline-offset:2px}
+  .cred{margin:11px 0}.cred .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+  .m{position:relative;height:8px;background:var(--panel2);border-radius:4px}
+  .m i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--stt)}
+  .m i.warn{background:var(--alarm)} .m em{position:absolute;top:-3px;bottom:-3px;left:70%;border-left:2px solid var(--text)}
+  @media (max-width:1100px){.layout{grid-template-columns:1fr}.col{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Lumen Mobile support desk</h1>
+  <div class="kv"><b>12</b><span>calls</span></div>
+  <div class="kv"><b>9</b><span>resolved without a human</span></div>
+  <div class="kv"><b>3</b><span>handoffs</span></div>
+  <div class="kv"><b>$0.09</b><span>per call, estimate</span></div>
+  <div class="kv"><b>$0.018</b><span>per minute, estimate</span></div>
+  <span class="tag">Layout mockup. All values are placeholders.</span>
+</div>
+<div class="layout">
+  <div class="col">
+    <h2>Live call feed</h2>
+    <ul class="feed">
+      <li class="sel" tabindex="0"><span>Priya Nair</span><time>02:14</time><small>Plan change</small><span class="st live" style="grid-column:2">Live</span></li>
+      <li tabindex="0"><span>Rahul Menon</span><time>18:31</time><small>Bill question</small><span class="st ok" style="grid-column:2">Resolved</span></li>
+      <li tabindex="0"><span>Not verified</span><time>18:12</time><small>Asked for a human</small><span class="st hand" style="grid-column:2">Handoff</span></li>
+      <li tabindex="0"><span>Priya Nair</span><time>17:48</time><small>Outage in Riverside, ticket T-00001</small><span class="st ok" style="grid-column:2">Ticket</span></li>
+      <li tabindex="0"><span>Tenzin Wangchuk</span><time>17:20</time><small>Plan and renewal</small><span class="st ok" style="grid-column:2">Resolved</span></li>
+    </ul>
+  </div>
+
+  <div class="col detail">
+    <h3>Priya Nair, plan change</h3>
+    <p class="meta">Live for 02:14. Verified. Lumen Plus 50GB, Riverside.</p>
+    <div class="tx">
+      <p><span class="who">Caller</span>I want to move to the 5G unlimited plan.</p>
+      <p><span class="who">Agent</span>That is a change from Lumen Plus 50GB to 5G Unlimited at 999 rupees a month. Shall I go ahead?</p>
+      <p><span class="who">Caller</span>Yes, please go ahead.</p>
+      <p><span class="who">Agent</span>I've recorded a request. A manager will review it. It is not applied yet.</p>
+    </div>
+    <h2>Time per turn</h2>
+    <div class="wfwrap" role="img" aria-label="Three turns: 1.15, 0.92 and 1.53 seconds against a 1 second target">
+      <div class="wfrow"><span class="t">Turn 1</span><div class="wtrack">
+        <span style="left:0;width:9%;background:var(--wait)"></span><span style="left:9%;width:14%;background:var(--stt)"></span><span style="left:23%;width:20%;background:var(--model)"></span><span style="left:43%;width:3.5%;background:var(--tools)"></span><span style="left:46.5%;width:11%;background:var(--voice)"></span></div><span class="tot bad">1.15 s</span></div>
+      <div class="wfrow"><span class="t">Turn 2</span><div class="wtrack">
+        <span style="left:0;width:6%;background:var(--wait)"></span><span style="left:6%;width:11%;background:var(--stt)"></span><span style="left:17%;width:15.5%;background:var(--model)"></span><span style="left:32.5%;width:4%;background:var(--tools)"></span><span style="left:36.5%;width:9.5%;background:var(--voice)"></span></div><span class="tot">0.92 s</span></div>
+      <div class="wfrow"><span class="t">Turn 3</span><div class="wtrack">
+        <span style="left:0;width:10%;background:var(--wait)"></span><span style="left:10%;width:17%;background:var(--stt)"></span><span style="left:27%;width:35.5%;background:var(--model)"></span><span style="left:62.5%;width:14%;background:var(--voice)"></span></div><span class="tot bad">1.53 s</span></div>
+      <div class="axis"><span></span><div><i style="left:0">0</i><i style="left:25%">0.5 s</i><i style="left:50%;color:var(--alarm)">1 s target</i><i style="left:75%">1.5 s</i><i style="left:100%">2.0 s</i></div><span></span></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--wait)"></i>Waiting for caller</span><span><i style="background:var(--stt)"></i>Speech to text</span><span><i style="background:var(--model)"></i>Model</span><span><i style="background:var(--tools)"></i>Tools</span><span><i style="background:var(--voice)"></i>Voice</span></div>
+
+    <h2>Latency per component, all calls</h2>
+    <table>
+      <tr><th>Component</th><th class="r">Median</th><th class="r">Slowest</th><th class="r">Target</th></tr>
+      <tr><td>Speech to text</td><td class="r">0.31 s</td><td class="r">0.62 s</td><td class="r">under 0.5 s</td></tr>
+      <tr><td>Model</td><td class="r">0.42 s</td><td class="r over">0.95 s</td><td class="r">under 0.5 s</td></tr>
+      <tr><td>Tools</td><td class="r">80 ms</td><td class="r">210 ms</td><td class="r">under 300 ms</td></tr>
+      <tr><td>Voice</td><td class="r">0.24 s</td><td class="r over">0.51 s</td><td class="r">under 0.3 s</td></tr>
+      <tr><td>End to end</td><td class="r over">1.08 s</td><td class="r over">1.90 s</td><td class="r">under 1 s</td></tr>
+    </table>
+  </div>
+
+  <div class="col side">
+    <section>
+      <h2>Plan change requests</h2>
+      <div class="req">Priya Nair<small>Lumen Plus 50GB to 5G Unlimited</small><div class="row"><button class="yes">Approve</button><button>Reject</button></div></div>
+      <div class="req">Meera Iyer<small>Lumen Plus 50GB to Lumen Family Share</small><div class="row"><button class="yes">Approve</button><button>Reject</button></div></div>
+    </section>
+    <section>
+      <h2>Credits used this month</h2>
+      <div class="cred"><div class="t"><span>LiveKit Inference, $1.80 of $2.50</span><b class="over">72%</b></div><div class="m"><i class="warn" style="width:72%"></i><em></em></div></div>
+      <div class="cred"><div class="t"><span>OpenRouter, $0.60 of $5 limit</span><b>12%</b></div><div class="m"><i style="width:12%"></i><em></em></div></div>
+      <div class="cred"><div class="t"><span>Agent minutes, 31 of 1,000</span><b>3%</b></div><div class="m"><i style="width:3%"></i><em></em></div></div>
+      <div class="cred"><div class="t"><span>Web call minutes, 62 of 5,000</span><b>1%</b></div><div class="m"><i style="width:1%"></i><em></em></div></div>
+    </section>
+    <section>
+      <h2>Test lines</h2>
+      <table><tr><td>Passing</td><td class="r">14 of 17</td></tr><tr><td>Failing</td><td class="r over">Lines 9, 10, 11</td></tr></table>
+    </section>
+  </div>
+</div>
+</body>
+</html>

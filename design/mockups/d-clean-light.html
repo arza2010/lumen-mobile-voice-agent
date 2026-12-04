@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction D: Clean light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F6F6F3;--surface:#FFFFFF;--ink:#17181C;--muted:#6A6D75;--line:#E4E4DF;
+    --lagoon:#0E7C86;--lagoon-bg:#DDF0F1;--marigold:#E5A33B;--brick:#C2412D;--brick-bg:#FBE6E1;--moss:#4C8A52}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+  .shell{display:grid;grid-template-columns:230px 1fr;max-width:1440px;margin:0 auto;min-height:100vh}
+  nav{padding:26px 22px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+  nav .brand{font-family:"Instrument Serif",serif;font-size:26px;line-height:1.05;margin-bottom:26px}
+  nav .brand small{display:block;font-family:"Instrument Sans";font-size:13px;color:var(--muted);margin-top:4px}
+  nav a{display:block;padding:7px 10px;margin:1px -10px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
+  nav a.on{background:var(--lagoon-bg);color:#07555C}
+  nav a:focus-visible{outline:3px solid var(--lagoon);outline-offset:1px}
+  nav .count{float:right;color:var(--muted);font-weight:400}
+  main{padding:26px 38px 60px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+  h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;letter-spacing:-.01em}
+  .tag{font-size:12px;color:var(--muted);border:1px dashed #B9B9B2;padding:3px 9px;border-radius:99px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+  .stat{padding:16px 20px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}
+  .stat b{display:block;font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .stat span{color:var(--muted);font-size:13px}
+  .stat em{font-style:normal;font-size:12px;color:var(--muted);display:block}
+  section{margin-top:30px}
+  h2{font-size:17px;font-weight:600;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13.5px;margin-bottom:12px;max-width:70ch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 20px 14px}
+  table{width:100%;border-collapse:collapse}
+  th{font-weight:500;color:var(--muted);font-size:13px;text-align:left;padding:12px 8px 8px 0;border-bottom:1px solid var(--line)}
+  td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;padding-right:0} th.num{text-align:right}
+  /* latency range bars */
+  .range{position:relative;height:10px;background:#EFEFEA;border-radius:5px;min-width:260px}
+  .range .fill{position:absolute;top:0;bottom:0;left:0;border-radius:5px;background:var(--lagoon)}
+  .range .slow{position:absolute;top:-3px;width:3px;height:16px;background:var(--ink);border-radius:2px}
+  .range .tgt{position:absolute;top:-6px;height:22px;border-left:2px dashed var(--brick)}
+  .over{color:var(--brick);font-weight:600}
+  .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600}
+  .chip.live{background:var(--lagoon-bg);color:#07555C}.chip.ok{background:#E8EFE6;color:#355B39}.chip.hand{background:var(--brick-bg);color:#8E2A1A}.chip.t{background:#F4EBD7;color:#75531A}
+  .two{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+  button{font:600 13.5px "Instrument Sans";border-radius:8px;padding:6px 13px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+  button.yes{background:var(--ink);color:#fff}
+  button:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
+  .pbar{height:8px;background:#EFEFEA;border-radius:4px;position:relative;min-width:150px}
+  .pbar i{position:absolute;inset:0 auto 0 0;background:var(--lagoon);border-radius:4px}
+  .pbar i.warn{background:var(--brick)}
+  .pbar em{position:absolute;top:-3px;bottom:-3px;left:70%;border-left:2px solid var(--ink)}
+  .warnrow td{background:var(--brick-bg)}
+  @media (max-width:1000px){.shell{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Sections">
+  <div class="brand">Lumen Mobile<small>Support desk</small></div>
+  <a class="on" href="#overview">Overview</a>
+  <a href="#calls">Live calls <span class="count">1</span></a>
+  <a href="#requests">Plan requests <span class="count">2</span></a>
+  <a href="#tickets">Outage tickets <span class="count">1</span></a>
+  <a href="#latency">Latency</a>
+  <a href="#cost">Cost</a>
+  <a href="#tests">Test lines</a>
+  <a href="#credits">Credits and usage</a>
+</nav>
+<main>
+  <div class="top"><h1>Overview</h1><span class="tag">Layout mockup. All values are placeholders.</span></div>
+
+  <div class="stats" id="overview">
+    <div class="stat"><b>12</b><span>Calls</span></div>
+    <div class="stat"><b>9</b><span>Resolved without a human</span><em>75% of calls</em></div>
+    <div class="stat"><b>3</b><span>Handoffs</span></div>
+    <div class="stat"><b>$0.09</b><span>Cost per call</span><em>estimate</em></div>
+    <div class="stat"><b>$0.018</b><span>Cost per minute</span><em>estimate</em></div>
+  </div>
+
+  <section id="latency">
+    <h2>Latency per component</h2>
+    <p class="sub">Bar is the median. The black mark is the slowest call. The dashed red line is the target.</p>
+    <div class="card"><table>
+      <tr><th>Component</th><th>Median and slowest</th><th class="num">Median</th><th class="num">Slowest</th><th class="num">Target</th></tr>
+      <tr><td>Speech to text</td><td><div class="range"><i class="fill" style="width:15.5%"></i><i class="slow" style="left:31%"></i><i class="tgt" style="left:25%"></i></div></td><td class="num">0.31 s</td><td class="num">0.62 s</td><td class="num">under 0.5 s</td></tr>
+      <tr><td>Model</td><td><div class="range"><i class="fill" style="width:21%"></i><i class="slow" style="left:47.5%"></i><i class="tgt" style="left:25%"></i></div></td><td class="num">0.42 s</td><td class="num over">0.95 s</td><td class="num">under 0.5 s</td></tr>
+      <tr><td>Tools</td><td><div class="range"><i class="fill" style="width:4%"></i><i class="slow" style="left:10.5%"></i><i class="tgt" style="left:15%"></i></div></td><td class="num">80 ms</td><td class="num">210 ms</td><td class="num">under 300 ms</td></tr>
+      <tr><td>Voice</td><td><div class="range"><i class="fill" style="width:12%"></i><i class="slow" style="left:25.5%"></i><i class="tgt" style="left:15%"></i></div></td><td class="num">0.24 s</td><td class="num over">0.51 s</td><td class="num">under 0.3 s</td></tr>
+      <tr><td><b>End to end</b></td><td><div class="range"><i class="fill" style="width:54%;background:var(--brick)"></i><i class="slow" style="left:95%"></i><i class="tgt" style="left:50%"></i></div></td><td class="num over">1.08 s</td><td class="num over">1.90 s</td><td class="num">under 1 s</td></tr>
+    </table></div>
+  </section>
+
+  <div class="two">
+    <section id="calls">
+      <h2>Live call feed</h2>
+      <p class="sub">Newest first. Updates as calls happen.</p>
+      <div class="card"><table>
+        <tr><th>Time</th><th>Caller and topic</th><th>Status</th></tr>
+        <tr><td>02:14</td><td>Priya Nair, plan change</td><td><span class="chip live">Live</span></td></tr>
+        <tr><td>18:31</td><td>Rahul Menon, bill question</td><td><span class="chip ok">Resolved</span></td></tr>
+        <tr><td>18:12</td><td>Not verified, asked for a human</td><td><span class="chip hand">Handoff</span></td></tr>
+        <tr><td>17:48</td><td>Priya Nair, outage in Riverside</td><td><span class="chip t">Ticket T-00001</span></td></tr>
+        <tr><td>17:20</td><td>Tenzin Wangchuk, plan and renewal</td><td><span class="chip ok">Resolved</span></td></tr>
+      </table></div>
+    </section>
+
+    <section id="requests">
+      <h2>Plan change requests</h2>
+      <p class="sub">The agent only records these. You decide.</p>
+      <div class="card"><table>
+        <tr><th>Caller and change</th><th></th></tr>
+        <tr><td>Priya Nair<br><span style="color:var(--muted);font-size:13px">Lumen Plus 50GB to 5G Unlimited</span></td><td class="num"><button class="yes">Approve</button> <button>Reject</button></td></tr>
+        <tr><td>Meera Iyer<br><span style="color:var(--muted);font-size:13px">Lumen Plus 50GB to Lumen Family Share</span></td><td class="num"><button class="yes">Approve</button> <button>Reject</button></td></tr>
+      </table></div>
+    </section>
+  </div>
+
+  <section id="credits">
+    <h2>Credits and usage this month</h2>
+    <p class="sub">The black mark is the 70% warning line. Values are estimates unless the provider reports them.</p>
+    <div class="card"><table>
+      <tr><th>Service</th><th>Used</th><th class="num">Amount</th><th class="num">Remaining</th></tr>
+      <tr class="warnrow"><td>LiveKit Inference</td><td><div class="pbar"><i class="warn" style="width:72%"></i><em></em></div></td><td class="num">$1.80 of $2.50</td><td class="num over">$0.70, over 70% used</td></tr>
+      <tr><td>OpenRouter (your key)</td><td><div class="pbar"><i style="width:12%"></i><em></em></div></td><td class="num">$0.60 of $5 limit</td><td class="num">$4.40</td></tr>
+      <tr><td>Agent minutes</td><td><div class="pbar"><i style="width:3%"></i><em></em></div></td><td class="num">31 of 1,000</td><td class="num">969</td></tr>
+      <tr><td>Web call minutes</td><td><div class="pbar"><i style="width:1%"></i><em></em></div></td><td class="num">62 of 5,000</td><td class="num">4,938</td></tr>
+    </table></div>
+  </section>
+</main>
+</div>
+</body>
+</html>
