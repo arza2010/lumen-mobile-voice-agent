@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction F2: Ochre infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{--ochre:#F2B632;--ink:#111;--white:#fff;--soft:#FFE7A6;--alarm:#C8321B}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--ochre);color:var(--ink);font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 34px 56px}
+  .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:4px solid var(--ink);gap:16px;flex-wrap:wrap}
+  .top b{font-size:18px;font-weight:800}
+  .hint{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+  .hint .ic{font-size:20px}
+  .tag{font-size:12px;border:2px solid var(--ink);padding:2px 9px}
+  h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  h2 .ic{font-size:26px}
+  .sub{font-size:14px;max-width:64ch;margin-bottom:14px}
+  section{padding:24px 0 28px;border-bottom:4px solid var(--ink)}
+  /* shared clickable look */
+  .hit{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0}
+  .hit:focus-visible{outline:4px solid var(--alarm);outline-offset:3px}
+  .readout{margin-top:14px;background:var(--white);border:4px solid var(--ink);padding:12px 16px;min-height:74px;font-size:14.5px;max-width:78ch}
+  .readout b{font-weight:800}
+  .readout pre{font:inherit;white-space:pre-wrap;margin-top:6px;border-left:4px solid var(--ink);padding-left:10px}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+  .hero h1{font-weight:800;font-size:clamp(44px,5.6vw,84px);line-height:.95;letter-spacing:-.035em}
+  .unit{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .tile{aspect-ratio:1;border:4px solid var(--ink);display:grid;place-items:center;font-size:34px;position:relative;transition:transform .12s}
+  .tile.res{background:var(--ink);color:var(--ochre)}
+  .tile.hand{background:var(--white);color:var(--ink)}
+  .tile:hover,.tile[aria-pressed=true]{transform:translateY(-4px) rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
+  .tile[aria-pressed=true]{outline:4px solid var(--alarm);outline-offset:2px}
+  .tile.live{background:var(--soft);grid-column:span 2;aspect-ratio:auto;display:flex;gap:10px;justify-content:center;font-size:30px;font-weight:800}
+  .tile.live span{font-size:15px;font-weight:800}
+  .dotlive{width:12px;height:12px;border-radius:50%;background:var(--alarm);animation:pulse 1.3s infinite}
+  @keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+  .legend{display:flex;gap:20px;margin-top:12px;font-size:13.5px;flex-wrap:wrap}
+  .legend span{display:flex;gap:7px;align-items:center}.legend i{width:16px;height:16px;border:3px solid var(--ink);display:inline-block}
+  /* pipeline */
+  .pipe{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:6px 0 0}
+  .pipe::before{content:"";position:absolute;left:10%;right:10%;top:56px;border-top:6px solid var(--ink)}
+  .node{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .node .disc{width:112px;height:112px;border:5px solid var(--ink);border-radius:50%;background:var(--white);display:grid;place-items:center;font-size:48px;position:relative;transition:transform .12s,background .12s}
+  .node:hover .disc{transform:scale(1.07)}
+  .node[aria-pressed=true] .disc{background:var(--ink);color:var(--ochre)}
+  .node .nm{font-weight:800;font-size:17px}
+  .node .big{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em}
+  .node .big.over{color:var(--alarm)}
+  .node .sm{font-size:13px}
+  .node.first .disc::after{content:"";position:absolute;inset:-12px;border:4px dashed var(--ink);border-radius:50%;animation:ring 1.6s ease-out infinite}
+  .node.first.seen .disc::after{display:none}
+  @keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.18);opacity:0}}
+  .bracket{margin:16px 10% 0;border:4px solid var(--ink);border-top:0;height:20px;position:relative}
+  .bracket span{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:var(--ochre);padding:0 12px;font-weight:700;white-space:nowrap}
+  .bracket b{background:var(--ink);color:var(--ochre);padding:0 6px}
+  .bar{position:relative;height:26px;background:rgba(17,17,17,.12);margin:8px 0}
+  .bar .m{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+  .bar .s{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(135deg,var(--ink) 0 3px,transparent 3px 7px);opacity:.7}
+  .bar .t{position:absolute;top:-5px;bottom:-5px;border-left:4px solid var(--white)}
+  /* lower grid */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:4px solid var(--ink)}
+  .cols>section{border-bottom:0;padding-right:28px}
+  .cols>section+section{border-left:4px solid var(--ink);padding-left:28px}
+  .req{background:var(--white);border:4px solid var(--ink);padding:12px 14px;margin-bottom:12px}
+  .req small{display:block}
+  .req .row{display:flex;gap:10px;margin-top:10px;align-items:center}
+  .ibtn{display:inline-flex;align-items:center;gap:7px;font:800 14px "Bricolage Grotesque";border:3px solid var(--ink);background:var(--white);padding:6px 12px 6px 9px;cursor:pointer;color:var(--ink)}
+  .ibtn .ic{font-size:20px}
+  .ibtn.yes{background:var(--ink);color:var(--ochre)}
+  .ibtn:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
+  .ibtn:focus-visible{outline:4px solid var(--alarm);outline-offset:2px}
+  .state{font-weight:800;display:flex;gap:8px;align-items:center}.state .ic{font-size:22px}
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .area{border:4px solid var(--ink);background:var(--white);padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:13.5px;text-align:center}
+  .area .ic{font-size:30px}
+  .area.out{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,#2b2b2b 6px 12px);color:var(--ochre)}
+  .area.deg{background:repeating-linear-gradient(135deg,var(--white) 0 8px,var(--soft) 8px 16px)}
+  .area[aria-pressed=true]{outline:4px solid var(--alarm);outline-offset:2px}
+  .area:hover{transform:translateY(-3px);box-shadow:4px 4px 0 var(--ink)}
+  .cr{display:grid;grid-template-columns:30px 1fr;gap:4px 12px;align-items:center;margin-bottom:14px}
+  .cr .ic{font-size:28px}
+  .cr .t{display:flex;justify-content:space-between;font-weight:700}
+  .blocks{grid-column:2;display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+  .blocks i{height:16px;background:rgba(17,17,17,.14)}.blocks i.f{background:var(--ink)}
+  .blocks i.w{background:repeating-linear-gradient(135deg,var(--alarm) 0 3px,var(--ink) 3px 6px)}
+  .over{color:var(--alarm);font-weight:800}
+  .tests{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-bottom:6px}
+  .test{aspect-ratio:1;border:3px solid var(--ink);display:grid;place-items:center;font-size:20px;background:var(--ink);color:var(--ochre)}
+  .test.fail{background:var(--white);color:var(--alarm);border-color:var(--alarm)}
+  .test:hover{transform:translateY(-3px);box-shadow:3px 3px 0 var(--ink)}
+  .costs{display:flex;gap:26px;margin-top:16px}.costs b{font-size:30px;font-weight:800;display:block;letter-spacing:-.02em;line-height:1}
+  @media (prefers-reduced-motion:reduce){.dotlive,.node.first .disc::after{animation:none}.tile,.node .disc,.ibtn,.area,.test{transition:none}.tile:hover,.ibtn:hover,.area:hover,.test:hover{transform:none}}
+  @media (max-width:1000px){.tile.live{grid-column:1/-1;padding:12px}.hero,.cols{grid-template-columns:1fr}.cols>section+section{border-left:0;padding-left:0;border-top:4px solid var(--ink)}.cols>section{padding-right:0}.pipe{grid-template-columns:repeat(5,minmax(0,1fr))}.node .disc{width:64px;height:64px;font-size:28px}.pipe::before{top:34px}.node .big{font-size:22px}.node .nm{font-size:13px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 8v8M19 10v4M22 12h-1"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 3a5 5 0 0 0-4.5 7L3 17.5 6.500 21 14 13.500A5 5 0 0 0 21 9l-3 3-3-1-1-3z"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M3 14h4v6H3zM17 14h4v6h-4z"/><path d="M19 20v1a2 2 0 0 1-2 2h-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h6a3 3 0 0 1 0 6h-2a3 3 0 0 0 0 6h6"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6l5 1v6l-3 3H9l-5-6 2-2 3 2z"/></symbol>
+</svg>
+
+<div class="wrap">
+  <div class="top">
+    <b>Lumen Mobile support desk</b>
+    <span class="hint"><svg class="ic"><use href="#i-touch"/></svg>Every icon with a thick outline can be pressed.</span>
+    <span class="tag">Layout mockup. All values are placeholders.</span>
+  </div>
+
+  <section>
+    <div class="hero">
+      <div>
+        <h1>9 of 12 calls resolved without a human.</h1>
+      </div>
+      <div>
+        <div class="unit" id="unit" role="group" aria-label="Today's calls. Press one for details."></div>
+        <div class="legend"><span><i style="background:var(--ink)"></i>Resolved</span><span><i style="background:var(--white)"></i>Handed off to a human</span><span><i style="background:var(--soft)"></i>Live now</span></div>
+      </div>
+    </div>
+    <div class="readout" id="callout" aria-live="polite"><b>Press a call above</b> to see who called, what happened and, for a handoff, the summary.</div>
+  </section>
+
+  <section>
+    <h2><svg class="ic"><use href="#i-wave"/></svg>Where the time goes on a call</h2>
+    <p class="sub">Median per stage. Press a stage for its slowest time and target. The stages overlap, so they do not add up to the total.</p>
+    <div class="pipe" id="pipe" role="group" aria-label="Call pipeline stages"></div>
+    <div class="bracket"><span>End to end <b>1.08 s</b> median, 1.90 s slowest. Target under 1 s.</span></div>
+    <div class="readout" id="stageout" aria-live="polite"></div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2><svg class="ic"><use href="#i-check"/></svg>Plan change requests</h2>
+      <p class="sub">The agent only records these. You decide.</p>
+      <div class="req" data-req><b>Priya Nair</b><small>Lumen Plus 50GB to 5G Unlimited</small>
+        <div class="row"><button class="ibtn yes" data-act="Approved"><svg class="ic"><use href="#i-check"/></svg>Approve</button><button class="ibtn" data-act="Rejected"><svg class="ic"><use href="#i-x"/></svg>Reject</button></div></div>
+      <div class="req" data-req><b>Meera Iyer</b><small>Lumen Plus 50GB to Lumen Family Share</small>
+        <div class="row"><button class="ibtn yes" data-act="Approved"><svg class="ic"><use href="#i-check"/></svg>Approve</button><button class="ibtn" data-act="Rejected"><svg class="ic"><use href="#i-x"/></svg>Reject</button></div></div>
+      <div class="costs"><div><b>$0.09</b>per call, estimate</div><div><b>$0.018</b>per minute, estimate</div></div>
+    </section>
+
+    <section>
+      <h2><svg class="ic"><use href="#i-pin"/></svg>Network areas</h2>
+      <p class="sub">Press an area for its status and ticket.</p>
+      <div class="areas" id="areas" role="group" aria-label="Network areas"></div>
+      <div class="readout" id="areaout" aria-live="polite" style="min-height:64px"><b>Riverside</b> has an outage. Ticket T-00001 is open.</div>
+    </section>
+
+    <section>
+      <h2><svg class="ic"><use href="#i-clock"/></svg>Credits used this month</h2>
+      <p class="sub">Each block is 5%. Hatched red is past the 70% warning.</p>
+      <div class="cr"><svg class="ic"><use href="#i-wave"/></svg><div class="t"><span>LiveKit Inference, $1.80 of $2.50</span><span class="over">72%</span></div><div class="blocks" id="b1"></div></div>
+      <div class="cr"><svg class="ic"><use href="#i-route"/></svg><div class="t"><span>OpenRouter, $0.60 of $5 limit</span><span>12%</span></div><div class="blocks" id="b2"></div></div>
+      <div class="cr"><svg class="ic"><use href="#i-clock"/></svg><div class="t"><span>Agent minutes, 31 of 1,000</span><span>3%</span></div><div class="blocks" id="b3"></div></div>
+      <div class="cr"><svg class="ic"><use href="#i-globe"/></svg><div class="t"><span>Web call minutes, 62 of 5,000</span><span>1%</span></div><div class="blocks" id="b4"></div></div>
+    </section>
+  </div>
+
+  <section style="border-bottom:0">
+    <h2><svg class="ic"><use href="#i-check"/></svg>Test lines: 14 of 17 pass</h2>
+    <p class="sub">One square per test. Press a square for its name.</p>
+    <div class="tests" id="tests" style="max-width:640px"></div>
+    <div class="readout" id="testout" aria-live="polite" style="min-height:48px;max-width:640px">Press a square.</div>
+  </section>
+</div>
+
+<script>
+const icon = id => `<svg class="ic"><use href="#i-${id}"/></svg>`;
+const $ = s => document.querySelector(s);
+
+/* ---- calls ---- */
+const calls = [
+ {t:'18:31',who:'Rahul Menon',topic:'Bill question',kind:'res',dur:'1:48',note:'Bill for this month matched the record.'},
+ {t:'18:12',who:'Not verified',topic:'Asked for a human',kind:'hand',dur:'0:52',sum:'Reason: Caller asked for a human\nCaller: not verified\nWhat happened: account number not found'},
+ {t:'17:48',who:'Priya Nair',topic:'Outage in Riverside',kind:'res',dur:'2:31',note:'Ticket T-00001 opened.'},
+ {t:'17:20',who:'Tenzin Wangchuk',topic:'Plan and renewal',kind:'res',dur:'1:12',note:'Plan and renewal date read from the record.'},
+ {t:'16:55',who:'Meera Iyer',topic:'Bill question',kind:'res',dur:'1:30',note:'Bill for this month matched the record.'},
+ {t:'16:30',who:'Aaliyah Szczepanski',topic:'Upset caller',kind:'hand',dur:'1:05',sum:'Reason: Caller is upset\nCaller: Aaliyah Szczepanski (account 40034567)\nWhat happened: verified Aaliyah Szczepanski'},
+ {t:'15:58',who:'Meera Iyer',topic:'Plan change request',kind:'res',dur:'3:05',note:'Request PC-00002 recorded. Waiting for approval.'},
+ {t:'15:21',who:'Tenzin Wangchuk',topic:'Bill question',kind:'res',dur:'1:21',note:'Bill for this month matched the record.'},
+ {t:'14:40',who:'Priya Nair',topic:'Plan and renewal',kind:'res',dur:'1:09',note:'Plan and renewal date read from the record.'},
+ {t:'14:05',who:'Not verified',topic:'Lookup failed',kind:'hand',dur:'2:10',sum:'Reason: Lookup failed; caller accepted a human\nCaller: not verified\nWhat happened: account lookup timed out'},
+ {t:'13:32',who:'Aaliyah Szczepanski',topic:'Bill question',kind:'res',dur:'1:44',note:'Bill for this month matched the record.'},
+ {t:'12:50',who:'Rahul Menon',topic:'Plan change declined',kind:'res',dur:'2:02',note:'Caller said no. Nothing recorded.'}
+];
+const unit = $('#unit');
+calls.forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.className='hit tile '+c.kind; b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label',`${c.t}, ${c.who}, ${c.topic}, ${c.kind==='res'?'resolved':'handed off'}`);
+  b.innerHTML = icon(c.kind==='res'?'phone':'headset');
+  b.onclick=()=>{ unit.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+    $('#callout').innerHTML = `<b>${c.who}, ${c.topic}</b><br>${c.t}, lasted ${c.dur}. ` + (c.kind==='res'?c.note:'Handed off. Summary shown to the manager:') + (c.sum?`<pre>${c.sum}</pre>`:'');
+  };
+  unit.appendChild(b);
+});
+const live=document.createElement('button');
+live.className='hit tile live'; live.setAttribute('aria-pressed','false');
+live.innerHTML=`<i class="dotlive"></i>${icon('phone')}<span>Live now, 02:14</span>`;
+live.onclick=()=>{ unit.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed','false')); live.setAttribute('aria-pressed','true');
+  $('#callout').innerHTML='<b>Priya Nair, plan change</b><br>Live for 02:14. Verified. Asked to move from Lumen Plus 50GB to 5G Unlimited. Request PC-00001 recorded, waiting for approval.'; };
+unit.appendChild(live);
+
+/* ---- pipeline ---- */
+const stages=[
+ {id:'caller',ic:'phone',nm:'Caller',val:'0.15 s',what:'The agent waits this long after the caller goes quiet to be sure they have finished.',med:.15,slow:.31,tgt:null,over:false,top:'0.31 s'},
+ {id:'stt',ic:'wave',nm:'Speech to text',val:'0.31 s',what:'Turns the caller\'s voice into words.',med:.31,slow:.62,tgt:.5,over:false},
+ {id:'llm',ic:'chip',nm:'Model',val:'0.42 s',what:'Decides what to say or which tool to use. Time shown is until its first word.',med:.42,slow:.95,tgt:.5,over:false},
+ {id:'tool',ic:'wrench',nm:'Tools',val:'80 ms',what:'Looks up the account, records a request or checks an outage.',med:.08,slow:.21,tgt:.3,over:false},
+ {id:'tts',ic:'speaker',nm:'Voice',val:'0.24 s',what:'Turns the reply into speech. Time shown is until the first sound.',med:.24,slow:.51,tgt:.3,over:false}
+];
+const pipe=$('#pipe');
+const fmt=v=>v<0.1?Math.round(v*1000)+' ms':v.toFixed(2)+' s';
+stages.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='hit node'+(i===0?' first':''); b.setAttribute('aria-pressed','false');
+  const slowOver = s.tgt && s.slow>s.tgt;
+  b.innerHTML=`<span class="disc">${icon(s.ic)}</span><span class="nm">${s.nm}</span><span class="big">${s.val}</span><span class="sm">${slowOver?'slowest over target':'slowest within target'}</span>`;
+  if(i===0) b.querySelector('.sm').textContent='wait after caller stops';
+  b.onclick=()=>{
+    pipe.querySelectorAll('.node').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+    pipe.querySelector('.first').classList.add('seen');
+    const pct=v=>Math.min(100,v/2*100)+'%';
+    $('#stageout').innerHTML=`<b>${s.nm}.</b> ${s.what}<div class="bar" aria-hidden="true"><i class="s" style="width:${pct(s.slow)}"></i><i class="m" style="width:${pct(s.med)}"></i>${s.tgt?`<i class="t" style="left:${pct(s.tgt)}"></i>`:''}</div>`
+     +`Median ${fmt(s.med)}, slowest ${fmt(s.slow)}`+(s.tgt?`, target under ${fmt(s.tgt)}. ${s.slow>s.tgt?'<span class="over">The slowest call went over the target.</span>':'Within target.'}`:'. No target set for this wait.')+` <small>(Bar scale 0 to 2 s. Solid is the median, hatched the slowest, white line the target.)</small>`;
+  };
+  pipe.appendChild(b);
+});
+$('#stageout').innerHTML='<b>Press a stage above</b> to see what it does and how fast it is.';
+
+/* ---- requests ---- */
+document.querySelectorAll('[data-req]').forEach(r=>{
+  r.querySelectorAll('[data-act]').forEach(btn=>btn.onclick=()=>{
+    const ok=btn.dataset.act==='Approved';
+    r.querySelector('.row').innerHTML=`<span class="state">${icon(ok?'check':'x')}${btn.dataset.act} (mockup only)</span>`;
+  });
+});
+
+/* ---- areas ---- */
+const areas=[
+ {n:'Riverside',k:'out',ic:'pin',msg:'<b>Riverside</b> has an outage. Fibre cut near the exchange. Engineers are on site, about 3 hours. Ticket T-00001 is open.'},
+ {n:'Hillcrest',k:'deg',ic:'pin',msg:'<b>Hillcrest</b> is slow. A tower is being upgraded. Expected fixed by this evening.'},
+ {n:'Old Port',k:'',ic:'pin',msg:'<b>Old Port</b> has no known issues.'},
+ {n:'Lakeview',k:'',ic:'pin',msg:'<b>Lakeview</b> has no known issues.'},
+ {n:'Greenfield',k:'',ic:'pin',msg:'<b>Greenfield</b> has no known issues.'}
+];
+const ar=$('#areas');
+areas.forEach((a,i)=>{
+  const b=document.createElement('button'); b.className='hit area '+a.k; b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.innerHTML=icon(a.ic)+a.n;
+  b.onclick=()=>{ar.querySelectorAll('.area').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#areaout').innerHTML=a.msg;};
+  ar.appendChild(b);
+});
+
+/* ---- credit blocks ---- */
+function blocks(id,pct){const el=$(id);for(let i=0;i<20;i++){const lo=i*5;const i_=document.createElement('i');
+  if(pct>lo){ i_.className = (lo>=70)?'w':'f'; if(pct-lo<5) i_.style.opacity=.55; } el.appendChild(i_);} }
+blocks('#b1',72);blocks('#b2',12);blocks('#b3',3);blocks('#b4',1);
+
+/* ---- tests ---- */
+const tl=['Bill this month','Move to 5G unlimited','Internet down since morning','Plan and renewal date','Repeat the last bit','Bill: lookup times out','Bill: account not found','Bill: empty result','Interrupt: "I meant last month"','Interrupt: "just the total"','Talk over the greeting','Read an account number','Odd name spelling','Angry, wants a human','Out of scope: cricket','Failed verification (text)','"No" to a plan change (text)'];
+const failing=[9,10,11]; const tw=$('#tests');
+tl.forEach((n,i)=>{const no=i+1,f=failing.includes(no);const b=document.createElement('button');
+  b.className='hit test'+(f?' fail':''); b.setAttribute('aria-label',`Test ${no}, ${n}, ${f?'failing':'passing'}`);
+  b.innerHTML=icon(f?'x':'check');
+  b.onclick=()=>{$('#testout').innerHTML=`<b>Line ${no}: ${n}.</b> ${f?'<span class="over">Failing.</span>':'Passing.'}`;};
+  tw.appendChild(b);});
+</script>
+</body>
+</html>
