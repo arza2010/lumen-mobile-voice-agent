@@ -226,3 +226,22 @@ def test_every_line_has_a_model_backed_test():
 
 def test_agent_module_has_no_leftover_auto_model():
     assert "auto" not in agent_module.DEFAULT_MODEL
+
+
+# ---- the spend cap -----------------------------------------------------------------------------
+
+def test_budget_cap_stops_the_run(monkeypatch):
+    import budget
+    monkeypatch.setattr(budget, "CAP", 0.01)
+    monkeypatch.setattr(budget, "_done", 0.0)
+    budget.check("google/gemini-3.8-flash", 1000, 100)           # about $0.001, fine
+    with pytest.raises(budget.BudgetReached):
+        budget.check("google/gemini-3.8-flash", 20_000, 0)       # about $0.015, over the cap
+    budget.add_finished("google/gemini-3.8-flash", 20_000, 0)
+    with pytest.raises(budget.BudgetReached):
+        budget.check("google/gemini-3.8-flash")                  # finished calls count too
+
+
+def test_unpriced_model_uses_the_dearest_known_price():
+    import budget
+    assert budget.price_for("some/unknown") == (0.75, 3.75)

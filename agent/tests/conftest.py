@@ -13,6 +13,7 @@ import os
 import pytest
 from dotenv import load_dotenv
 
+import budget
 from agent import load_env, model_name
 from lines import LABELS, TEXT_PROXY_NOTE
 from store import MemoryStore
@@ -78,3 +79,15 @@ def pytest_sessionfinish(session, exitstatus):
         print(f"\n[lumen] test run {run_id} saved to Neon: {len(_line_results)} lines")
     finally:
         store.close()
+
+
+def pytest_terminal_summary(terminalreporter):
+    if budget.spent() > 0:
+        terminalreporter.write_line(
+            f"[lumen] estimated model spend this run: ${budget.spent():.4f} "
+            f"(cap ${budget.CAP:.2f}). Estimate from reported tokens, not a bill.")
+
+
+def pytest_exception_interact(node, call, report):
+    if call.excinfo and call.excinfo.errisinstance(budget.BudgetReached):
+        pytest.exit(f"Stopped: {call.excinfo.value}", returncode=3)

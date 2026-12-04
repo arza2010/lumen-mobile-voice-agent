@@ -32,7 +32,11 @@ def build_llm():
     model = model_name()
     if provider == "openrouter":
         # Reads OPENROUTER_API_KEY. No fallback_models: one pinned model, so results are comparable.
-        return openai.LLM.with_openrouter(model=model)
+        # LLM_REASONING_EFFORT (minimal, low, medium, high) limits hidden "thinking", which costs
+        # output tokens and time. Unset means the model's own default.
+        effort = os.environ.get("LLM_REASONING_EFFORT")
+        extra = {"reasoning_effort": effort} if effort else {}
+        return openai.LLM.with_openrouter(model=model, **extra)
     if provider == "inference":
         return inference.LLM(model=model)
     raise ValueError(f"LLM_PROVIDER must be openrouter or inference, got {provider!r}")

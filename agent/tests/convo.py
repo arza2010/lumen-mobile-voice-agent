@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from livekit.agents import AgentSession
 from livekit.agents.llm import ChatMessage, FunctionCall
 
+import budget
 from agent import build_llm, model_name, new_call
 from metrics import CallRecorder
 from prompts import GREETING
@@ -80,6 +81,8 @@ class Convo:
         self.recorder.record_text("assistant", GREETING)
 
     async def say(self, text: str) -> Turn:
+        u = self.recorder._usage()
+        budget.check(model_name(), u["llm_in_tokens"], u["llm_out_tokens"])
         return Turn(await self.session.run(user_input=text))
 
     async def verify(self, number="40012345", name="Priya Nair") -> Turn:
@@ -118,6 +121,7 @@ async def open_convo(store, *, greet: bool = True):
             yield convo
     finally:
         convo.report = await recorder.finish()
+        budget.add_finished(model_name(), convo.report["llm_in_tokens"], convo.report["llm_out_tokens"])
         close = getattr(llm, "aclose", None)
         if close:
             await close()

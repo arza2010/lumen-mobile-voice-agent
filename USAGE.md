@@ -9,3 +9,5 @@ One line per run that used a service. Estimates are marked.
 | 2026-12-04 | Neon migration (9 tables) and Neon write test | Neon free (Frankfurt) | a few rows, deleted after test; negligible compute | $0 |
 | 2026-12-04 | Phase 2 dashboard: local runs against Neon, 12 sample calls seeded, 1 approve click | Neon free (Frankfurt) | a few hundred rows read, tiny compute; no OpenRouter, LiveKit or STT/TTS calls | $0 |
 | 2026-12-04 | Phase 3 build: 49 free tests (no model), one OpenRouter key read | none paid; OpenRouter /key endpoint (read only) | 0 tokens | $0 |
+| 2026-12-04 | Phase 3 smoke: test line 1, default thinking (2 turns) | OpenRouter, google/gemini-3.8-flash | 4,409 in / 1,260 out tokens (estimate from reported tokens) | about $0.008 |
+| 2026-12-04 | Phase 3 smoke: test line 1, LLM_REASONING_EFFORT=low | OpenRouter, google/gemini-3.8-flash | 4,415 in / 472 out tokens (estimate) | about $0.005 |
