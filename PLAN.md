@@ -75,7 +75,6 @@ Estimates only, to be replaced by real numbers after each run. "LK credit" = the
 | LiveKit Cloud project (Build plan) | cloud.livekit.io | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | `.env.local`, Vercel env (server only) |
 | OpenRouter key with a spend limit | openrouter.ai | `OPENROUTER_API_KEY` | `.env.local`, LiveKit Cloud secrets |
 | Neon project (free) | neon.com | `DATABASE_URL` (pooled string) | `.env.local`, Vercel env, LiveKit Cloud secrets |
-| Dashboard password | you choose | `DASHBOARD_PASSWORD` and a random `SESSION_SECRET` | `.env.local`, Vercel env |
 | GitHub and Vercel | already signed in | personal account for the repo | nothing to type |
 
 - Neon access: I only need `DATABASE_URL` in `.env.local`. I will run migrations from my side with it. Pick the region nearest your LiveKit region.
@@ -124,9 +123,9 @@ telecom-agent-build/
 
 Neon free 1 GB is far more than this needs. Source: https://neon.com/pricing
 
-## 8. Dashboard auth (simple on purpose)
+## 8. Dashboard access (changed in Phase 2)
 
-A password form on `/dashboard` checks `DASHBOARD_PASSWORD` server side and sets a signed httpOnly cookie. Neon is read only in server code. No login service, no cost.
+The brief asked for a password. You decided the dashboard is public so people can see it. It holds mock data only. Neon is read only in server code, and the read is cached for 30 s so public traffic cannot drain the free Neon hours. Anyone can approve or reject a pending request.
 
 ## 9. Risks
 

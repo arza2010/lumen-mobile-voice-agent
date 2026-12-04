@@ -86,9 +86,6 @@ importers:
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.1.1)
-      jose:
-        specifier: ^6.0.12
-        version: 6.1.0
       livekit-client:
         specifier: ^2.22.2
         version: 2.22.2(@types/dom-mediacapture-record@1.0.22)

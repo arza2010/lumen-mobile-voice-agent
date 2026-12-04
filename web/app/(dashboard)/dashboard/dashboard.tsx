@@ -11,7 +11,7 @@ import type {
   PlanRequest,
   Stage,
 } from '@/lib/dashboard-data';
-import { decideRequest, logout } from './actions';
+import { decideRequest } from './actions';
 
 /* ---------- icons: custom line icons, no emoji ---------- */
 type IconName =
@@ -124,11 +124,14 @@ const STAGE_ICON: Record<Stage['id'], IconName> = {
 export function Dashboard({ data }: { data: DashboardData }) {
   const router = useRouter();
 
-  // Keep the live feed fresh while the tab is visible. A refresh only re-reads the database.
+  // Keep the live feed fresh while the tab is visible, for at most 10 minutes per page load.
+  // The server caches the database read for 30 s, so many open tabs cost one query per 30 s.
   useEffect(() => {
+    const started = Date.now();
     const id = setInterval(() => {
+      if (Date.now() - started > 10 * 60 * 1000) return clearInterval(id);
       if (document.visibilityState === 'visible') router.refresh();
-    }, 15000);
+    }, 30000);
     return () => clearInterval(id);
   }, [router]);
 
@@ -149,11 +152,6 @@ export function Dashboard({ data }: { data: DashboardData }) {
         </span>
         <span className="top-right">
           <span>Updated {fmtTime(data.generatedAt)} India time</span>
-          <form action={logout}>
-            <button className="ibtn" type="submit">
-              Sign out
-            </button>
-          </form>
         </span>
       </div>
 

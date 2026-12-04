@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache';
 import 'server-only';
 import { getSql } from '@/lib/db';
 import { ALLOWANCES, PRICES, TARGETS, WARN_AT } from '@/lib/limits';
@@ -137,7 +138,7 @@ async function openRouterUsage(): Promise<{ usedUsd: number; limitUsd: number | 
   }
 }
 
-export async function getDashboardData(hideSample: boolean): Promise<DashboardData> {
+async function loadDashboardData(hideSample: boolean): Promise<DashboardData> {
   const sql = getSql();
   const all = !hideSample; // true means include sample rows
 
@@ -477,3 +478,10 @@ export async function getDashboardData(hideSample: boolean): Promise<DashboardDa
     credits,
   };
 }
+
+// Public page, free Neon plan: cache the read so any number of viewers costs one set of
+// queries per 30 s. Deciding a plan-change request clears the cache at once.
+export const getDashboardData = unstable_cache(loadDashboardData, ['dashboard-data'], {
+  revalidate: 30,
+  tags: ['dashboard-data'],
+});

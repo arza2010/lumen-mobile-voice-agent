@@ -1,7 +1,5 @@
-import { isLoggedIn } from '@/lib/auth';
 import { getDashboardData } from '@/lib/dashboard-data';
 import { Dashboard } from './dashboard';
-import { Login } from './login';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,8 +8,6 @@ export default async function DashboardPage({
 }: {
   searchParams: Promise<{ samples?: string }>;
 }) {
-  if (!(await isLoggedIn())) return <Login />;
-
   const { samples } = await searchParams;
   try {
     const data = await getDashboardData(samples === 'hide');
