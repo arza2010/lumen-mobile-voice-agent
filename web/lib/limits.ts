@@ -16,8 +16,8 @@ export const ALLOWANCES = {
 export const PRICES = {
   sttPerMinuteUsd: 0.0048, // deepgram nova-3
   ttsPerMillionCharsUsd: 30, // deepgram aura-2
-  llmInPerMillionUsd: 0.75, // google/gemini-3.8-flash on OpenRouter
-  llmOutPerMillionUsd: 3.75,
+  llmInPerMillionUsd: 0.825, // google/gemini-3.8-flash on OpenRouter
+  llmOutPerMillionUsd: 4.125,
 };
 
 // Latency targets from the brief, in seconds.

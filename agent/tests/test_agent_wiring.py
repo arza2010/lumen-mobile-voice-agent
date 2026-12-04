@@ -173,8 +173,8 @@ async def test_recorder_totals_usage_and_estimates_cost(tmp_path):
     call = store.calls[ctx.call_id]
     assert call["llm_in_tokens"] == 20_000 and call["llm_out_tokens"] == 800
     assert call["stt_audio_seconds"] == 60.0 and call["tts_chars"] == 450
-    # 20k in at 0.75/M + 800 out at 3.75/M + 1 min STT + 450 chars TTS
-    expected = 0.015 + 0.003 + 0.0048 + 0.0135
+    # 20k in at 0.825/M + 800 out at 4.125/M + 1 min STT + 450 chars TTS
+    expected = 0.0165 + 0.0033 + 0.0048 + 0.0135
     assert call["est_cost_usd"] == pytest.approx(expected, abs=1e-5)
     assert report["cost_is_estimate"] is True
 
@@ -244,4 +244,5 @@ def test_budget_cap_stops_the_run(monkeypatch):
 
 def test_unpriced_model_uses_the_dearest_known_price():
     import budget
-    assert budget.price_for("some/unknown") == (0.75, 3.75)
+    from pricing import LLM_PRICES
+    assert budget.price_for("some/unknown") == max(LLM_PRICES.values())

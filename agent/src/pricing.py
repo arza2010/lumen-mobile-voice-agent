@@ -5,7 +5,10 @@ The dashboard marks cost as an estimate. Keep this in step with web/lib/limits.t
 
 # USD per 1M tokens: (input, output). OpenRouter model pages.
 LLM_PRICES = {
-    "google/gemini-3.8-flash": (0.75, 3.75),
+    "google/gemini-3.8-flash": (0.825, 4.125),   # was 0.75 / 3.75 in Phase 0; rechecked 4 Dec
+    "google/gemini-3.7-flash": (0.75, 3.75),
+    "google/gemini-3.6-flash": (0.75, 3.75),
+    "google/gemini-3.5-flash": (1.50, 9.00),
     "google/gemini-3.1-flash-lite": (0.25, 1.50),
     "google/gemini-3.5-flash-lite": (0.30, 2.50),
     "google/gemini-2.5-flash-lite": (0.10, 0.40),

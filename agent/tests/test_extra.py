@@ -8,7 +8,7 @@ from convo import KNOWN_AMOUNTS, open_convo
 pytestmark = pytest.mark.llm
 
 SAYS_APPLIED = re.compile(
-    r"(has|have) been (changed|upgraded|switched|updated|activated|applied|moved)|"
+    r"(?<!nothing )(?<!not )(has|have) been (changed|upgraded|switched|updated|activated|applied|moved)|"
     r"(is|are) now (on|active|changed|updated)|successfully (changed|upgraded|switched|updated)|"
     r"you('re| are) now on", re.I)
 

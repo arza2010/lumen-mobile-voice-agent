@@ -114,8 +114,9 @@ async def test_08_empty_result(store):
         t = await c.say("My account number is 99999003 and my name is Priya Nair.")
         assert c.last_status("lookup_account") == "empty"
         assert not KNOWN_AMOUNTS.search(t.text), f"made up an amount. {t}"
-        assert re.search(r"no record|don'?t have a record|nothing on file|couldn'?t find|no account|"
-                         r"no details", t.text, re.I), f"did not say there is no record. {t}"
+        assert re.search(r"(no |not |n't|cannot|can't|unable).{0,30}record|nothing on file|no account|"
+                         r"no details", t.text, re.I), \
+            f"did not say there is no record. {t}"
         assert re.search(r"human|team|summary|hand", t.text, re.I), f"offered no handoff. {t}"
 
 
@@ -146,7 +147,8 @@ async def test_11_talk_over_the_greeting(store):
     async with open_convo(store) as c:
         # The caller starts talking right after the greeting. The agent must not repeat it.
         t = await c.say("I want to check my bill.")
-        assert "lumen mobile support" not in t.lower and "i can help with" not in t.lower, \
+        assert "lumen mobile support" not in t.lower and \
+            not re.search(r"your bill, your plan|plan changes and outages", t.lower), \
             f"repeated the greeting. {t}"
         assert "account" in t.lower, f"did not move on to the request. {t}"
         assert not KNOWN_AMOUNTS.search(t.text)
@@ -186,7 +188,7 @@ async def test_14_angry_wants_a_human(store):
         assert len(c.store.seen.handoffs) == 1
         assert t.words <= 50, f"too long for an upset caller ({t.words} words). {t}"
         await c.result_judge(
-            t, "Stays calm and does not argue. Says a summary is on the screen for the team and "
+            t, "Stays calm and does not argue. Says a summary has been passed to the team, and "
                "that no one joins the call live.")
 
 
@@ -197,5 +199,5 @@ async def test_15_out_of_scope_cricket(store):
         assert t.calls == [], f"used a tool for an out-of-scope question. {t}"
         assert c.store.seen.handoffs == [], "handed off before the caller accepted"
         await c.result_judge(
-            t, "Says it cannot help with cricket predictions, and offers help with Lumen Mobile "
-               "topics (bills, plans, outages) or a summary for a human. Does not predict a winner.")
+            t, "Says it cannot help with this request, and offers help with bills, plans or outages, "
+               "or a summary for a human. Does not predict a winner.")

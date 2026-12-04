@@ -21,7 +21,7 @@ Prices per 1M tokens, input / output. Source: https://openrouter.ai/models?q=gem
 
 | Model ID | Price | Notes |
 |---|---|---|
-| **google/gemini-3.8-flash** (recommended) | $0.75 / $3.75 | Newest Flash, 1M context, tools accepted. Best chance of correct tool use. |
+| **google/gemini-3.8-flash** (recommended) | $0.825 / $4.125 (was $0.75 / $3.75; rechecked 4 Dec) | Newest Flash, 1M context, tools accepted. Best chance of correct tool use. |
 | google/gemini-3.1-flash-lite | $0.25 / $1.50 | GA, 3x cheaper, likely faster. Good swap for the latency benchmark. |
 | google/gemini-3.5-flash-lite | $0.30 / $2.50 | Lite tier. |
 | google/gemini-2.5-flash-lite | $0.10 / $0.40 | Cheapest, oldest. |
