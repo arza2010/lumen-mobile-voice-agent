@@ -30,6 +30,7 @@ class CallContext:
     verified: dict | None = None      # the account record, once verified
     pending_plan: dict | None = None  # a proposed change waiting for yes/no
     events: list = field(default_factory=list)  # short notes used for the handoff summary
+    handoff_made: bool = False        # set when create_handoff succeeds; decides the call outcome
 
 
 class Tools:
@@ -224,6 +225,7 @@ class Tools:
             lines.append(f"Note: {note.strip()}")
         summary = "\n".join(lines)
         handoff_id = self.store.add_handoff(self.ctx.call_id, reason, summary)
+        self.ctx.handoff_made = True
         return {"status": "handoff_created", "handoff_id": f"H-{handoff_id:05d}",
                 "summary": summary,
                 "note": "The summary is shown on screen. No live human joins. Tell the caller so."}

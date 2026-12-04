@@ -86,3 +86,30 @@ class PgStore:
             "INSERT INTO handoffs (call_id, reason, summary) VALUES (%s, %s, %s) RETURNING id",
             (call_id, reason, summary),
         )
+
+    # Per-turn latency fields, as named by LiveKit (ChatMessage.metrics).
+    _TURN_METRICS = ("transcription_delay", "end_of_turn_delay", "llm_node_ttft",
+                     "tts_node_ttfb", "e2e_latency")
+
+    def add_turn(self, call_id, idx, role, text, metrics=None) -> None:
+        m = metrics or {}
+        with self._c().cursor() as cur:
+            cur.execute(
+                "INSERT INTO turns (call_id, idx, role, text, transcription_delay,"
+                " end_of_turn_delay, llm_node_ttft, tts_node_ttfb, e2e_latency)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
+                " ON CONFLICT (call_id, idx) DO NOTHING",
+                (call_id, idx, role, text, *[m.get(k) for k in self._TURN_METRICS]),
+            )
+
+    def start_test_run(self, model, mode="text") -> int:
+        return self._one("INSERT INTO test_runs (model, mode) VALUES (%s, %s) RETURNING id",
+                         (model, mode))
+
+    def add_test_result(self, run_id, line_no, label, passed, notes=None) -> None:
+        with self._c().cursor() as cur:
+            cur.execute(
+                "INSERT INTO test_results (run_id, line_no, label, passed, notes)"
+                " VALUES (%s, %s, %s, %s, %s)",
+                (run_id, line_no, label, passed, notes),
+            )

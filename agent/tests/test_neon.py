@@ -36,3 +36,29 @@ def test_tools_write_to_neon(monkeypatch):
         with store._c().cursor() as cur:
             cur.execute("DELETE FROM calls WHERE id = %s", (call_id,))  # cascades
         store.close()
+
+
+def test_turns_and_test_results_write_to_neon():
+    store = PgStore()
+    call_id = store.start_call()
+    run_id = store.start_test_run("test/model", "text")
+    try:
+        store.add_turn(call_id, 0, "user", "What is my bill?", {"transcription_delay": 0.3})
+        store.add_turn(call_id, 1, "assistant", "799 rupees.", {"llm_node_ttft": 0.42, "e2e_latency": 1.0})
+        store.add_turn(call_id, 1, "assistant", "duplicate index is ignored", {})
+        store.add_test_result(run_id, 1, "Bill this month", True, None)
+        store.add_test_result(run_id, 9, "Interrupt", False, "note")
+        store.end_call(call_id, outcome="resolved", verified=True, llm_model="test/model",
+                       llm_in_tokens=100, llm_out_tokens=10, est_cost_usd=0.0001)
+        with store._c().cursor() as cur:
+            cur.execute("SELECT idx, role, llm_node_ttft FROM turns WHERE call_id = %s ORDER BY idx", (call_id,))
+            rows = cur.fetchall()
+            assert [(r[0], r[1]) for r in rows] == [(0, "user"), (1, "assistant")]
+            assert float(rows[1][2]) == 0.42
+            cur.execute("SELECT count(*) FROM test_results WHERE run_id = %s", (run_id,))
+            assert cur.fetchone()[0] == 2
+    finally:
+        with store._c().cursor() as cur:
+            cur.execute("DELETE FROM calls WHERE id = %s", (call_id,))
+            cur.execute("DELETE FROM test_runs WHERE id = %s", (run_id,))  # cascades
+        store.close()

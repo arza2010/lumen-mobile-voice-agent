@@ -8,3 +8,4 @@ One line per run that used a service. Estimates are marked.
 | 2026-12-04 | Phase 1 tool tests (28 tests, in-memory) | none | 0 | $0 |
 | 2026-12-04 | Neon migration (9 tables) and Neon write test | Neon free (Frankfurt) | a few rows, deleted after test; negligible compute | $0 |
 | 2026-12-04 | Phase 2 dashboard: local runs against Neon, 12 sample calls seeded, 1 approve click | Neon free (Frankfurt) | a few hundred rows read, tiny compute; no OpenRouter, LiveKit or STT/TTS calls | $0 |
+| 2026-12-04 | Phase 3 build: 49 free tests (no model), one OpenRouter key read | none paid; OpenRouter /key endpoint (read only) | 0 tokens | $0 |

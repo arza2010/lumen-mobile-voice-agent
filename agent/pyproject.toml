@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Lumen Mobile customer-support voice agent (mock data only)"
 requires-python = ">=3.10"
 dependencies = [
+    "livekit-agents[openai]~=1.9",
     "psycopg[binary]>=3.2",
+    "pytest-asyncio>=1.5.0",
     "python-dotenv>=1.0",
 ]
 
@@ -14,4 +16,10 @@ dev = ["pytest>=8"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-markers = ["neon: needs DATABASE_URL, writes to the real database"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "neon: needs DATABASE_URL, writes to the real database",
+  "llm: calls the real model through OpenRouter (costs money). Runs only with RUN_LLM_TESTS=1",
+  "line(n, proxy=None): which of the 17 test lines this test is. proxy explains a text stand-in",
+]

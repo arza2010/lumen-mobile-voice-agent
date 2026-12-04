@@ -1,0 +1,228 @@
+"""Free tests: no model, no network. They check the parts around the model.
+
+- the agent exposes exactly the six tools, and each one reaches the logic and the store
+- the prompt covers every rule and tool the logic offers
+- the model is pinned and swappable
+- the recorder writes turns, usage, cost, outcome and a report file
+- the 17 labels match the dashboard
+"""
+import json
+import re
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+import agent as agent_module
+from agent import LumenAgent, build_llm, model_name, new_call
+from lines import LABELS
+from livekit.agents.llm import ChatMessage
+from livekit.agents.metrics import LLMModelUsage, STTModelUsage, TTSModelUsage
+from metrics import CallRecorder
+from pricing import estimate_cost
+from prompts import GREETING, INSTRUCTIONS
+from store import MemoryStore
+from tools import HANDOFF_REASONS
+
+REPO = Path(__file__).resolve().parents[2]
+TOOL_NAMES = {"lookup_account", "propose_plan_change", "confirm_plan_change",
+              "check_outage", "open_ticket", "create_handoff"}
+
+
+def tool(agent, name):
+    return next(t for t in agent.tools if t.info.name == name)
+
+
+# ---- tools reach the logic and the store ---------------------------------------------------
+
+async def test_agent_exposes_exactly_the_six_tools():
+    agent, _ = new_call(MemoryStore(), greet=False)
+    assert {t.info.name for t in agent.tools} == TOOL_NAMES
+
+
+async def test_every_tool_has_a_description_for_the_model():
+    agent, _ = new_call(MemoryStore(), greet=False)
+    for t in agent.tools:
+        assert t.info.description and len(t.info.description) > 30, t.info.name
+
+
+async def test_tool_wrappers_run_the_real_logic_and_log_to_the_store(monkeypatch):
+    monkeypatch.delenv("LOOKUP_FORCE", raising=False)
+    store = MemoryStore()
+    agent, ctx = new_call(store, greet=False)
+    out = await tool(agent, "lookup_account")(None, "4 0 0 1 2 3 4 5", "priya nair")
+    assert out["status"] == "ok" and out["bill_this_month"] == 799
+    assert (await tool(agent, "propose_plan_change")(None, "5G unlimited"))["status"] == "needs_confirmation"
+    assert store.plan_changes == []                       # nothing recorded before the yes
+    assert (await tool(agent, "confirm_plan_change")(None, "yes"))["status"] == "request_recorded"
+    assert store.plan_changes[0]["status"] == "pending"   # a request, never applied
+    assert (await tool(agent, "check_outage")(None))["area"] == "Riverside"
+    assert (await tool(agent, "open_ticket")(None, "internet down"))["status"] == "ticket_opened"
+    assert (await tool(agent, "create_handoff")(None, "caller_requested"))["status"] == "handoff_created"
+    assert [t["name"] for t in store.tool_calls] == [
+        "lookup_account", "propose_plan_change", "confirm_plan_change",
+        "check_outage", "open_ticket", "create_handoff"]
+    assert ctx.handoff_made
+
+
+async def test_tool_failure_comes_back_as_a_status_not_an_exception():
+    agent, _ = new_call(MemoryStore(), greet=False)
+    out = await tool(agent, "lookup_account")(None, "99999001", "Anyone")
+    assert out == {"status": "timeout"}
+
+
+# ---- the prompt covers the rules ------------------------------------------------------------
+
+def test_prompt_mentions_every_tool_and_handoff_reason():
+    for name in TOOL_NAMES:
+        assert name in INSTRUCTIONS, name
+    for reason in HANDOFF_REASONS:
+        assert reason in INSTRUCTIONS, reason
+
+
+def test_prompt_covers_the_rules():
+    text = INSTRUCTIONS.lower()
+    for needle in ["verify first", "never say", "timeout", "not_found", "empty", "verification_failed",
+                   "no one joins this call live", "repeat", "out of scope", "digit by digit",
+                   "request has been recorded", "manager must approve"]:
+        assert needle in text, needle
+
+
+def test_greeting_says_what_the_agent_can_help_with():
+    g = GREETING.lower()
+    assert "lumen mobile" in g
+    for topic in ["bill", "plan", "outage"]:
+        assert topic in g
+
+
+# ---- the model is pinned and swappable --------------------------------------------------------
+
+def test_model_is_pinned_not_auto(monkeypatch):
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key-not-real")
+    assert model_name() == "google/gemini-3.8-flash"
+    llm = build_llm()
+    assert llm.model == "google/gemini-3.8-flash"
+    assert "auto" not in llm.model and "latest" not in llm.model
+
+
+def test_model_swaps_with_one_env_var(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key-not-real")
+    monkeypatch.setenv("LLM_MODEL", "google/gemini-3.1-flash-lite")
+    assert build_llm().model == "google/gemini-3.1-flash-lite"
+
+
+def test_unknown_provider_is_refused(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "somewhere-else")
+    with pytest.raises(ValueError):
+        build_llm()
+
+
+# ---- recorder -----------------------------------------------------------------------------------
+
+class FakeSession:
+    """Just enough of AgentSession for the recorder: on() and usage."""
+
+    def __init__(self, usage=()):
+        self.handlers = {}
+        self.usage = SimpleNamespace(model_usage=list(usage))
+
+    def on(self, event, cb):
+        self.handlers[event] = cb
+
+    def say(self, role, text, **metrics):
+        item = ChatMessage(role=role, content=[text], metrics=metrics)
+        self.handlers["conversation_item_added"](SimpleNamespace(item=item))
+
+
+USAGE = [
+    LLMModelUsage(provider="openai", model="google/gemini-3.8-flash", input_tokens=20_000, output_tokens=800),
+    STTModelUsage(provider="x", model="y", audio_duration=60.0),
+    TTSModelUsage(provider="x", model="y", characters_count=450),
+]
+
+
+async def run_call(tmp_path, store, ctx_changes=None, turns=()):
+    from tools import CallContext
+    ctx = CallContext(call_id=store.start_call())
+    for key, value in (ctx_changes or {}).items():
+        setattr(ctx, key, value)
+    session = FakeSession(USAGE)
+    rec = CallRecorder(session, store, ctx, "google/gemini-3.8-flash", reports_dir=tmp_path)
+    rec.start()
+    for role, text, metrics in turns:
+        session.say(role, text, **metrics)
+    return ctx, await rec.finish()
+
+
+async def test_recorder_writes_turns_in_order_with_latency(tmp_path):
+    store = MemoryStore()
+    _, report = await run_call(tmp_path, store, turns=[
+        ("user", "What is my bill?", {"transcription_delay": 0.3, "end_of_turn_delay": 0.4}),
+        ("assistant", "It is 799 rupees.", {"llm_node_ttft": 0.5, "tts_node_ttfb": 0.2, "e2e_latency": 1.1}),
+    ])
+    assert [(t["idx"], t["role"]) for t in store.turns] == [(0, "user"), (1, "assistant")]
+    assert store.turns[0]["metrics"] == {"transcription_delay": 0.3, "end_of_turn_delay": 0.4}
+    assert store.turns[1]["metrics"]["e2e_latency"] == 1.1
+    assert report["turns"][1]["llm_node_ttft"] == 0.5
+
+
+async def test_recorder_totals_usage_and_estimates_cost(tmp_path):
+    store = MemoryStore()
+    ctx, report = await run_call(tmp_path, store, turns=[("assistant", "Hello.", {})])
+    call = store.calls[ctx.call_id]
+    assert call["llm_in_tokens"] == 20_000 and call["llm_out_tokens"] == 800
+    assert call["stt_audio_seconds"] == 60.0 and call["tts_chars"] == 450
+    # 20k in at 0.75/M + 800 out at 3.75/M + 1 min STT + 450 chars TTS
+    expected = 0.015 + 0.003 + 0.0048 + 0.0135
+    assert call["est_cost_usd"] == pytest.approx(expected, abs=1e-5)
+    assert report["cost_is_estimate"] is True
+
+
+async def test_recorder_outcomes(tmp_path):
+    cases = [
+        ({"handoff_made": True}, [("user", "human please", {}), ("assistant", "Done.", {})], "handoff"),
+        ({}, [("user", "hello", {}), ("assistant", "Hi.", {})], "resolved"),
+        ({}, [("assistant", "Hello.", {}), ("user", "what is my bill", {})], "abandoned"),
+    ]
+    for changes, turns, expected in cases:
+        store = MemoryStore()
+        ctx, _ = await run_call(tmp_path, store, changes, turns)
+        assert store.calls[ctx.call_id]["outcome"] == expected
+
+
+async def test_recorder_saves_caller_and_a_report_file_you_can_open(tmp_path):
+    from mock_data import load_accounts
+    store = MemoryStore()
+    account = load_accounts()["accounts"]["40012345"]
+    ctx, report = await run_call(tmp_path, store, {"verified": account}, [("assistant", "Hi.", {})])
+    call = store.calls[ctx.call_id]
+    assert call["verified"] is True and call["account_number"] == "40012345"
+    data = json.loads(Path(report["report_file"]).read_text())
+    assert data["call_id"] == ctx.call_id and data["turns"][0]["text"] == "Hi."
+
+
+def test_cost_estimate_is_none_for_an_unpriced_model():
+    assert estimate_cost("some/unknown-model", 1000, 100) is None
+
+
+# ---- the 17 lines ---------------------------------------------------------------------------------
+
+def test_labels_match_the_dashboard():
+    ts = (REPO / "web/lib/dashboard-data.ts").read_text()
+    block = ts[ts.index("TEST_LABELS = ["):]
+    block = block[:block.index("];")]
+    web = [m.replace("\\'", "'") for m in re.findall(r"'((?:[^'\\]|\\.)*)'|\"([^\"]*)\"", block) for m in m if m]
+    assert web == [LABELS[i] for i in sorted(LABELS)]
+    assert len(LABELS) == 17
+
+
+def test_every_line_has_a_model_backed_test():
+    lines = set()
+    for name in ("test_lines.py", "test_extra.py"):
+        lines |= {int(n) for n in re.findall(r"@pytest\.mark\.line\((\d+)", (Path(__file__).parent / name).read_text())}
+    assert lines == set(LABELS)
+
+
+def test_agent_module_has_no_leftover_auto_model():
+    assert "auto" not in agent_module.DEFAULT_MODEL

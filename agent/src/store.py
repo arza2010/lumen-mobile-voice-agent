@@ -8,6 +8,9 @@ class MemoryStore:
         self.plan_changes = []
         self.tickets = []
         self.handoffs = []
+        self.turns = []
+        self.test_runs = []
+        self.test_results = []
         self._next_call = 1
 
     def start_call(self) -> int:
@@ -42,3 +45,15 @@ class MemoryStore:
     def add_handoff(self, call_id, reason, summary) -> int:
         self.handoffs.append({"call_id": call_id, "reason": reason, "summary": summary})
         return len(self.handoffs)
+
+    def add_turn(self, call_id, idx, role, text, metrics=None) -> None:
+        self.turns.append({"call_id": call_id, "idx": idx, "role": role, "text": text,
+                           "metrics": dict(metrics or {})})
+
+    def start_test_run(self, model, mode="text") -> int:
+        self.test_runs.append({"model": model, "mode": mode})
+        return len(self.test_runs)
+
+    def add_test_result(self, run_id, line_no, label, passed, notes=None) -> None:
+        self.test_results.append({"run_id": run_id, "line_no": line_no, "label": label,
+                                  "passed": passed, "notes": notes})

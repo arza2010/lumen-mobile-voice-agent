@@ -1,0 +1,80 @@
+"""Test setup.
+
+Model-backed tests (marked llm) cost OpenRouter money, so they run only when you ask:
+    RUN_LLM_TESTS=1 uv run pytest -m llm
+By default they are skipped, so a plain `pytest` and CI never spend anything.
+
+Records go to memory unless you also set LUMEN_RECORD=neon. Then every test call, with its
+transcript, tool calls and cost estimate, is written to Neon, plus one test_runs row with a
+pass or fail per test line, so the dashboard fills.
+"""
+import os
+
+import pytest
+from dotenv import load_dotenv
+
+from agent import load_env, model_name
+from lines import LABELS, TEXT_PROXY_NOTE
+from store import MemoryStore
+
+load_env()
+RECORD_TO_NEON = os.environ.get("LUMEN_RECORD") == "neon"
+_line_results: dict[int, tuple[bool, str | None]] = {}
+
+
+def pytest_collection_modifyitems(config, items):
+    run_llm = os.environ.get("RUN_LLM_TESTS") == "1"
+    for item in items:
+        if "llm" in item.keywords and not run_llm:
+            item.add_marker(pytest.mark.skip(reason="costs OpenRouter money: set RUN_LLM_TESTS=1"))
+        elif "llm" in item.keywords and not os.environ.get("OPENROUTER_API_KEY"):
+            item.add_marker(pytest.mark.skip(reason="OPENROUTER_API_KEY is not set"))
+
+
+@pytest.fixture
+def store():
+    if RECORD_TO_NEON:
+        from db import PgStore
+        s = PgStore()
+        yield s
+        s.close()
+    else:
+        yield MemoryStore()
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    marker = item.get_closest_marker("line")
+    if report.when != "call" or marker is None or report.skipped:
+        return
+    line_no = marker.args[0]
+    notes = None
+    if report.failed:
+        text = report.longreprtext.strip().splitlines()
+        # The assertion line is the useful part. Keep it short.
+        notes = next((ln for ln in reversed(text) if ln.startswith("E ")), text[-1] if text else "")
+        notes = notes.lstrip("E ").strip()[:400]
+    elif marker.kwargs.get("proxy"):
+        notes = TEXT_PROXY_NOTE
+    _line_results[line_no] = (report.passed, notes)
+
+
+def pytest_sessionfinish(session, exitstatus):
+    if not (RECORD_TO_NEON and _line_results):
+        return
+    if len(_line_results) < len(LABELS):
+        # A partial run would replace the full results on the dashboard. Keep it out.
+        print(f"\n[lumen] only {len(_line_results)} of {len(LABELS)} lines ran: "
+              "results not saved to the dashboard (the calls themselves were saved)")
+        return
+    from db import PgStore
+    store = PgStore()
+    try:
+        run_id = store.start_test_run(model_name(), "text")
+        for line_no, (passed, notes) in sorted(_line_results.items()):
+            store.add_test_result(run_id, line_no, LABELS[line_no], passed, notes)
+        print(f"\n[lumen] test run {run_id} saved to Neon: {len(_line_results)} lines")
+    finally:
+        store.close()
