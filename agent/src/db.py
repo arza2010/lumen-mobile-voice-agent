@@ -46,6 +46,7 @@ class PgStore:
     _END_FIELDS = {
         "ended_at", "minutes", "outcome", "verified", "llm_model", "stt_audio_seconds",
         "llm_in_tokens", "llm_out_tokens", "tts_chars", "est_cost_usd",
+        "account_number", "caller_name",
     }
 
     def end_call(self, call_id: int, **fields) -> None:

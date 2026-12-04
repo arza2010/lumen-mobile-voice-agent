@@ -1,0 +1,18 @@
+{
+  "_note": "Mock outage status by area. area_status is one of: normal, degraded, outage.",
+  "areas": {
+    "Riverside": {
+      "area_status": "outage",
+      "message": "Fibre cut near the Riverside exchange. Engineers are on site.",
+      "eta": "about 3 hours"
+    },
+    "Hillcrest": {
+      "area_status": "degraded",
+      "message": "Slow mobile data while a tower is upgraded.",
+      "eta": "by this evening"
+    },
+    "Old Port": { "area_status": "normal", "message": "No known issues.", "eta": null },
+    "Lakeview": { "area_status": "normal", "message": "No known issues.", "eta": null },
+    "Greenfield": { "area_status": "normal", "message": "No known issues.", "eta": null }
+  }
+}

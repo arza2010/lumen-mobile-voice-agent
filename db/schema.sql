@@ -103,3 +103,8 @@ CREATE TABLE IF NOT EXISTS usage_snapshots (
 CREATE INDEX IF NOT EXISTS idx_turns_call ON turns(call_id);
 CREATE INDEX IF NOT EXISTS idx_tool_calls_call ON tool_calls(call_id);
 CREATE INDEX IF NOT EXISTS idx_calls_started ON calls(started_at DESC);
+
+-- Added in Phase 2
+ALTER TABLE calls      ADD COLUMN IF NOT EXISTS account_number TEXT;
+ALTER TABLE calls      ADD COLUMN IF NOT EXISTS caller_name    TEXT;
+ALTER TABLE test_runs  ADD COLUMN IF NOT EXISTS is_sample      BOOLEAN NOT NULL DEFAULT false;
