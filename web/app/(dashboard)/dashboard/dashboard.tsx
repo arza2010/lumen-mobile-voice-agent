@@ -442,6 +442,9 @@ function RequestsPanel({ data }: { data: DashboardData }) {
         <div>
           <b>{usd(data.cost.perMinute, 4)}</b>per minute, estimate
         </div>
+        {data.cost.perCall === null && data.cost.perMinute === null ? (
+          <small>Needs a voice call. Text tests use no speech, so they are left out.</small>
+        ) : null}
       </div>
     </section>
   );

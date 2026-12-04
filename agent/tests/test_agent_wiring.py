@@ -246,3 +246,11 @@ def test_unpriced_model_uses_the_dearest_known_price():
     import budget
     from pricing import LLM_PRICES
     assert budget.price_for("some/unknown") == max(LLM_PRICES.values())
+
+
+def test_calls_are_marked_voice_or_text():
+    store = MemoryStore()
+    _, voice = new_call(store, greet=False)  # default is voice
+    _, text = new_call(store, greet=False, channel="text")
+    assert store.calls[text.call_id]["channel"] == "text"
+    assert store.calls[voice.call_id]["channel"] == "voice"

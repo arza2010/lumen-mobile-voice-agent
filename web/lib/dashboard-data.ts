@@ -177,7 +177,7 @@ async function loadDashboardData(hideSample: boolean): Promise<DashboardData> {
         FROM tool_calls tc JOIN calls c ON c.id = tc.call_id WHERE (${all} OR NOT c.is_sample)`,
     sql`SELECT avg(est_cost_usd) AS per_call,
                sum(est_cost_usd) / NULLIF(sum(minutes), 0) AS per_minute
-        FROM calls WHERE est_cost_usd IS NOT NULL AND (${all} OR NOT is_sample)`,
+        FROM calls WHERE est_cost_usd IS NOT NULL AND channel = 'voice' AND (${all} OR NOT is_sample)`,
     sql`SELECT r.id, r.account_number, r.from_plan, r.to_plan, r.is_sample, c.caller_name
         FROM plan_change_requests r JOIN calls c ON c.id = r.call_id
         WHERE r.status = 'pending' AND (${all} OR NOT r.is_sample)
@@ -188,7 +188,7 @@ async function loadDashboardData(hideSample: boolean): Promise<DashboardData> {
         FROM (SELECT * FROM test_runs WHERE (${all} OR NOT is_sample) ORDER BY ran_at DESC LIMIT 1) r
         LEFT JOIN test_results x ON x.run_id = r.id`,
     sql`SELECT
-          coalesce(sum(minutes), 0) AS minutes,
+          coalesce(sum(minutes) FILTER (WHERE channel = 'voice'), 0) AS minutes,
           coalesce(sum(stt_audio_seconds), 0) AS stt_seconds,
           coalesce(sum(tts_chars), 0) AS tts_chars,
           coalesce(sum(llm_in_tokens), 0) AS llm_in,

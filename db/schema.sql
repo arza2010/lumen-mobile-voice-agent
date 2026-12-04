@@ -108,3 +108,7 @@ CREATE INDEX IF NOT EXISTS idx_calls_started ON calls(started_at DESC);
 ALTER TABLE calls      ADD COLUMN IF NOT EXISTS account_number TEXT;
 ALTER TABLE calls      ADD COLUMN IF NOT EXISTS caller_name    TEXT;
 ALTER TABLE test_runs  ADD COLUMN IF NOT EXISTS is_sample      BOOLEAN NOT NULL DEFAULT false;
+
+-- Added in Phase 3: text-mode test calls use no LiveKit minutes and no speech, so they are marked.
+ALTER TABLE calls ADD COLUMN IF NOT EXISTS channel TEXT NOT NULL DEFAULT 'voice'
+  CHECK (channel IN ('voice', 'text'));

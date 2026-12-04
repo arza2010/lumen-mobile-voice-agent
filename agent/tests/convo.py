@@ -108,7 +108,7 @@ class Convo:
 async def open_convo(store, *, greet: bool = True):
     spy = SpyStore(store)
     llm = build_llm()
-    agent, ctx = new_call(spy, greet=False)
+    agent, ctx = new_call(spy, greet=False, channel="text")
     session = AgentSession(llm=llm)
     recorder = CallRecorder(session, spy, ctx, model_name())
     recorder.start()

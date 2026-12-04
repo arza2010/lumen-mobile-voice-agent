@@ -118,7 +118,8 @@ class LumenAgent(Agent):
         return await asyncio.to_thread(self.tools_logic.create_handoff, reason, note)
 
 
-def new_call(store, *, force: str | None = None, greet: bool = True) -> tuple[LumenAgent, CallContext]:
-    """Start a call record and build the agent for it."""
-    ctx = CallContext(call_id=store.start_call())
+def new_call(store, *, force: str | None = None, greet: bool = True,
+             channel: str = "voice") -> tuple[LumenAgent, CallContext]:
+    """Start a call record and build the agent for it. channel is "text" for text-mode tests."""
+    ctx = CallContext(call_id=store.start_call(channel))
     return LumenAgent(Tools(store, ctx, force=force), greet=greet), ctx

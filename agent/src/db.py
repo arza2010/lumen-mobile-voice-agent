@@ -40,8 +40,8 @@ class PgStore:
             cur.execute(sql, params)
             return cur.fetchone()[0]
 
-    def start_call(self) -> int:
-        return self._one("INSERT INTO calls DEFAULT VALUES RETURNING id", ())
+    def start_call(self, channel: str = "voice") -> int:
+        return self._one("INSERT INTO calls (channel) VALUES (%s) RETURNING id", (channel,))
 
     _END_FIELDS = {
         "ended_at", "minutes", "outcome", "verified", "llm_model", "stt_audio_seconds",

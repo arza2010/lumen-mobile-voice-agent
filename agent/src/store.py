@@ -13,10 +13,10 @@ class MemoryStore:
         self.test_results = []
         self._next_call = 1
 
-    def start_call(self) -> int:
+    def start_call(self, channel: str = "voice") -> int:
         call_id = self._next_call
         self._next_call += 1
-        self.calls[call_id] = {"verified": False}
+        self.calls[call_id] = {"verified": False, "channel": channel}
         return call_id
 
     def end_call(self, call_id: int, **fields) -> None:
