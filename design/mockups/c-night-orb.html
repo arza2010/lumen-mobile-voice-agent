@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C: Night orb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0E1E22;--bg2:#13292E;--line:#27444B;--text:#E6EFEC;--muted:#8FA9A8;
+    --listen:#5BB8F5;--think:#F2B35A;--speak:#4FD6A6;--hand:#F27A93}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Figtree,system-ui,sans-serif;background:radial-gradient(900px 600px at 28% 22%,#17363B 0,var(--bg) 70%);color:var(--text);line-height:1.45;min-height:100vh}
+  .wrap{max-width:1440px;margin:0 auto;padding:24px 34px 44px}
+  header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  h1{font-family:Fraunces,serif;font-weight:600;font-size:22px}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+  .top{display:grid;grid-template-columns:minmax(380px,520px) 1fr;gap:40px;align-items:center}
+  /* orb */
+  .orbbox{position:relative;aspect-ratio:1;max-width:520px;width:100%}
+  .orbbox svg{width:100%;height:100%;overflow:visible}
+  .orb-core{transform-origin:center;animation:breathe 2.2s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.06)}}
+  .ring{transform-origin:center;animation:spin 18s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.orb-core,.ring{animation:none}}
+  .orbtext{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;transform:translateY(-17%)}
+  .orbtext b{font-family:Fraunces,serif;font-weight:800;font-size:46px;color:#06241B;letter-spacing:-.01em}
+  .orbtext span{font-size:14px;color:#0b3b2d}
+  .states{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+  .states i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  .states .on{color:var(--text)}
+  /* right of orb */
+  .call h2{font-family:Fraunces,serif;font-weight:600;font-size:30px;letter-spacing:-.01em}
+  .call .meta{color:var(--muted);font-size:14px;margin:2px 0 14px}
+  .tx{border-left:3px solid var(--speak);padding:2px 0 2px 14px;margin:6px 0;font-size:16px;max-width:60ch}
+  .tx.u{border-color:var(--listen);color:#CFE3F2}
+  .tx small{display:block;color:var(--muted);font-size:12px}
+  .kpis{display:flex;gap:34px;margin-top:22px;flex-wrap:wrap}
+  .kpis b{font-family:Fraunces,serif;font-weight:800;font-size:54px;line-height:1;display:block}
+  .kpis span{color:var(--muted);font-size:14px;max-width:14ch;display:block}
+  /* lower */
+  .lower{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:34px;margin-top:38px;border-top:1px solid var(--line);padding-top:24px}
+  h3{font-family:Fraunces,serif;font-weight:600;font-size:19px;margin-bottom:12px}
+  .feed{list-style:none;padding:0}
+  .feed li{display:grid;grid-template-columns:14px 1fr auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;align-items:start}
+  .feed li:first-child{border-top:0}
+  .feed i{width:10px;height:10px;border-radius:50%;margin-top:6px}
+  .feed small{display:block;color:var(--muted);font-size:12px}
+  .feed time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+  .rings{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px}
+  .ringg{text-align:center;font-size:12px;color:var(--muted)}
+  .ringg b{display:block;color:var(--text);font-size:14px;font-weight:700}
+  .req{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+  .req:first-of-type{border-top:0}
+  .req small{display:block;color:var(--muted)}
+  .req .row{display:flex;gap:8px;margin-top:8px}
+  button{font:700 13px Figtree;border-radius:99px;padding:7px 16px;border:1.5px solid var(--speak);background:transparent;color:var(--speak);cursor:pointer}
+  button.no{border-color:var(--hand);color:var(--hand)}
+  button:focus-visible{outline:3px solid var(--listen);outline-offset:2px}
+  .wfm{margin-top:14px}
+  .wfm .bar{display:flex;height:16px;border-radius:3px;overflow:hidden;margin:6px 0 4px}
+  .wfm .bar span{display:block}
+  .wfm small{color:var(--muted);font-size:12px}
+  @media (max-width:1000px){.top,.lower{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Lumen Mobile support desk</h1><span class="tag">Layout mockup. All values are placeholders.</span></header>
+
+  <section class="top" aria-label="Live call">
+    <div>
+      <div class="orbbox" role="img" aria-label="Voice orb. The agent is speaking.">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#C9FFEA"/><stop offset=".55" stop-color="#4FD6A6"/><stop offset="1" stop-color="#1C8F6E"/></radialGradient>
+            <filter id="b"><feGaussianBlur stdDeviation="14"/></filter>
+          </defs>
+          <circle cx="200" cy="200" r="150" fill="#4FD6A6" opacity=".25" filter="url(#b)"/>
+          <!-- four state arcs: listening, thinking, speaking, handoff -->
+          <g class="ring" fill="none" stroke-width="10" stroke-linecap="round">
+            <path d="M200 20 A180 180 0 0 1 380 200" stroke="#5BB8F5" opacity=".28"/>
+            <path d="M380 200 A180 180 0 0 1 200 380" stroke="#4FD6A6"/>
+            <path d="M200 380 A180 180 0 0 1 20 200" stroke="#F2B35A" opacity=".28"/>
+            <path d="M20 200 A180 180 0 0 1 200 20" stroke="#F27A93" opacity=".28"/>
+          </g>
+          <g class="orb-core">
+            <circle cx="200" cy="200" r="128" fill="url(#g)"/>
+            <!-- speaking waveform -->
+            <path transform="translate(0 52)" d="M92 200 C112 176 124 224 144 200 S176 152 200 200 S236 248 256 200 S288 176 308 200" fill="none" stroke="#06241B" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="orbtext"><b>Speaking</b><span>02:14</span></div>
+      </div>
+      <div class="states"><span><i style="background:var(--listen)"></i>Listening</span><span><i style="background:var(--think)"></i>Thinking</span><span class="on"><i style="background:var(--speak)"></i>Speaking</span><span><i style="background:var(--hand)"></i>Handoff</span></div>
+    </div>
+
+    <div class="call">
+      <h2>Priya Nair, plan change</h2>
+      <p class="meta">Verified. Account on Lumen Plus 50GB, Riverside.</p>
+      <div class="tx u"><small>Caller</small>“Yes, please go ahead.”</div>
+      <div class="tx"><small>Agent, 0.92 s to first word</small>“I've recorded a request to move you to 5G Unlimited. A manager will review it. It is not applied yet.”</div>
+      <div class="wfm" aria-label="Last turn latency, 0.92 seconds">
+        <small>Last turn, 0.92 s end to end. Under the 1 s target.</small>
+        <div class="bar"><span style="width:6.5%;background:#7FA0A6"></span><span style="width:12%;background:var(--listen)"></span><span style="width:33.7%;background:var(--think)"></span><span style="width:8.7%;background:var(--hand)"></span><span style="width:20.6%;background:var(--speak)"></span></div>
+        <small>Waiting, speech to text, model, tools, voice</small>
+      </div>
+      <div class="kpis">
+        <div><b>12</b><span>calls today</span></div>
+        <div><b>9</b><span>resolved without a human</span></div>
+        <div><b>3</b><span>handoffs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lower">
+    <section>
+      <h3>Live call feed</h3>
+      <ul class="feed">
+        <li><i style="background:var(--speak);box-shadow:0 0 10px var(--speak)"></i><span>Priya Nair, plan change<small>In progress</small></span><time>02:14</time></li>
+        <li><i style="background:#5f7f80"></i><span>Rahul Menon, bill question<small>Resolved</small></span><time>18:31</time></li>
+        <li><i style="background:var(--hand)"></i><span>Not verified, asked for a human<small>Handoff with summary</small></span><time>18:12</time></li>
+        <li><i style="background:#5f7f80"></i><span>Priya Nair, outage in Riverside<small>Ticket T-00001 opened</small></span><time>17:48</time></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Plan change requests</h3>
+      <div class="req">Priya Nair<small>Lumen Plus 50GB to 5G Unlimited</small><div class="row"><button>Approve</button><button class="no">Reject</button></div></div>
+      <div class="req">Meera Iyer<small>Lumen Plus 50GB to Lumen Family Share</small><div class="row"><button>Approve</button><button class="no">Reject</button></div></div>
+      <h3 style="margin-top:20px">Cost and tests</h3>
+      <p style="font-size:14px;color:var(--muted)">$0.09 per call and $0.018 per minute, estimates. 14 of 17 test lines pass.</p>
+    </section>
+
+    <section>
+      <h3>Credits used this month</h3>
+      <div class="rings">
+        <div class="ringg"><svg viewBox="0 0 100 100" width="100"><circle cx="50" cy="50" r="40" fill="none" stroke="#27444B" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="#F27A93" stroke-width="10" stroke-linecap="round" stroke-dasharray="181 251" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#E6EFEC" font-size="18" font-weight="700" font-family="Figtree">72%</text></svg><b>LiveKit Inference</b>$1.80 of $2.50, over 70%</div>
+        <div class="ringg"><svg viewBox="0 0 100 100" width="100"><circle cx="50" cy="50" r="40" fill="none" stroke="#27444B" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="#4FD6A6" stroke-width="10" stroke-linecap="round" stroke-dasharray="30 251" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#E6EFEC" font-size="18" font-weight="700" font-family="Figtree">12%</text></svg><b>OpenRouter</b>$0.60 of $5 limit</div>
+        <div class="ringg"><svg viewBox="0 0 100 100" width="100"><circle cx="50" cy="50" r="40" fill="none" stroke="#27444B" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="#4FD6A6" stroke-width="10" stroke-linecap="round" stroke-dasharray="8 251" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#E6EFEC" font-size="18" font-weight="700" font-family="Figtree">3%</text></svg><b>Agent minutes</b>31 of 1,000</div>
+        <div class="ringg"><svg viewBox="0 0 100 100" width="100"><circle cx="50" cy="50" r="40" fill="none" stroke="#27444B" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="#4FD6A6" stroke-width="10" stroke-linecap="round" stroke-dasharray="3 251" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#E6EFEC" font-size="18" font-weight="700" font-family="Figtree">1%</text></svg><b>Web call minutes</b>62 of 5,000</div>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

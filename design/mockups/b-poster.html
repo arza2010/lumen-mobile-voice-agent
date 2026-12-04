@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B: Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--cobalt:#2438F2;--cobalt-lt:#AEB8FF;--ink:#12141F;--paper:#F3F5F8;--line:#D5DAE3;--teal:#00A88F;--sun:#F2B705;--alarm:#E8431A;--muted:#5A6275}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Schibsted Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.4}
+  .shell{display:grid;grid-template-columns:380px 1fr;min-height:100vh;max-width:1440px;margin:0 auto}
+  aside{background:var(--cobalt);color:#fff;padding:28px 30px;display:flex;flex-direction:column;gap:26px}
+  aside h1{font-weight:900;font-size:19px;letter-spacing:-.01em}
+  .note{font-size:12px;color:#CBD2FF}
+  .big{font-weight:900;font-size:128px;line-height:.82;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  .big.m{font-size:96px}
+  .cap{font-size:17px;font-weight:500;margin-top:8px;max-width:20ch}
+  .rule{border:0;border-top:2px solid #ffffff55}
+  .cost{display:flex;gap:28px}.cost b{font-size:30px;font-weight:900;display:block;letter-spacing:-.02em}.cost span{font-size:13px;color:#CBD2FF}
+  main{padding:28px 34px 40px}
+  h2{font-weight:900;font-size:26px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;max-width:62ch;margin:4px 0 16px}
+  /* waterfall */
+  .wf{position:relative;padding-bottom:6px}
+  .wf .row{display:grid;grid-template-columns:230px 1fr 64px;align-items:center;height:64px}
+  .wf .lbl{font-size:13px;padding-right:14px;line-height:1.3}
+  .wf .lbl b{display:block;font-weight:700;font-size:14px}
+  .track{position:relative;height:64px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+  .track::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px solid var(--alarm)}
+  .seg{position:absolute;top:19px;height:26px;z-index:1}
+  .tot{font-weight:900;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+  .tot.bad{color:var(--alarm)}
+  .axis{display:grid;grid-template-columns:230px 1fr 64px;font-size:12px;color:var(--muted)}
+  .axis .scale{position:relative;height:18px}
+  .axis .scale span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+  .axis .scale span:first-child{transform:none}
+  .axis .scale span:last-child{transform:translateX(-100%)}
+  .axis .scale .tg{color:var(--alarm);font-weight:700}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:12px 0 0}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+  /* dumbbell */
+  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;margin-top:34px}
+  .dumb{display:grid;grid-template-columns:130px 1fr;gap:8px 12px;align-items:center;font-size:14px}
+  .dtrack{position:relative;height:22px;border-bottom:2px solid var(--line)}
+  .dtrack .rng{position:absolute;height:6px;top:8px;background:var(--ink);opacity:.22}
+  .dtrack .med{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+  .dtrack .slow{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-50%)}
+  .dtrack .tick{position:absolute;top:-2px;height:24px;border-left:3px solid var(--alarm)}
+  .dtrack .slow.bad,.dtrack .med.bad{border-color:var(--alarm)}
+  .dtrack .med.bad{background:var(--alarm)}
+  h3{font-weight:900;font-size:19px;letter-spacing:-.01em;margin-bottom:10px}
+  .req{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-top:2px solid var(--ink)}
+  .req div small{display:block;color:var(--muted);font-size:13px}
+  .btns{display:flex;gap:8px;align-items:center}
+  button{font:700 14px "Schibsted Grotesk";padding:8px 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0;cursor:pointer}
+  button.yes{background:var(--ink);color:#fff}
+  button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+  .feed{list-style:none;padding:0}
+  .feed li{display:grid;grid-template-columns:62px 1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+  .feed time{color:var(--muted);font-variant-numeric:tabular-nums}
+  .pill{font-weight:700;font-size:12px;padding:2px 8px;border:2px solid var(--ink)}
+  .pill.live{background:var(--sun);border-color:var(--sun)} .pill.hand{border-color:var(--alarm);color:var(--alarm)}
+  /* credits */
+  .credit{margin:12px 0}
+  .credit .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+  .meter{position:relative;height:16px;background:var(--line)}
+  .meter i{position:absolute;inset:0 auto 0 0;background:var(--cobalt)}
+  .meter i.warn{background:var(--alarm)}
+  .meter em{position:absolute;top:-4px;bottom:-4px;left:70%;border-left:2px solid var(--ink)}
+  @media (max-width:1000px){.shell{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.big{font-size:88px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div><h1>Lumen Mobile support desk</h1><p class="note">Layout mockup. All values are placeholders.</p></div>
+  <div><div class="big">12</div><div class="cap">calls today</div></div>
+  <div><div class="big m">9</div><div class="cap">resolved without a human</div></div>
+  <div><div class="big m">3</div><div class="cap">handed off with a summary</div></div>
+  <hr class="rule">
+  <div class="cost"><div><b>$0.09</b><span>per call, estimate</span></div><div><b>$0.018</b><span>per minute, estimate</span></div></div>
+</aside>
+
+<main>
+  <h2>Every turn of the live call, in time</h2>
+  <p class="sub">Priya Nair, plan change, 02:14 in. Each bar runs from the caller going quiet to the agent starting to speak. The red line is the 1 second target.</p>
+
+  <div class="wf" role="img" aria-label="Latency waterfall for three turns: 0.92, 1.15 and 1.53 seconds; the third is over the 1 second target">
+    <div class="row"><div class="lbl"><b>Turn 1</b>“I want to move to the 5G unlimited plan.”</div>
+      <div class="track">
+        <span class="seg" style="left:0;width:9%;background:var(--cobalt-lt)"></span>
+        <span class="seg" style="left:9%;width:14%;background:var(--cobalt)"></span>
+        <span class="seg" style="left:23%;width:20%;background:var(--ink)"></span>
+        <span class="seg" style="left:43%;width:3.5%;background:var(--teal)"></span>
+        <span class="seg" style="left:46.5%;width:11%;background:var(--sun)"></span></div><div class="tot bad">1.15 s</div></div>
+    <div class="row"><div class="lbl"><b>Turn 2</b>“Yes, please go ahead.”</div>
+      <div class="track">
+        <span class="seg" style="left:0;width:6%;background:var(--cobalt-lt)"></span>
+        <span class="seg" style="left:6%;width:11%;background:var(--cobalt)"></span>
+        <span class="seg" style="left:17%;width:15.5%;background:var(--ink)"></span>
+        <span class="seg" style="left:32.5%;width:4%;background:var(--teal)"></span>
+        <span class="seg" style="left:36.5%;width:9.5%;background:var(--sun)"></span></div><div class="tot">0.92 s</div></div>
+    <div class="row"><div class="lbl"><b>Turn 3</b>“Wait, I meant last month.”</div>
+      <div class="track">
+        <span class="seg" style="left:0;width:10%;background:var(--cobalt-lt)"></span>
+        <span class="seg" style="left:10%;width:17%;background:var(--cobalt)"></span>
+        <span class="seg" style="left:27%;width:35.5%;background:var(--ink)"></span>
+        <span class="seg" style="left:62.5%;width:14%;background:var(--sun)"></span></div><div class="tot bad">1.53 s</div></div>
+    <div class="axis"><span></span><div class="scale"><span style="left:0">0</span><span style="left:25%">0.5 s</span><span class="tg" style="left:50%">1 s target</span><span style="left:75%">1.5 s</span><span style="left:100%">2.0 s</span></div><span></span></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--cobalt-lt)"></i>Waiting for the caller to finish</span>
+    <span><i style="background:var(--cobalt)"></i>Speech to text</span>
+    <span><i style="background:var(--ink)"></i>Model</span>
+    <span><i style="background:var(--teal)"></i>Tools</span>
+    <span><i style="background:var(--sun)"></i>Voice</span>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h3>Median and slowest, all calls</h3>
+      <div class="dumb">
+        <span>Speech to text</span><div class="dtrack"><i class="rng" style="left:15.5%;width:15.5%"></i><i class="tick" style="left:25%"></i><i class="med" style="left:15.5%"></i><i class="slow" style="left:31%"></i></div>
+        <span>Model</span><div class="dtrack"><i class="rng" style="left:21%;width:26.5%"></i><i class="tick" style="left:25%"></i><i class="med" style="left:21%"></i><i class="slow bad" style="left:47.5%"></i></div>
+        <span>Tools</span><div class="dtrack"><i class="rng" style="left:4%;width:6.5%"></i><i class="tick" style="left:15%"></i><i class="med" style="left:4%"></i><i class="slow" style="left:10.5%"></i></div>
+        <span>Voice</span><div class="dtrack"><i class="rng" style="left:12%;width:13.5%"></i><i class="tick" style="left:15%"></i><i class="med" style="left:12%"></i><i class="slow bad" style="left:25.5%"></i></div>
+        <span>End to end</span><div class="dtrack"><i class="rng" style="left:54%;width:41%"></i><i class="tick" style="left:50%"></i><i class="med bad" style="left:54%"></i><i class="slow bad" style="left:95%"></i></div>
+      </div>
+      <p class="sub" style="margin-top:10px">Filled dot is the median. Hollow dot is the slowest. Red ticks are the targets, on a 0 to 2 second scale.</p>
+
+      <h3 style="margin-top:26px">Live call feed</h3>
+      <ul class="feed">
+        <li><time>02:14</time><span>Priya Nair, plan change</span><span class="pill live">Live</span></li>
+        <li><time>18:31</time><span>Rahul Menon, bill question</span><span class="pill">Resolved</span></li>
+        <li><time>18:12</time><span>Not verified, asked for a human</span><span class="pill hand">Handoff</span></li>
+        <li><time>17:48</time><span>Priya Nair, outage in Riverside</span><span class="pill">Ticket T-00001</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Plan change requests</h3>
+      <div class="req"><div>Priya Nair<small>Lumen Plus 50GB to 5G Unlimited</small></div><div class="btns"><button class="yes">Approve</button><button>Reject</button></div></div>
+      <div class="req"><div>Meera Iyer<small>Lumen Plus 50GB to Lumen Family Share</small></div><div class="btns"><button class="yes">Approve</button><button>Reject</button></div></div>
+
+      <h3 style="margin-top:26px">Credits used this month</h3>
+      <div class="credit"><div class="t"><span>LiveKit Inference, $1.80 of $2.50</span><b style="color:var(--alarm)">72%, over the 70% warning</b></div><div class="meter"><i class="warn" style="width:72%"></i><em></em></div></div>
+      <div class="credit"><div class="t"><span>OpenRouter, $0.60 of $5 limit</span><b>12%</b></div><div class="meter"><i style="width:12%"></i><em></em></div></div>
+      <div class="credit"><div class="t"><span>Agent minutes, 31 of 1,000</span><b>3%</b></div><div class="meter"><i style="width:3%"></i><em></em></div></div>
+      <div class="credit"><div class="t"><span>Web call minutes, 62 of 5,000</span><b>1%</b></div><div class="meter"><i style="width:1%"></i><em></em></div></div>
+      <p class="sub">The black tick on each bar marks 70%.</p>
+    </section>
+  </div>
+</main>
+</div>
+</body>
+</html>

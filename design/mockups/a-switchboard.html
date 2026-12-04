@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: Switchboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --steel:#D6DBD7; --steel-2:#C5CBC6; --ink:#1E1F1C; --bakelite:#262522; --bakelite-2:#33322E;
+    --brass:#B8893B; --lamp-amber:#FFB21A; --lamp-green:#38C27F; --lamp-red:#E5483A; --text-on-dark:#EDEAE0; --muted:#5C615C;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Archivo,system-ui,sans-serif;background:var(--steel);color:var(--ink);font-stretch:100%;line-height:1.4}
+  .wrap{max-width:1440px;margin:0 auto;padding:20px 28px 40px}
+  header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+  h1{font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:-.01em}
+  .tag{font-size:12px;color:var(--muted);border:1px solid #9AA29B;border-radius:3px;padding:3px 8px}
+  /* board */
+  .board{background:var(--bakelite);border-radius:10px;padding:18px 22px 20px;color:var(--text-on-dark);
+    box-shadow:inset 0 0 0 2px #0e0e0d, inset 0 0 0 4px #4a483f}
+  .board h2{font-stretch:112%;font-weight:700;font-size:15px;margin-bottom:2px}
+  .board p.sub{font-size:13px;color:#A9A596}
+  svg.pipe{width:100%;height:auto;display:block;margin-top:6px}
+  .jackname{font:700 15px Archivo;font-stretch:112%;fill:#EDEAE0}
+  .val{font:800 34px Archivo;font-stretch:100%;fill:#EDEAE0}
+  .small{font:500 13px Archivo;fill:#A9A596}
+  .lamp{animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){.lamp{animation:none}}
+  .e2e{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:14px;color:#D9D4C4}
+  .e2e b{color:var(--lamp-amber);font-weight:800;font-size:18px}
+  /* lower grid */
+  .grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;margin-top:18px}
+  .panel{background:var(--steel-2);border-radius:8px;padding:16px 18px;box-shadow:inset 0 1px 0 #ffffff66, 0 1px 0 #00000022}
+  .panel h3{font-stretch:112%;font-weight:700;font-size:15px;margin-bottom:10px}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .kpi b{display:block;font-weight:800;font-size:44px;line-height:1;font-stretch:90%}
+  .kpi span{font-size:13px;color:var(--muted)}
+  .feed{list-style:none;padding:0}
+  .feed li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #AEB5AF;font-size:14px}
+  .feed li:first-child{border-top:0}
+  .dot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px #0003 inset}
+  .dot.live{background:var(--lamp-amber);box-shadow:0 0 10px 2px #FFB21A99;animation:glow 1.6s infinite}
+  .dot.ok{background:var(--lamp-green)} .dot.hand{background:var(--lamp-red)}
+  @media (prefers-reduced-motion:reduce){.dot.live{animation:none}}
+  .feed small{display:block;color:var(--muted);font-size:12px}
+  .feed time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+  /* gauges */
+  .gauges{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+  .g text{font-family:Archivo}
+  .gauge-name{font-size:12px;fill:#3b403b} .gauge-val{font-size:13px;font-weight:700;fill:#1E1F1C}
+  /* requests */
+  .req{border-top:1px solid #AEB5AF;padding:10px 0;font-size:14px}
+  .req:first-of-type{border-top:0}
+  .req .row{display:flex;gap:8px;margin-top:8px}
+  button{font:700 13px Archivo;font-stretch:105%;border-radius:4px;padding:6px 14px;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+  button.yes{background:var(--ink);color:var(--steel)}
+  button:focus-visible{outline:3px solid #1B5BFF;outline-offset:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:5px 0;border-top:1px solid #AEB5AF} tr:first-child td{border-top:0}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Lumen Mobile support desk</h1>
+    <span class="tag">Layout mockup. All values are placeholders.</span>
+  </header>
+
+  <section class="board" aria-label="Call pipeline latency">
+    <h2>Where the time goes on a call</h2>
+    <p class="sub">Median per step, with the slowest below it. A green cable means the median beats its target.</p>
+    <svg class="pipe" viewBox="0 0 1344 250" role="img" aria-label="Pipeline: caller, speech-to-text 0.31 seconds, model 0.42 seconds, tools 80 milliseconds, voice 0.24 seconds">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- cables -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M168 132 C228 224 280 224 340 132" stroke="#38C27F" stroke-width="10"/>
+        <path d="M420 132 C480 224 532 224 592 132" stroke="#38C27F" stroke-width="10"/>
+        <path d="M672 132 C732 224 784 224 844 132" stroke="#38C27F" stroke-width="10"/>
+        <path d="M924 132 C984 224 1036 224 1096 132" stroke="#38C27F" stroke-width="10"/>
+      </g>
+      <!-- jacks -->
+      <g>
+        <g transform="translate(128 132)"><circle r="40" fill="#1a1917" stroke="#8a8579" stroke-width="3"/><circle r="22" fill="#0a0a09"/><circle class="lamp" cy="-62" r="9" fill="#FFB21A" filter="url(#glow)"/><text class="jackname" y="-92" text-anchor="middle">Caller</text></g>
+        <g transform="translate(380 132)"><circle r="40" fill="#1a1917" stroke="#8a8579" stroke-width="3"/><circle r="22" fill="#0a0a09"/><circle cy="-62" r="9" fill="#38C27F" filter="url(#glow)"/><text class="jackname" y="-92" text-anchor="middle">Speech to text</text></g>
+        <g transform="translate(632 132)"><circle r="40" fill="#1a1917" stroke="#8a8579" stroke-width="3"/><circle r="22" fill="#0a0a09"/><circle cy="-62" r="9" fill="#38C27F" filter="url(#glow)"/><text class="jackname" y="-92" text-anchor="middle">Model</text></g>
+        <g transform="translate(884 132)"><circle r="40" fill="#1a1917" stroke="#8a8579" stroke-width="3"/><circle r="22" fill="#0a0a09"/><circle cy="-62" r="9" fill="#38C27F" filter="url(#glow)"/><text class="jackname" y="-92" text-anchor="middle">Tools</text></g>
+        <g transform="translate(1136 132)"><circle r="40" fill="#1a1917" stroke="#8a8579" stroke-width="3"/><circle r="22" fill="#0a0a09"/><circle cy="-62" r="9" fill="#38C27F" filter="url(#glow)"/><text class="jackname" y="-92" text-anchor="middle">Voice</text></g>
+      </g>
+      <!-- values under jacks -->
+    </svg>
+    <!-- value strip as HTML so it wraps cleanly -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:-10px">
+      <div><div class="small">The call starts here</div></div>
+      <div><div class="val">0.31 s</div><div class="small">slowest 0.62 s, target under 0.5 s</div></div>
+      <div><div class="val">0.42 s</div><div class="small">slowest 0.95 s, target under 0.5 s</div></div>
+      <div><div class="val">80 ms</div><div class="small">slowest 210 ms, target under 300 ms</div></div>
+      <div><div class="val">0.24 s</div><div class="small">slowest 0.51 s, target under 0.3 s</div></div>
+    </div>
+    <div class="e2e" style="margin-top:14px;border-top:1px solid #4a483f;padding-top:10px">
+      <span class="dot" style="background:#FFB21A;box-shadow:0 0 8px #FFB21A99"></span>
+      End to end <b>1.08 s</b> median, 1.90 s slowest. Target is under 1 s.
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-label="Calls">
+      <h3>Today</h3>
+      <div class="kpis">
+        <div class="kpi"><b>12</b><span>calls</span></div>
+        <div class="kpi"><b>9</b><span>resolved without a human</span></div>
+        <div class="kpi"><b>3</b><span>handoffs</span></div>
+      </div>
+      <h3>Live call feed</h3>
+      <ul class="feed">
+        <li><span class="dot live"></span><span>Priya Nair, plan change<small>Speaking. 5G Unlimited request in progress</small></span><time>02:14</time></li>
+        <li><span class="dot ok"></span><span>Rahul Menon, bill question<small>Resolved</small></span><time>18:31</time></li>
+        <li><span class="dot hand"></span><span>Not verified, asked for a human<small>Handoff with summary</small></span><time>18:12</time></li>
+        <li><span class="dot ok"></span><span>Priya Nair, outage in Riverside<small>Ticket T-00001 opened</small></span><time>17:48</time></li>
+        <li><span class="dot ok"></span><span>Tenzin Wangchuk, plan and renewal<small>Resolved</small></span><time>17:20</time></li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-label="Requests and tickets">
+      <h3>Plan change requests</h3>
+      <div class="req"><b>Priya Nair</b>, Lumen Plus 50GB to 5G Unlimited
+        <div class="row"><button class="yes">Approve</button><button>Reject</button></div></div>
+      <div class="req"><b>Meera Iyer</b>, Lumen Plus 50GB to Lumen Family Share
+        <div class="row"><button class="yes">Approve</button><button>Reject</button></div></div>
+      <h3 style="margin-top:14px">Test lines</h3>
+      <table><tr><td>Passed</td><td>14 of 17</td></tr><tr><td>Failing</td><td>Lines 9, 10, 11 (interruptions)</td></tr></table>
+      <h3 style="margin-top:14px">Cost</h3>
+      <table><tr><td>Per call (estimate)</td><td>$0.09</td></tr><tr><td>Per minute (estimate)</td><td>$0.018</td></tr></table>
+    </section>
+
+    <section class="panel" aria-label="Credits and usage">
+      <h3>Credits left this month</h3>
+      <svg class="g" viewBox="0 0 400 330" width="100%" role="img" aria-label="Four gauges: LiveKit Inference 72 percent used, agent minutes 3 percent, WebRTC 1 percent, OpenRouter 12 percent">
+        <defs><path id="arc" d="M10 0 A80 80 0 0 1 170 0" /></defs>
+        <!-- gauge helper repeated by hand -->
+        <g transform="translate(100 110)">
+          <path d="M-80 0 A80 80 0 0 1 80 0" fill="none" stroke="#9AA29B" stroke-width="14" stroke-linecap="round"/>
+          <path d="M-80 0 A80 80 0 0 1 50.8 -61.8" fill="none" stroke="#E5483A" stroke-width="14" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="39.4" y2="-47.9" stroke="#1E1F1C" stroke-width="4" stroke-linecap="round"/><circle r="7" fill="#1E1F1C"/>
+          <text class="gauge-val" y="30" text-anchor="middle">72% used</text>
+          <text class="gauge-name" y="48" text-anchor="middle">LiveKit Inference, $1.80 of $2.50</text>
+        </g>
+        <g transform="translate(300 110)">
+          <path d="M-80 0 A80 80 0 0 1 80 0" fill="none" stroke="#9AA29B" stroke-width="14" stroke-linecap="round"/>
+          <path d="M-80 0 A80 80 0 0 1 -79.6 -7.5" fill="none" stroke="#38C27F" stroke-width="14" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="-61.7" y2="-5.8" stroke="#1E1F1C" stroke-width="4" stroke-linecap="round"/><circle r="7" fill="#1E1F1C"/>
+          <text class="gauge-val" y="30" text-anchor="middle">3% used</text>
+          <text class="gauge-name" y="48" text-anchor="middle">Agent minutes, 31 of 1,000</text>
+        </g>
+        <g transform="translate(100 270)">
+          <path d="M-80 0 A80 80 0 0 1 80 0" fill="none" stroke="#9AA29B" stroke-width="14" stroke-linecap="round"/>
+          <path d="M-80 0 A80 80 0 0 1 -80 -2.5" fill="none" stroke="#38C27F" stroke-width="14" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="-62" y2="-1.9" stroke="#1E1F1C" stroke-width="4" stroke-linecap="round"/><circle r="7" fill="#1E1F1C"/>
+          <text class="gauge-val" y="30" text-anchor="middle">1% used</text>
+          <text class="gauge-name" y="48" text-anchor="middle">Web call minutes, 62 of 5,000</text>
+        </g>
+        <g transform="translate(300 270)">
+          <path d="M-80 0 A80 80 0 0 1 80 0" fill="none" stroke="#9AA29B" stroke-width="14" stroke-linecap="round"/>
+          <path d="M-80 0 A80 80 0 0 1 -74.4 -29.4" fill="none" stroke="#38C27F" stroke-width="14" stroke-linecap="round"/>
+          <line x1="0" y1="0" x2="-57.7" y2="-22.8" stroke="#1E1F1C" stroke-width="4" stroke-linecap="round"/><circle r="7" fill="#1E1F1C"/>
+          <text class="gauge-val" y="30" text-anchor="middle">12% used</text>
+          <text class="gauge-name" y="48" text-anchor="middle">OpenRouter, $0.60 of $5 limit</text>
+        </g>
+      </svg>
+      <p style="font-size:13px;color:var(--muted)">Needle past 70% turns red and shows a warning. Figures marked as estimates unless the provider reports them.</p>
+    </section>
+  </div>
+</div>
+</body>
+</html>
