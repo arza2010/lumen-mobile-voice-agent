@@ -1,0 +1,9 @@
+{
+  "_note": "Mock plan catalogue. Prices per month in INR.",
+  "plans": [
+    {"name": "Lumen Basic 10GB", "price": 399.0, "data": "10 GB", "five_g": false},
+    {"name": "Lumen Plus 50GB", "price": 799.0, "data": "50 GB", "five_g": false},
+    {"name": "Lumen Family Share", "price": 1499.0, "data": "150 GB shared by 4 lines", "five_g": true},
+    {"name": "5G Unlimited", "price": 999.0, "data": "Unlimited", "five_g": true}
+  ]
+}
