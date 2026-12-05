@@ -20,3 +20,6 @@ agent/reports/*
 
 .DS_Store
 claude-code-start-prompt.md
+
+# the demo video work stays on this machine only
+video/
