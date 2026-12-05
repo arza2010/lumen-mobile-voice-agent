@@ -156,6 +156,21 @@ export default async function OverviewPage({
               : `$${agentUsd.toFixed(4)} average over ${o.voice.calls} live calls, estimated. At ₹${ASSUMPTIONS.inrPerUsd} per dollar (assumption).`}
           </p>
         </div>
+        <div className="m-kpi">
+          <h2>Caller rating</h2>
+          <p className="m-num">
+            {o.rating.avg === null ? (
+              'no ratings'
+            ) : (
+              <CountUp to={o.rating.avg} decimals={1} suffix=" / 5" />
+            )}
+          </p>
+          <p className="m-sub">
+            {o.rating.avg === null
+              ? 'Callers rate the call on the screen after it ends.'
+              : `${o.rating.count} of ${o.rating.voiceCalls} live calls were rated. Testers of this demo, not real customers.`}
+          </p>
+        </div>
         <div className={`m-kpi ${e2e === null ? '' : speedOk ? 'good' : 'bad'}`}>
           <h2>Time to first word</h2>
           <p className="m-num">

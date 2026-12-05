@@ -27,6 +27,8 @@ from tools import HANDOFF_REASONS
 REPO = Path(__file__).resolve().parents[2]
 TOOL_NAMES = {"lookup_account", "propose_plan_change", "confirm_plan_change",
               "check_outage", "open_ticket", "create_handoff"}
+# Plus LiveKit's prebuilt end_call (R10). It has no logic of ours, so it is not in TOOL_NAMES.
+ALL_TOOL_NAMES = TOOL_NAMES | {"end_call"}
 
 
 def tool(agent, name):
@@ -35,9 +37,9 @@ def tool(agent, name):
 
 # ---- tools reach the logic and the store ---------------------------------------------------
 
-async def test_agent_exposes_exactly_the_six_tools():
+async def test_agent_exposes_exactly_the_six_tools_plus_end_call():
     agent, _ = new_call(MemoryStore(), greet=False)
-    assert {t.info.name for t in agent.tools} == TOOL_NAMES
+    assert {t.info.name for t in agent.tools} == ALL_TOOL_NAMES
 
 
 async def test_every_tool_has_a_description_for_the_model():
@@ -199,11 +201,29 @@ async def test_recorder_outcomes(tmp_path):
         ({"handoff_made": True}, [("user", "human please", {}), ("assistant", "Done.", {})], "handoff"),
         ({}, [("user", "hello", {}), ("assistant", "Hi.", {})], "resolved"),
         ({}, [("assistant", "Hello.", {}), ("user", "what is my bill", {})], "abandoned"),
+        # Said goodbye after being helped, hung up before the agent's reply: finished, not abandoned.
+        ({}, [("assistant", "Hello.", {}), ("user", "my bill?", {}), ("assistant", "799 rupees. Anything else?", {}),
+              ("user", "Not really.", {})], "resolved"),
+        # Same sign-off straight after the greeting: nothing was done, so it still counts as left early.
+        ({}, [("assistant", "Hello.", {}), ("user", "No thanks.", {})], "abandoned"),
+        # A question that merely starts with "no" is a request, not a goodbye.
+        ({}, [("assistant", "Hello.", {}), ("user", "my bill?", {}), ("assistant", "799 rupees. Anything else?", {}),
+              ("user", "No, what about my renewal date", {})], "abandoned"),
     ]
     for changes, turns, expected in cases:
         store = MemoryStore()
         ctx, _ = await run_call(tmp_path, store, changes, turns)
         assert store.calls[ctx.call_id]["outcome"] == expected
+
+
+def test_is_closing_only_matches_short_sign_offs():
+    from metrics import is_closing
+    for yes in ["Not really.", "Alright. That's it. Thank you.", "No, that's all.", "Okay thanks, bye",
+                "Nothing else, thank you so much"]:
+        assert is_closing(yes), yes
+    for no in ["No, I want a person", "No wait, what about my plan", "Thanks. What is my renewal date?",
+               "What is my bill", "", "Yes"]:
+        assert not is_closing(no), no
 
 
 async def test_recorder_saves_caller_and_a_report_file_you_can_open(tmp_path):

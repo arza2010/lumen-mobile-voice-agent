@@ -2,6 +2,7 @@
 import json
 import re
 from contextlib import asynccontextmanager
+from unittest.mock import MagicMock, patch
 
 from livekit.agents import AgentSession
 from livekit.agents.llm import ChatMessage, FunctionCall
@@ -13,6 +14,10 @@ from prompts import GREETING
 from store import MemoryStore
 
 KNOWN_AMOUNTS = re.compile(r"\b(799|749|399|1499|1649|428|899)\b")
+
+
+async def _done():
+    return None
 
 
 class SpyStore:
@@ -113,12 +118,16 @@ async def open_convo(store, *, greet: bool = True, channel: str = "text"):
     recorder = CallRecorder(session, spy, ctx, model_name())
     recorder.start()
     convo = Convo(session, agent, ctx, recorder, spy, llm)
+    # end_call shuts down the job, which a text test does not have. Give it a stand-in job.
+    fake_job = MagicMock()
+    fake_job.delete_room = MagicMock(side_effect=lambda: _done())
     try:
-        async with session:
-            await session.start(agent)
-            if greet:
-                await convo.greet()
-            yield convo
+        with patch("livekit.agents.beta.tools.end_call.get_job_context", return_value=fake_job):
+            async with session:
+                await session.start(agent)
+                if greet:
+                    await convo.greet()
+                yield convo
     finally:
         convo.report = await recorder.finish()
         budget.add_finished(model_name(), convo.report["llm_in_tokens"], convo.report["llm_out_tokens"])

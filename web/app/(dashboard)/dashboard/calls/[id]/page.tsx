@@ -174,6 +174,14 @@ export default async function CallPage({ params }: { params: Promise<{ id: strin
               Outage ticket T-{String(t.id).padStart(5, '0')} for {t.area}.
             </p>
           ))}
+          <h3 className="m-h3">Caller rating</h3>
+          <p className="m-line">
+            {c.rating === null
+              ? c.channel === 'voice'
+                ? 'The caller did not rate this call.'
+                : 'Only live voice calls are rated.'
+              : `The caller rated this call ${c.rating} out of 5.`}
+          </p>
           <h3 className="m-h3">What it cost</h3>
           <p className="m-line">
             {c.costUsd === null ? 'Not logged yet.' : `About $${c.costUsd.toFixed(4)} (estimate).`}{' '}

@@ -6,6 +6,7 @@ never stalls the call and turns land in order.
 """
 import asyncio
 import json
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,29 @@ from pricing import estimate_cost
 REPORTS_DIR = Path(__file__).resolve().parent.parent / "reports"
 TURN_METRICS = ("transcription_delay", "end_of_turn_delay", "llm_node_ttft",
                 "tts_node_ttfb", "e2e_latency")
+
+
+# A caller who answers "anything else?" with a goodbye has finished; hanging up then is not leaving
+# mid-request. A line counts as closing only if every word is a polite or negative filler word, so
+# "no, I want a person" or "no wait, what about my plan" never match.
+_CLOSING_WORDS = set(
+    "no nope nah nothing not really thats that's that is all it its it's else anything thanks thank "
+    "you so much very for your help bye goodbye ok okay alright great good fine im i'm i done set "
+    "cheers nice have a day take care sir madam please yes yeah yep sure well then".split()
+)
+_CLOSING_SIGNALS = set(
+    "no nope nah nothing not thanks thank bye goodbye done set cheers all".split()
+)
+
+
+def is_closing(text: str) -> bool:
+    """True for a short sign-off such as 'Not really.' or 'Alright, that's it. Thank you.'"""
+    if "?" in text:
+        return False
+    words = re.sub(r"[^a-z' ]", " ", text.lower().replace("\u2019", "'")).split()
+    if not words or len(words) > 10:
+        return False
+    return all(w in _CLOSING_WORDS for w in words) and any(w in _CLOSING_SIGNALS for w in words)
 
 
 class CallRecorder:
@@ -86,8 +110,13 @@ class CallRecorder:
     def outcome(self) -> str:
         if self.ctx.handoff_made:
             return "handoff"
-        # The caller spoke last and got no answer: they left mid-request.
         if self._last_role == "user":
+            # The caller spoke last and the call ended before the agent answered. If that last line
+            # was a sign-off after the agent had replied at least once (greeting plus a reply), the
+            # caller was done and hung up. Otherwise they left mid-request.
+            replies = sum(1 for t in self.turns if t["role"] == "assistant")
+            if replies >= 2 and is_closing(self.turns[-1]["text"]):
+                return "resolved"
             return "abandoned"
         return "resolved"
 

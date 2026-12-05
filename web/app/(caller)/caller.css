@@ -1094,3 +1094,57 @@
 .caller .top b {
   white-space: nowrap;
 }
+
+/* ---------- rating after the call ---------- */
+.caller .rate {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 3px solid var(--ink);
+}
+.caller .rate h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.caller .rate-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.caller .rate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
+}
+.caller .rate-btn b {
+  font-size: 22px;
+  line-height: 1;
+}
+.caller .rate-btn span {
+  font-size: 12px;
+}
+.caller .rate-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.caller .rate-btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ochre);
+}
+.caller .rate-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.caller .rate .fine {
+  margin-top: 10px;
+}

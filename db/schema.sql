@@ -127,3 +127,8 @@ ALTER TABLE test_results ADD COLUMN IF NOT EXISTS rule    TEXT;
 -- Added for the call replay: when each turn was logged. Older calls have no value, and the replay
 -- says so instead of guessing where their tool steps fell.
 ALTER TABLE turns ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ;
+
+-- Added for the caller rating: a 1 to 5 score the caller gives on the after-call screen. Null means
+-- the caller did not rate. Ratings come from testers of this demo, not real customers.
+ALTER TABLE calls ADD COLUMN IF NOT EXISTS rating   SMALLINT CHECK (rating BETWEEN 1 AND 5);
+ALTER TABLE calls ADD COLUMN IF NOT EXISTS rated_at TIMESTAMPTZ;

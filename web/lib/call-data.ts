@@ -27,6 +27,7 @@ export type CallDetail = {
   minutes: number | null;
   who: string | null;
   verified: boolean;
+  rating: number | null; // the caller's own 1 to 5, null if they did not rate
   costUsd: number | null;
   tokensIn: number | null;
   tokensOut: number | null;
@@ -95,6 +96,7 @@ export async function getCallDetail(id: number): Promise<CallDetail | null> {
     minutes: num(c.minutes),
     who: c.caller_name ? String(c.caller_name) : null,
     verified: Boolean(c.verified),
+    rating: num(c.rating),
     costUsd: num(c.est_cost_usd),
     tokensIn: num(c.llm_in_tokens),
     tokensOut: num(c.llm_out_tokens),

@@ -97,6 +97,8 @@ export type Overview = {
     turns: number;
   };
   simulatedAvgCostUsd: number | null;
+  /** Ratings callers gave after live voice calls. Testers of this demo, not real customers. */
+  rating: { avg: number | null; count: number; voiceCalls: number };
   containment: { all: number | null; voice: number | null; simulated: number | null };
   requests: QueueRequest[];
   requestsPending: number;
@@ -132,7 +134,7 @@ async function loadOverview(source: Source): Promise<Overview> {
 
   const [callRows, latRows, reqRows, reqCount, hoRows, tkRows, areaTk, firstRow] =
     await Promise.all([
-      sql`SELECT c.id, c.channel, c.outcome, c.est_cost_usd, c.minutes, c.started_at,
+      sql`SELECT c.id, c.channel, c.outcome, c.est_cost_usd, c.minutes, c.started_at, c.rating,
           coalesce((SELECT array_agg(name ORDER BY id) FROM tool_calls WHERE call_id = c.id), '{}') AS tools,
           coalesce((SELECT array_agg(status ORDER BY id) FROM tool_calls WHERE call_id = c.id AND name = 'lookup_account'), '{}') AS lookups,
           (SELECT reason FROM handoffs WHERE call_id = c.id LIMIT 1) AS handoff_reason
@@ -166,6 +168,7 @@ async function loadOverview(source: Source): Promise<Overview> {
     outcome: String(r.outcome) as 'resolved' | 'handoff' | 'abandoned',
     cost: num(r.est_cost_usd),
     minutes: num(r.minutes),
+    rating: num(r.rating),
     at: new Date(String(r.started_at)),
     intent: intentOf(
       r.tools as string[],
@@ -248,6 +251,11 @@ async function loadOverview(source: Source): Promise<Overview> {
       turns: Number(lat.n ?? 0),
     },
     simulatedAvgCostUsd: avg(costs(simRows)),
+    rating: {
+      avg: avg(voiceRows.flatMap((r) => (r.rating === null ? [] : [r.rating]))),
+      count: voiceRows.filter((r) => r.rating !== null).length,
+      voiceCalls: voiceRows.length,
+    },
     containment: {
       all: containmentFor(rows),
       voice: containmentFor(voiceRows),

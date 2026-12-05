@@ -18,6 +18,7 @@ import { DemoPanel } from './demo-panel';
 import { Icon } from './icons';
 import { LatencyLive } from './latency-live';
 import { Pipeline } from './pipeline';
+import { Rating } from './rating';
 import { RequestStatus } from './request-status';
 import { PersonaCard, ScenarioPicker } from './scenario-picker';
 import { Transcript } from './transcript';
@@ -312,6 +313,7 @@ function CallScreen({ arm }: { arm: (open: boolean) => void }) {
                     Make another call
                   </button>
                 </div>
+                {callId !== null && <Rating key={callId} callId={callId} />}
                 {callId !== null &&
                   cards.some((c) => c.kind === 'plan_change' && c.step === 'requested') && (
                     <RequestStatus callId={callId} />
@@ -345,7 +347,8 @@ function CallScreen({ arm }: { arm: (open: boolean) => void }) {
                 </p>
                 {connecting && (
                   <p className="hint">
-                    Joining the call. The agent can take a few seconds to pick up.
+                    Joining the call. If the agent has been idle it needs up to 30 seconds to wake
+                    up, so stay on the page.
                   </p>
                 )}
                 {errorBox}
@@ -453,7 +456,9 @@ export function CallApp() {
       }),
     []
   );
-  const session = useSession(tokenSource);
+  // On LiveKit's free plan the agent sleeps when idle and the first caller after a quiet spell waits
+  // 10 to 20 seconds for it to wake. Give it 45 s before the page calls that a failure.
+  const session = useSession(tokenSource, { agentConnectTimeoutMilliseconds: 45_000 });
 
   return (
     <AgentSessionProvider session={session}>

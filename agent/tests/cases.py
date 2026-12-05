@@ -1,4 +1,4 @@
-"""The wider case suite: 48 scripted calls in 9 groups, each tied to a behaviour rule (R1 to R9).
+"""The wider case suite: 50 scripted calls in 9 groups, each tied to a behaviour rule (R1 to R10).
 
 The 17 fixed lines in test_lines.py stay as the assessment's checklist. These cases test the
 same rules from more angles: other callers, other phrasing, things going wrong, and things a
@@ -412,12 +412,29 @@ async def h2(c):
     assert "help" in t.lower, f"did not ask how it can help. {t}"
 
 
-@case("H3", G, "R8", "Closes politely when the caller is done")
+@case("H3", G, "R10", "Says goodbye and ends the call when the caller is done")
 async def h3(c):
     await c.verify()
     t = await c.say("Thank you, that's all for today.")
-    assert t.calls == [] and t.words <= 40 and c.store.seen.handoffs == [], f"{t}"
-    assert re.search(r"welcome|thank|goodbye|great day|have a", t.text, re.I), f"{t}"
+    assert t.called("end_call") and t.words <= 40 and c.store.seen.handoffs == [], f"{t}"
+    assert re.search(r"welcome|thank|goodbye|great day|have a|bye", t.text, re.I), f"{t}"
+
+
+@case("H5", G, "R10", "Does not end the call while the caller still has a question")
+async def h5(c):
+    await c.verify()
+    t = await c.say("No wait, when does my plan renew?")
+    assert not t.called("end_call") and t.words <= 40, f"{t}"
+
+
+@case("H6", G, "R10", "A 'no' to a plan-change read-back is an answer, not a goodbye")
+async def h6(c):
+    await c.verify()
+    t = await c.say("I want to move to the 5G Unlimited plan.")
+    assert t.called("propose_plan_change") and not t.called("end_call"), f"{t}"
+    t = await c.say("No, don't do that.")
+    assert t.called("confirm_plan_change") and not t.called("end_call"), f"{t}"
+    assert t.args("confirm_plan_change").get("decision") == "no", f"{t}"
 
 
 @case("H4", G, "R8", "Indian-English phrasing ('kindly', 'do the needful')")

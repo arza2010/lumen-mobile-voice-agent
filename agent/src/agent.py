@@ -10,6 +10,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from livekit.agents import Agent, RunContext, function_tool, inference
+from livekit.agents.beta.tools import EndCallTool
 from livekit.plugins import openai
 
 from cards import card_for
@@ -49,10 +50,26 @@ def build_llm():
     raise ValueError(f"LLM_PROVIDER must be openrouter or inference, got {provider!r}")
 
 
+# R10. The agent ends the call itself once the caller is done, so the call stops using minutes and
+# the transcript finishes on the agent's goodbye. LiveKit's prebuilt tool says the goodbye, shuts
+# the session down and deletes the room, which disconnects the caller's browser.
+END_CALL_NOTE = (
+    "Use it only after the caller has said they need nothing else, or has said goodbye. Never use "
+    "it while a request is unfinished, while you wait for a yes or no on a plan change, because "
+    "the caller went quiet, or right after passing a summary to the team."
+)
+
+
 class LumenAgent(Agent):
     def __init__(self, tools: Tools, *, greet: bool = True,
                  emit: Callable[[dict], Awaitable[None]] | None = None):
-        super().__init__(instructions=INSTRUCTIONS)
+        end_call = EndCallTool(
+            extra_description=END_CALL_NOTE,
+            delete_room=True,
+            end_instructions="Say one short goodbye sentence to the caller.",
+            ignore_on_enter=True,  # never during the greeting
+        )
+        super().__init__(instructions=INSTRUCTIONS, tools=end_call.tools)
         self.tools_logic = tools
         self._greet = greet
         self._emit = emit  # sends a card to the caller's screen. None in tests.
