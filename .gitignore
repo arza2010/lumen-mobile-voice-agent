@@ -19,3 +19,4 @@ agent/reports/*
 !agent/reports/.gitkeep
 
 .DS_Store
+claude-code-start-prompt.md
