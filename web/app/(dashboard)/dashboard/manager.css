@@ -260,6 +260,17 @@
   align-items: stretch;
   gap: 8px;
 }
+/* handoff summaries sit in a grid so a long list fills the row instead of one tall column */
+.dash .m-ho-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.dash .m-ho-grid .m-q-item {
+  margin-top: 0;
+  align-self: start;
+}
 .dash .m-q-main {
   font-size: 15px;
 }

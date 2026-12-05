@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque } from 'next/font/google';
+import { AmbientField } from '@/components/ambient-field';
 import './dashboard.css';
 import './manager.css';
 import { DashNav } from './nav';
@@ -21,6 +22,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <html lang="en" className={bricolage.variable}>
       <body className="dash">
+        <AmbientField />
         <DashNav />
         {children}
       </body>

@@ -75,6 +75,8 @@ function CallScreen({ arm }: { arm: (open: boolean) => void }) {
   const [draft, setDraft] = useState('');
   const [ended, setEnded] = useState(false);
   const [scenarioId, setScenarioId] = useState(SCENARIOS[0].id);
+  // False until the caller chooses a situation. Starting a call never needs a choice.
+  const [picked, setPicked] = useState(false);
   const scenario = SCENARIOS.find((x) => x.id === scenarioId) ?? SCENARIOS[0];
   const [kept, setKept] = useState<ReceivedMessage[]>([]);
   const timer = useCallTimer(isConnected);
@@ -228,43 +230,42 @@ function CallScreen({ arm }: { arm: (open: boolean) => void }) {
       </header>
 
       {phase === 'intro' && (
-        <main className="intro">
-          <h1>Try the Lumen Mobile support agent</h1>
-          <p className="intro-lead">
-            A voice agent for a made-up telecom company. Pick a situation, and this page tells you
-            who you are and what to say. Nothing here is a real customer.
-          </p>
+        <main className="dialer">
+          <section className="dialer-hero" aria-labelledby="dial-h">
+            <VoiceVisual state={connecting ? 'connecting' : 'offline'} />
+            <h1 id="dial-h">Call Lumen Mobile support</h1>
+            <p className="dialer-lead">
+              Press the button and start talking. It is a made-up telecom, so nothing here is a real
+              customer.
+            </p>
+            {errorBox}
+            {startButtons}
+            <p className="fine">
+              Calls end by themselves after {CALL_LIMIT_MINUTES} minutes and are logged for the
+              manager dashboard: the words, the timings and the cost.
+            </p>
+          </section>
 
-          <ol className="steps">
-            <li>
-              <h2>
-                <span className="step-n">1</span> Pick a situation
-              </h2>
-              <ScenarioPicker value={scenarioId} onChange={setScenarioId} />
-            </li>
-            <li>
-              <h2>
-                <span className="step-n">2</span> Your details for this call
-              </h2>
-              <section className="panel">
-                <PersonaCard scenario={scenario} />
-              </section>
-            </li>
-            <li>
-              <h2>
-                <span className="step-n">3</span> Make the call
-              </h2>
-              <section className="panel call-start">
-                {errorBox}
-                {startButtons}
-                <p className="fine">
-                  Speak, or type if you have no microphone. Calls end by themselves after{' '}
-                  {CALL_LIMIT_MINUTES} minutes. They are logged for the manager dashboard: the
-                  words, the timings and the cost.
-                </p>
-              </section>
-            </li>
-          </ol>
+          <section className="panel dialer-who" aria-labelledby="who-h">
+            <h2 id="who-h">{picked ? 'For this call you are' : 'You are calling as'}</h2>
+            <PersonaCard scenario={scenario} compact={!picked} />
+            {!picked && (
+              <p className="fine">
+                The agent will ask for your name and account number first. Read them out.
+              </p>
+            )}
+          </section>
+
+          <section className="dialer-try" aria-labelledby="try-h">
+            <h2 id="try-h">Want a specific call to try?</h2>
+            <ScenarioPicker
+              value={picked ? scenarioId : ''}
+              onChange={(id) => {
+                setScenarioId(id);
+                setPicked(true);
+              }}
+            />
+          </section>
 
           <details className="more">
             <summary>All made-up accounts and ways to make it fail</summary>
@@ -308,7 +309,7 @@ function CallScreen({ arm }: { arm: (open: boolean) => void }) {
                     }}
                   >
                     <Icon name="swap" />
-                    Pick another situation
+                    Make another call
                   </button>
                 </div>
                 {callId !== null &&

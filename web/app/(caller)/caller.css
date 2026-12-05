@@ -10,7 +10,6 @@
   --soft: #ffe7a6;
   --alarm: #c8321b;
   min-height: 100svh;
-  background: var(--ochre);
   color: var(--ink);
   font-family: var(--font-bricolage), system-ui, sans-serif;
   font-size: 16px;
@@ -480,60 +479,30 @@
 .caller a.btn {
   text-decoration: none;
 }
-.caller .intro {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 36px 28px 64px;
-}
-.caller .intro h1 {
-  font-size: clamp(32px, 5vw, 54px);
-  max-width: 20ch;
-}
-.caller .intro-lead {
-  font-size: 18px;
-  max-width: 58ch;
-  margin: 14px 0 28px;
-}
-.caller .steps {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-.caller .steps h2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.caller .step-n {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  background: var(--ink);
-  color: var(--ochre);
-  font-size: 18px;
-}
 .caller .scn {
   border: 0;
   padding: 0;
   min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 .caller .scn-card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
+  display: inline-flex;
+  padding: 10px 16px;
   background: var(--white);
-  border: 4px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   cursor: pointer;
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
+}
+.caller .scn-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 .caller .scn-card input {
   position: absolute;
@@ -551,13 +520,10 @@
   outline-offset: 4px;
 }
 .caller .scn-title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.1;
-}
-.caller .scn-blurb {
-  font-size: 14px;
 }
 .caller .persona {
   text-align: left;
@@ -614,12 +580,6 @@
 }
 .caller .persona-compact .persona-say li {
   font-size: 14px;
-}
-.caller .call-start {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
 }
 .caller .fine {
   max-width: 62ch;
@@ -889,15 +849,14 @@
   .caller .type-form {
     flex-direction: column;
   }
-  .caller .intro {
-    padding: 22px 16px 48px;
+  .caller .dialer {
+    padding: 18px 16px 48px;
   }
-  .caller .scn {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  .caller .dialer .dial {
+    width: min(100%, 220px);
   }
-  .caller .scn-title {
-    font-size: 16px;
+  .caller .dialer .btn-go {
+    width: 100%;
   }
 }
 
@@ -1058,4 +1017,80 @@
   .caller .btn {
     transition: none;
   }
+}
+
+
+/* ---------- the front page: a dial screen, call first ---------- */
+.caller .dialer {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.caller .dialer-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.caller .dialer-hero .dial {
+  width: min(100%, 260px);
+}
+.caller .dialer-hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1;
+}
+.caller .dialer-lead {
+  font-size: 18px;
+  max-width: 44ch;
+}
+.caller .dialer-hero .controls {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.caller .dialer-hero .btn-go {
+  min-width: min(100%, 320px);
+  min-height: 68px;
+  font-size: 22px;
+}
+.caller .dialer-who h2,
+.caller .dialer-try h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.caller .dialer-try {
+  text-align: center;
+}
+.caller .dialer-try h2 {
+  margin-bottom: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The idle dial breathes, so the page reads as waiting for a press. */
+  .caller .dialer .dial-offline .dial-disc {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: dial-breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes dial-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.07);
+    }
+  }
+}
+.caller .dialer-who .fine {
+  margin-top: 12px;
+}
+.caller .dialer-hero .controls .btn {
+  flex: 0 0 auto;
+}
+.caller .top b {
+  white-space: nowrap;
 }

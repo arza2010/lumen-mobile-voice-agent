@@ -60,8 +60,7 @@ export function RequestRow({
         <b>{who}</b> wants to move from {from} to <b>{to}</b>
         {simulated ? <span className="m-pill">simulated</span> : null}
         <small>
-          Request PC-{String(id).padStart(5, '0')}. The agent only recorded it; nothing has changed
-          on the account.
+          Request PC-{String(id).padStart(5, '0')}. Only recorded; the account is unchanged.
         </small>
       </div>
       {done ? (

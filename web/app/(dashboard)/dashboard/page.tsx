@@ -230,7 +230,7 @@ export default async function OverviewPage({
             <p className="m-empty">None waiting.</p>
           ) : (
             <ul className="m-q">
-              {o.requests.slice(0, 4).map((r) => (
+              {o.requests.slice(0, 3).map((r) => (
                 <RequestRow
                   key={r.id}
                   id={r.id}
@@ -240,17 +240,17 @@ export default async function OverviewPage({
                   simulated={r.simulated}
                 />
               ))}
-              {o.requests.length > 4 ? (
+              {o.requests.length > 3 ? (
                 <li className="m-more">
                   <details>
                     <summary>
-                      Show {o.requests.length - 4} more
+                      Show {o.requests.length - 3} more
                       {o.requestsPending > o.requests.length
                         ? ` (${o.requestsPending - o.requests.length} older ones are not listed)`
                         : ''}
                     </summary>
                     <ul className="m-q">
-                      {o.requests.slice(4).map((r) => (
+                      {o.requests.slice(3).map((r) => (
                         <RequestRow
                           key={r.id}
                           id={r.id}
@@ -266,43 +266,51 @@ export default async function OverviewPage({
               ) : null}
             </ul>
           )}
-          <h3 className="m-h3">Calls passed to a person</h3>
-          {o.handoffList.length === 0 ? (
-            <p className="m-empty">None yet.</p>
-          ) : (
-            <ul className="m-q">
-              {o.handoffList.slice(0, 5).map((h) => (
-                <li key={h.id} className="m-q-item stack">
-                  <div className="m-q-meta">
-                    <span className="m-pill dark">{REASONS[h.reason] ?? 'Handoff'}</span>
-                    {h.simulated ? <span className="m-pill">simulated</span> : null}
-                    <time>{when(h.at)}</time>
-                    <Link href={`/dashboard/calls/${h.callId}`} prefetch={false}>
-                      Open call {h.callId}
-                    </Link>
-                  </div>
-                  <p className="m-summary">{h.summary}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-          {o.tickets.length ? (
-            <p className="m-tickets">
-              <b>
-                {o.tickets.length} open outage {o.tickets.length === 1 ? 'ticket' : 'tickets'}:
-              </b>{' '}
-              {Object.entries(
-                o.tickets.reduce<Record<string, number>>(
-                  (m, t) => ({ ...m, [t.area]: (m[t.area] ?? 0) + 1 }),
-                  {}
-                )
-              )
-                .map(([a, n]) => `${a} ${n}`)
-                .join(', ')}
-            </p>
-          ) : null}
         </section>
       </div>
+
+      <section aria-labelledby="h-handoff">
+        <h2 id="h-handoff" className="m-h2">
+          Calls passed to a person
+        </h2>
+        <p className="m-lead-s">
+          The caller gets this summary on screen. No one joins the call live.
+        </p>
+        {o.handoffList.length === 0 ? (
+          <p className="m-empty">None yet.</p>
+        ) : (
+          <ul className="m-q m-ho-grid">
+            {o.handoffList.slice(0, 6).map((h) => (
+              <li key={h.id} className="m-q-item stack">
+                <div className="m-q-meta">
+                  <span className="m-pill dark">{REASONS[h.reason] ?? 'Handoff'}</span>
+                  {h.simulated ? <span className="m-pill">simulated</span> : null}
+                  <time>{when(h.at)}</time>
+                  <Link href={`/dashboard/calls/${h.callId}`} prefetch={false}>
+                    Open call {h.callId}
+                  </Link>
+                </div>
+                <p className="m-summary">{h.summary}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {o.tickets.length ? (
+          <p className="m-tickets">
+            <b>
+              {o.tickets.length} open outage {o.tickets.length === 1 ? 'ticket' : 'tickets'}:
+            </b>{' '}
+            {Object.entries(
+              o.tickets.reduce<Record<string, number>>(
+                (m, t) => ({ ...m, [t.area]: (m[t.area] ?? 0) + 1 }),
+                {}
+              )
+            )
+              .map(([a, n]) => `${a} ${n}`)
+              .join(', ')}
+          </p>
+        ) : null}
+      </section>
 
       <section aria-labelledby="h-case">
         <h2 id="h-case" className="m-h2">

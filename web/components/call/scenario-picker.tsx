@@ -1,7 +1,7 @@
 import { SCENARIOS, type Scenario } from '@/lib/demo-callers';
 
-// Step 1: pick a situation. Native radio buttons dressed as cards, so keyboard and screen readers
-// work without extra code.
+// Optional: pick a situation to rehearse. Native radio buttons dressed as pills, so keyboard and
+// screen readers work without extra code. The blurb is the tooltip and the screen-reader hint.
 export function ScenarioPicker({
   value,
   onChange,
@@ -15,7 +15,7 @@ export function ScenarioPicker({
     <fieldset className="scn" disabled={disabled}>
       <legend className="sr-only">Pick a situation</legend>
       {SCENARIOS.map((s) => (
-        <label key={s.id} className={`scn-card ${value === s.id ? 'on' : ''}`}>
+        <label key={s.id} className={`scn-card ${value === s.id ? 'on' : ''}`} title={s.blurb}>
           <input
             type="radio"
             name="scenario"
@@ -24,7 +24,7 @@ export function ScenarioPicker({
             onChange={() => onChange(s.id)}
           />
           <span className="scn-title">{s.title}</span>
-          <span className="scn-blurb">{s.blurb}</span>
+          <span className="sr-only">{s.blurb}</span>
         </label>
       ))}
     </fieldset>
