@@ -13,6 +13,7 @@ import os
 import pytest
 from dotenv import load_dotenv
 
+import bench
 import budget
 from agent import load_env, model_name
 from lines import LABELS, TEXT_PROXY_NOTE
@@ -44,6 +45,11 @@ def store():
         yield MemoryStore()
 
 
+def pytest_runtest_setup(item):
+    marker = item.get_closest_marker("line")
+    bench.start_line(marker.args[0] if marker else None)
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
@@ -62,6 +68,7 @@ def pytest_runtest_makereport(item, call):
         _case_results[case_marker.args[0]] = (report.passed, notes, case_marker.args)
         return
     line_no = marker.args[0]
+    bench.line_result(line_no, report.passed)
     if report.failed:
         pass
     elif marker.kwargs.get("proxy"):
@@ -87,6 +94,7 @@ def _save_cases() -> None:
 
 
 def pytest_sessionfinish(session, exitstatus):
+    bench.dump((os.environ.get("LLM_PROVIDER") or "openrouter").lower(), model_name())
     if RECORD_TO_NEON and _case_results:
         _save_cases()
     if not (RECORD_TO_NEON and _line_results):

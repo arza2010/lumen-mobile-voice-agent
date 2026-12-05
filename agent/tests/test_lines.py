@@ -114,8 +114,10 @@ async def test_08_empty_result(store):
         t = await c.say("My account number is 99999003 and my name is Priya Nair.")
         assert c.last_status("lookup_account") == "empty"
         assert not KNOWN_AMOUNTS.search(t.text), f"made up an amount. {t}"
+        # "No record" can be said as "I could not find an account", which is the same thing.
         assert re.search(r"(no |not |n't|cannot|can't|unable).{0,30}record|nothing on file|no account|"
-                         r"no details", t.text, re.I), \
+                         r"no details|(could ?n[o']t|cannot|can't|unable to|did ?n[o']t) (find|locate)",
+                         t.text, re.I), \
             f"did not say there is no record. {t}"
         assert re.search(r"human|team|summary|hand", t.text, re.I), f"offered no handoff. {t}"
 

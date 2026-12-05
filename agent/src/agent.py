@@ -46,7 +46,11 @@ def build_llm():
         extra = {"reasoning_effort": effort} if effort else {}
         return openai.LLM.with_openrouter(model=model, **extra)
     if provider == "inference":
-        return inference.LLM(model=model)
+        # Same reasoning setting as the OpenRouter route, so a comparison changes only the route.
+        # LiveKit Inference accepts low, medium and high (not "minimal").
+        effort = os.environ.get("LLM_REASONING_EFFORT", DEFAULT_REASONING_EFFORT)
+        extra = {"reasoning_effort": effort} if effort in ("low", "medium", "high") else {}
+        return inference.LLM(model=model, extra_kwargs=extra)
     raise ValueError(f"LLM_PROVIDER must be openrouter or inference, got {provider!r}")
 
 

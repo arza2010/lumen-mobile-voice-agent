@@ -1,0 +1,335 @@
+{
+ "route": "inference",
+ "model": "google/gemini-3.1-flash-lite",
+ "reasoning_effort": "low",
+ "rows": [
+  {
+   "line": 1,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.5875962499994785
+   ],
+   "tools": []
+  },
+  {
+   "line": 1,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.4171677499980433
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.16,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "turn": 1,
+   "llm_node_ttft": [
+    0.9615862499995274
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.06,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "turn": 2,
+   "llm_node_ttft": [
+    0.9194967500006896
+   ],
+   "tools": [
+    {
+     "name": "propose_plan_change",
+     "ms": 0.11,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "turn": 1,
+   "llm_node_ttft": [
+    0.9686025839982904
+   ],
+   "tools": []
+  },
+  {
+   "line": 3,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.0448459590043058
+   ],
+   "tools": [
+    {
+     "name": "check_outage",
+     "ms": 0.03,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.0420150840000133
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.05,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.003365708005731
+   ],
+   "tools": []
+  },
+  {
+   "line": 5,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.0409777500026394
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.05,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.0156296249988372
+   ],
+   "tools": []
+  },
+  {
+   "line": 5,
+   "turn": 3,
+   "llm_node_ttft": [
+    0.9244457919994602
+   ],
+   "tools": []
+  },
+  {
+   "line": 6,
+   "turn": 1,
+   "llm_node_ttft": [
+    0.991874999999709
+   ],
+   "tools": []
+  },
+  {
+   "line": 6,
+   "turn": 2,
+   "llm_node_ttft": [
+    0.7022699580047629
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.02,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.1097447920037666
+   ],
+   "tools": []
+  },
+  {
+   "line": 7,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.0102814999991097
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.01,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.088045249998686
+   ],
+   "tools": []
+  },
+  {
+   "line": 8,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.1230352079946897
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.02,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.087050416994316
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.09,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.6509166249961709
+   ],
+   "tools": []
+  },
+  {
+   "line": 9,
+   "turn": 3,
+   "llm_node_ttft": [
+    1.0227859169972362
+   ],
+   "tools": []
+  },
+  {
+   "line": 10,
+   "turn": 1,
+   "llm_node_ttft": [
+    0.7911026250003488,
+    1.1078286250049132
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.05,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "turn": 2,
+   "llm_node_ttft": [
+    0.8435460420005256
+   ],
+   "tools": []
+  },
+  {
+   "line": 10,
+   "turn": 3,
+   "llm_node_ttft": [
+    1.0061306669958867
+   ],
+   "tools": []
+  },
+  {
+   "line": 11,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.370722540996212
+   ],
+   "tools": []
+  },
+  {
+   "line": 12,
+   "turn": 1,
+   "llm_node_ttft": [
+    0.734261500001594
+   ],
+   "tools": []
+  },
+  {
+   "line": 13,
+   "turn": 1,
+   "llm_node_ttft": [
+    0.7841980000011972
+   ],
+   "tools": []
+  },
+  {
+   "line": 13,
+   "turn": 2,
+   "llm_node_ttft": [
+    1.2237762499935343
+   ],
+   "tools": [
+    {
+     "name": "lookup_account",
+     "ms": 0.05,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.554591750005784
+   ],
+   "tools": [
+    {
+     "name": "create_handoff",
+     "ms": 0.07,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "turn": 1,
+   "llm_node_ttft": [
+    1.1016591250008787
+   ],
+   "tools": []
+  }
+ ],
+ "passed": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": false,
+  "9": true,
+  "10": true,
+  "11": true,
+  "12": true,
+  "13": true,
+  "14": true,
+  "15": true
+ }
+}

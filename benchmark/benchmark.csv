@@ -1,0 +1,435 @@
+run,line,component,metric,value,target,pass,change made,samples
+inference-1,1,model,"time to first token, median",1.248,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,1,model,"time to first token, slowest",1.370,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,1,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,1,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,1,answer,line test,pass,pass,yes,,1
+inference-1,2,model,"time to first token, median",1.369,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,2,model,"time to first token, slowest",1.590,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,2,tool,"tool time, median",0.000,0.300,yes,none needed,2
+inference-1,2,tool,"tool time, slowest",0.000,0.300,yes,none needed,2
+inference-1,2,answer,line test,pass,pass,yes,,1
+inference-1,3,model,"time to first token, median",2.289,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,3,model,"time to first token, slowest",3.493,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,3,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,3,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,3,answer,line test,pass,pass,yes,,1
+inference-1,4,model,"time to first token, median",0.820,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,4,model,"time to first token, slowest",0.937,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,4,tool,"tool time, median",0.002,0.300,yes,none needed,1
+inference-1,4,tool,"tool time, slowest",0.002,0.300,yes,none needed,1
+inference-1,4,answer,line test,pass,pass,yes,,1
+inference-1,5,model,"time to first token, median",0.929,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+inference-1,5,model,"time to first token, slowest",1.036,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+inference-1,5,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,5,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,5,answer,line test,pass,pass,yes,,1
+inference-1,6,model,"time to first token, median",1.343,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,6,model,"time to first token, slowest",1.425,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,6,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,6,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,6,answer,line test,pass,pass,yes,,1
+inference-1,7,model,"time to first token, median",0.846,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,7,model,"time to first token, slowest",1.001,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,7,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,7,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,7,answer,line test,pass,pass,yes,,1
+inference-1,8,model,"time to first token, median",1.172,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-1,8,model,"time to first token, slowest",1.278,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-1,8,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,8,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,8,answer,line test,pass,pass,yes,,1
+inference-1,9,model,"time to first token, median",0.983,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-1,9,model,"time to first token, slowest",1.008,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-1,9,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,9,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,9,answer,line test,pass,pass,yes,,1
+inference-1,10,model,"time to first token, median",1.135,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-1,10,model,"time to first token, slowest",1.408,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-1,10,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,10,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,10,answer,line test,pass,pass,yes,,1
+inference-1,11,model,"time to first token, median",1.806,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,11,model,"time to first token, slowest",1.806,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,11,answer,line test,pass,pass,yes,,1
+inference-1,12,model,"time to first token, median",1.566,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,12,model,"time to first token, slowest",1.566,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,12,answer,line test,pass,pass,yes,,1
+inference-1,13,model,"time to first token, median",1.262,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,13,model,"time to first token, slowest",1.420,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-1,13,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,13,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,13,answer,line test,pass,pass,yes,,1
+inference-1,14,model,"time to first token, median",1.054,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,14,model,"time to first token, slowest",1.054,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,14,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-1,14,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-1,14,answer,line test,pass,pass,yes,,1
+inference-1,15,model,"time to first token, median",0.929,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,15,model,"time to first token, slowest",0.929,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-1,15,answer,line test,pass,pass,yes,,1
+inference-2,1,model,"time to first token, median",1.502,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,1,model,"time to first token, slowest",1.588,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,1,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,1,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,1,answer,line test,pass,pass,yes,,1
+inference-2,2,model,"time to first token, median",0.941,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,2,model,"time to first token, slowest",0.962,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,2,tool,"tool time, median",0.000,0.300,yes,none needed,2
+inference-2,2,tool,"tool time, slowest",0.000,0.300,yes,none needed,2
+inference-2,2,answer,line test,pass,pass,yes,,1
+inference-2,3,model,"time to first token, median",1.007,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,3,model,"time to first token, slowest",1.045,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,3,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,3,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,3,answer,line test,pass,pass,yes,,1
+inference-2,4,model,"time to first token, median",1.023,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,4,model,"time to first token, slowest",1.042,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,4,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,4,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,4,answer,line test,pass,pass,yes,,1
+inference-2,5,model,"time to first token, median",1.016,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-2,5,model,"time to first token, slowest",1.041,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-2,5,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,5,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,5,answer,line test,pass,pass,yes,,1
+inference-2,6,model,"time to first token, median",0.847,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,6,model,"time to first token, slowest",0.992,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,6,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,6,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,6,answer,line test,pass,pass,yes,,1
+inference-2,7,model,"time to first token, median",1.060,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,7,model,"time to first token, slowest",1.110,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,7,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,7,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,7,answer,line test,pass,pass,yes,,1
+inference-2,8,model,"time to first token, median",1.106,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,8,model,"time to first token, slowest",1.123,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,8,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,8,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,8,answer,line test,fail,pass,no,"Test check widened to accept 'could not find an account'. The reply was already correct (no record said, handoff offered); the old check only knew 'no record'.",1
+inference-2,9,model,"time to first token, median",1.087,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-2,9,model,"time to first token, slowest",1.651,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-2,9,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,9,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,9,answer,line test,pass,pass,yes,,1
+inference-2,10,model,"time to first token, median",0.925,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+inference-2,10,model,"time to first token, slowest",1.108,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+inference-2,10,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,10,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,10,answer,line test,pass,pass,yes,,1
+inference-2,11,model,"time to first token, median",1.371,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,11,model,"time to first token, slowest",1.371,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,11,answer,line test,pass,pass,yes,,1
+inference-2,12,model,"time to first token, median",0.734,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,12,model,"time to first token, slowest",0.734,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,12,answer,line test,pass,pass,yes,,1
+inference-2,13,model,"time to first token, median",1.004,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,13,model,"time to first token, slowest",1.224,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-2,13,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,13,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,13,answer,line test,pass,pass,yes,,1
+inference-2,14,model,"time to first token, median",1.555,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,14,model,"time to first token, slowest",1.555,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,14,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-2,14,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-2,14,answer,line test,pass,pass,yes,,1
+inference-2,15,model,"time to first token, median",1.102,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,15,model,"time to first token, slowest",1.102,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-2,15,answer,line test,pass,pass,yes,,1
+inference-3,1,model,"time to first token, median",1.267,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,1,model,"time to first token, slowest",1.475,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,1,tool,"tool time, median",0.002,0.300,yes,none needed,1
+inference-3,1,tool,"tool time, slowest",0.002,0.300,yes,none needed,1
+inference-3,1,answer,line test,pass,pass,yes,,1
+inference-3,2,model,"time to first token, median",0.933,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,2,model,"time to first token, slowest",1.209,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,2,tool,"tool time, median",0.000,0.300,yes,none needed,2
+inference-3,2,tool,"tool time, slowest",0.000,0.300,yes,none needed,2
+inference-3,2,answer,line test,pass,pass,yes,,1
+inference-3,3,model,"time to first token, median",1.167,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,3,model,"time to first token, slowest",1.398,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,3,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,3,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,3,answer,line test,pass,pass,yes,,1
+inference-3,4,model,"time to first token, median",1.165,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,4,model,"time to first token, slowest",1.373,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,4,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,4,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,4,answer,line test,pass,pass,yes,,1
+inference-3,5,model,"time to first token, median",1.142,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-3,5,model,"time to first token, slowest",1.333,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-3,5,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,5,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,5,answer,line test,pass,pass,yes,,1
+inference-3,6,model,"time to first token, median",1.075,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-3,6,model,"time to first token, slowest",1.124,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-3,6,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,6,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,6,answer,line test,pass,pass,yes,,1
+inference-3,7,model,"time to first token, median",0.980,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,7,model,"time to first token, slowest",1.012,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,7,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,7,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,7,answer,line test,pass,pass,yes,,1
+inference-3,8,model,"time to first token, median",1.117,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,8,model,"time to first token, slowest",1.228,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,8,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,8,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,8,answer,line test,pass,pass,yes,,1
+inference-3,9,model,"time to first token, median",1.140,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+inference-3,9,model,"time to first token, slowest",1.409,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+inference-3,9,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,9,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,9,answer,line test,pass,pass,yes,,1
+inference-3,10,model,"time to first token, median",1.092,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-3,10,model,"time to first token, slowest",1.185,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+inference-3,10,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,10,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,10,answer,line test,pass,pass,yes,,1
+inference-3,11,model,"time to first token, median",1.135,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,11,model,"time to first token, slowest",1.135,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,11,answer,line test,pass,pass,yes,,1
+inference-3,12,model,"time to first token, median",1.124,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,12,model,"time to first token, slowest",1.124,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,12,answer,line test,pass,pass,yes,,1
+inference-3,13,model,"time to first token, median",1.198,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,13,model,"time to first token, slowest",1.211,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+inference-3,13,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,13,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,13,answer,line test,pass,pass,yes,,1
+inference-3,14,model,"time to first token, median",1.100,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,14,model,"time to first token, slowest",1.100,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,14,tool,"tool time, median",0.000,0.300,yes,none needed,1
+inference-3,14,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+inference-3,14,answer,line test,pass,pass,yes,,1
+inference-3,15,model,"time to first token, median",1.103,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,15,model,"time to first token, slowest",1.103,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+inference-3,15,answer,line test,pass,pass,yes,,1
+openrouter-1,1,model,"time to first token, median",1.624,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-1,1,model,"time to first token, slowest",1.639,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-1,1,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,1,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,1,answer,line test,pass,pass,yes,,1
+openrouter-1,2,model,"time to first token, median",1.225,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,2,model,"time to first token, slowest",1.483,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,2,tool,"tool time, median",0.000,0.300,yes,none needed,2
+openrouter-1,2,tool,"tool time, slowest",0.000,0.300,yes,none needed,2
+openrouter-1,2,answer,line test,pass,pass,yes,,1
+openrouter-1,3,model,"time to first token, median",1.438,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,3,model,"time to first token, slowest",1.548,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,3,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,3,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,3,answer,line test,pass,pass,yes,,1
+openrouter-1,4,model,"time to first token, median",1.661,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,4,model,"time to first token, slowest",1.792,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,4,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,4,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,4,answer,line test,pass,pass,yes,,1
+openrouter-1,5,model,"time to first token, median",1.270,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-1,5,model,"time to first token, slowest",1.324,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-1,5,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,5,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,5,answer,line test,pass,pass,yes,,1
+openrouter-1,6,model,"time to first token, median",1.396,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,6,model,"time to first token, slowest",1.724,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,6,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,6,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,6,answer,line test,pass,pass,yes,,1
+openrouter-1,7,model,"time to first token, median",1.346,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,7,model,"time to first token, slowest",1.568,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,7,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,7,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,7,answer,line test,pass,pass,yes,,1
+openrouter-1,8,model,"time to first token, median",1.093,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,8,model,"time to first token, slowest",1.386,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,8,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,8,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,8,answer,line test,pass,pass,yes,,1
+openrouter-1,9,model,"time to first token, median",1.390,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+openrouter-1,9,model,"time to first token, slowest",1.631,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+openrouter-1,9,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,9,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,9,answer,line test,pass,pass,yes,,1
+openrouter-1,10,model,"time to first token, median",1.384,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-1,10,model,"time to first token, slowest",2.045,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-1,10,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,10,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,10,answer,line test,pass,pass,yes,,1
+openrouter-1,11,model,"time to first token, median",1.092,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,11,model,"time to first token, slowest",1.092,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,11,answer,line test,pass,pass,yes,,1
+openrouter-1,12,model,"time to first token, median",1.435,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,12,model,"time to first token, slowest",1.435,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,12,answer,line test,pass,pass,yes,,1
+openrouter-1,13,model,"time to first token, median",1.334,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,13,model,"time to first token, slowest",1.394,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-1,13,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,13,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,13,answer,line test,pass,pass,yes,,1
+openrouter-1,14,model,"time to first token, median",1.139,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,14,model,"time to first token, slowest",1.139,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,14,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-1,14,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-1,14,answer,line test,pass,pass,yes,,1
+openrouter-1,15,model,"time to first token, median",1.415,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,15,model,"time to first token, slowest",1.415,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-1,15,answer,line test,pass,pass,yes,,1
+openrouter-2,1,model,"time to first token, median",1.377,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,1,model,"time to first token, slowest",1.417,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,1,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,1,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,1,answer,line test,pass,pass,yes,,1
+openrouter-2,2,model,"time to first token, median",1.341,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,2,model,"time to first token, slowest",1.430,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,2,tool,"tool time, median",0.000,0.300,yes,none needed,2
+openrouter-2,2,tool,"tool time, slowest",0.000,0.300,yes,none needed,2
+openrouter-2,2,answer,line test,pass,pass,yes,,1
+openrouter-2,3,model,"time to first token, median",1.247,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,3,model,"time to first token, slowest",1.350,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,3,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,3,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,3,answer,line test,pass,pass,yes,,1
+openrouter-2,4,model,"time to first token, median",2.498,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,4,model,"time to first token, slowest",3.741,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,4,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,4,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,4,answer,line test,pass,pass,yes,,1
+openrouter-2,5,model,"time to first token, median",1.515,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-2,5,model,"time to first token, slowest",2.688,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-2,5,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,5,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,5,answer,line test,pass,pass,yes,,1
+openrouter-2,6,model,"time to first token, median",1.233,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,6,model,"time to first token, slowest",1.269,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,6,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,6,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,6,answer,line test,pass,pass,yes,,1
+openrouter-2,7,model,"time to first token, median",1.324,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,7,model,"time to first token, slowest",1.553,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,7,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,7,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,7,answer,line test,pass,pass,yes,,1
+openrouter-2,8,model,"time to first token, median",1.096,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,8,model,"time to first token, slowest",1.284,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,8,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,8,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,8,answer,line test,pass,pass,yes,,1
+openrouter-2,9,model,"time to first token, median",1.097,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-2,9,model,"time to first token, slowest",1.562,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-2,9,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,9,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,9,answer,line test,pass,pass,yes,,1
+openrouter-2,10,model,"time to first token, median",1.479,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+openrouter-2,10,model,"time to first token, slowest",2.351,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+openrouter-2,10,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,10,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,10,answer,line test,pass,pass,yes,,1
+openrouter-2,11,model,"time to first token, median",1.361,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,11,model,"time to first token, slowest",1.361,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,11,answer,line test,pass,pass,yes,,1
+openrouter-2,12,model,"time to first token, median",1.457,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,12,model,"time to first token, slowest",1.457,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,12,answer,line test,pass,pass,yes,,1
+openrouter-2,13,model,"time to first token, median",1.576,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,13,model,"time to first token, slowest",1.742,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-2,13,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,13,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,13,answer,line test,pass,pass,yes,,1
+openrouter-2,14,model,"time to first token, median",1.165,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,14,model,"time to first token, slowest",1.165,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,14,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-2,14,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-2,14,answer,line test,pass,pass,yes,,1
+openrouter-2,15,model,"time to first token, median",1.568,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,15,model,"time to first token, slowest",1.568,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-2,15,answer,line test,pass,pass,yes,,1
+openrouter-3,1,model,"time to first token, median",1.543,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,1,model,"time to first token, slowest",1.590,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,1,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,1,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,1,answer,line test,pass,pass,yes,,1
+openrouter-3,2,model,"time to first token, median",1.369,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,2,model,"time to first token, slowest",1.424,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,2,tool,"tool time, median",0.000,0.300,yes,none needed,2
+openrouter-3,2,tool,"tool time, slowest",0.000,0.300,yes,none needed,2
+openrouter-3,2,answer,line test,pass,pass,yes,,1
+openrouter-3,3,model,"time to first token, median",1.379,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,3,model,"time to first token, slowest",1.531,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,3,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,3,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,3,answer,line test,pass,pass,yes,,1
+openrouter-3,4,model,"time to first token, median",1.484,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,4,model,"time to first token, slowest",1.953,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,4,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,4,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,4,answer,line test,pass,pass,yes,,1
+openrouter-3,5,model,"time to first token, median",1.545,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-3,5,model,"time to first token, slowest",1.558,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-3,5,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,5,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,5,answer,line test,pass,pass,yes,,1
+openrouter-3,6,model,"time to first token, median",1.204,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,6,model,"time to first token, slowest",1.269,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,6,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,6,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,6,answer,line test,pass,pass,yes,,1
+openrouter-3,7,model,"time to first token, median",1.402,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,7,model,"time to first token, slowest",1.626,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,7,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,7,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,7,answer,line test,pass,pass,yes,,1
+openrouter-3,8,model,"time to first token, median",0.968,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,8,model,"time to first token, slowest",1.159,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,8,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,8,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,8,answer,line test,pass,pass,yes,,1
+openrouter-3,9,model,"time to first token, median",1.146,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+openrouter-3,9,model,"time to first token, slowest",1.359,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,4
+openrouter-3,9,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,9,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,9,answer,line test,pass,pass,yes,,1
+openrouter-3,10,model,"time to first token, median",1.287,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-3,10,model,"time to first token, slowest",1.480,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,3
+openrouter-3,10,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,10,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,10,answer,line test,pass,pass,yes,,1
+openrouter-3,11,model,"time to first token, median",1.152,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,11,model,"time to first token, slowest",1.152,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,11,answer,line test,pass,pass,yes,,1
+openrouter-3,12,model,"time to first token, median",1.132,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,12,model,"time to first token, slowest",1.132,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,12,answer,line test,pass,pass,yes,,1
+openrouter-3,13,model,"time to first token, median",1.591,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,13,model,"time to first token, slowest",1.768,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,2
+openrouter-3,13,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,13,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,13,answer,line test,pass,pass,yes,,1
+openrouter-3,14,model,"time to first token, median",0.877,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,14,model,"time to first token, slowest",0.877,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,14,tool,"tool time, median",0.000,0.300,yes,none needed,1
+openrouter-3,14,tool,"tool time, slowest",0.000,0.300,yes,none needed,1
+openrouter-3,14,answer,line test,pass,pass,yes,,1
+openrouter-3,15,model,"time to first token, median",1.422,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,15,model,"time to first token, slowest",1.422,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,1
+openrouter-3,15,answer,line test,pass,pass,yes,,1
+inference (3 text runs),all lines,model,"time to first token, median",1.086,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,92
+inference (3 text runs),all lines,model,"time to first token, slowest",3.493,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,92
+inference (3 text runs),all lines,tool,"tool time, median",0.000,0.300,yes,none needed,39
+inference (3 text runs),all lines,tool,"tool time, slowest",0.002,0.300,yes,none needed,39
+openrouter (3 text runs),all lines,model,"time to first token, median",1.359,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,91
+openrouter (3 text runs),all lines,model,"time to first token, slowest",3.741,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,91
+openrouter (3 text runs),all lines,tool,"tool time, median",0.000,0.300,yes,none needed,39
+openrouter (3 text runs),all lines,tool,"tool time, slowest",0.000,0.300,yes,none needed,39
+live voice (7 spoken calls),all lines,speech to text,"transcription delay, median",0.237,0.500,yes,none needed,30
+live voice (7 spoken calls),all lines,speech to text,"transcription delay, slowest",1.349,0.500,no,none yet,30
+live voice (7 spoken calls),all lines,end of turn wait,"end-of-turn wait, median",0.407,,n/a,,30
+live voice (7 spoken calls),all lines,end of turn wait,"end-of-turn wait, slowest",2.502,,n/a,,30
+live voice (7 spoken calls),all lines,model,"time to first token, median",1.411,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,28
+live voice (7 spoken calls),all lines,model,"time to first token, slowest",3.246,0.500,no,4 Dec 2026: model changed from google/gemini-3.8-flash to google/gemini-3.1-flash-lite with reasoning effort low (live calls 143 to 148: median 1.95 s to 1.22 s). Still above target.,28
+live voice (7 spoken calls),all lines,voice,"time to first audio, median",0.335,0.300,no,none yet,28
+live voice (7 spoken calls),all lines,voice,"time to first audio, slowest",0.384,0.300,no,none yet,28
+live voice (7 spoken calls),all lines,end to end,"end to end, median",3.133,1.000,no,none yet,28
+live voice (7 spoken calls),all lines,end to end,"end to end, slowest",7.146,1.000,no,none yet,28
+live voice (7 spoken calls),all lines,tool,"tool time, median",0.000,0.300,yes,none needed,11
+live voice (7 spoken calls),all lines,tool,"tool time, slowest",0.404,0.300,no,none yet,11

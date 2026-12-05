@@ -7,6 +7,7 @@ from unittest.mock import MagicMock, patch
 from livekit.agents import AgentSession
 from livekit.agents.llm import ChatMessage, FunctionCall
 
+import bench
 import budget
 from agent import build_llm, model_name, new_call
 from metrics import CallRecorder
@@ -88,7 +89,13 @@ class Convo:
     async def say(self, text: str) -> Turn:
         u = self.recorder._usage()
         budget.check(model_name(), u["llm_in_tokens"], u["llm_out_tokens"])
-        return Turn(await self.session.run(user_input=text))
+        tools_before = len(self.tool_log)
+        turn = Turn(await self.session.run(user_input=text))
+        self._turns_said = getattr(self, "_turns_said", 0) + 1
+        ttfts = [m.metrics["llm_node_ttft"] for m in turn.messages
+                 if m.metrics and m.metrics.get("llm_node_ttft") is not None]
+        bench.add_reply(self._turns_said, ttfts, self.tool_log[tools_before:])
+        return turn
 
     async def verify(self, number="40012345", name="Priya Nair") -> Turn:
         """The usual opening: the caller gives the account number and name."""
