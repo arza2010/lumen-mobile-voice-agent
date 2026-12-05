@@ -1,0 +1,39 @@
+name: Text tests
+
+# Runs the free text tests on every push and pull request.
+# No secrets are given to this workflow, so it cannot call the model (OpenRouter) or the database.
+# Model tests (marked "llm") and the Neon test skip themselves here and stay manual.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  agent-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: agent
+    env:
+      RUN_LLM_TESTS: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Python comes from agent/.python-version: uv reads it because the steps run in agent/.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Run text tests
+        run: uv run pytest -q -ra
