@@ -145,7 +145,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
     <div className="dash-wrap">
       <IconSprite />
       <div className="top">
-        <b>Lumen Mobile support desk</b>
+        <b>Under the hood: every call, speed per step, credits and tests</b>
         <span className="hint">
           <Ic n="touch" />
           Every icon with a thick outline can be pressed.
@@ -162,7 +162,12 @@ export function Dashboard({ data }: { data: DashboardData }) {
               ? 'Sample rows are hidden.'
               : `This view includes sample rows (${data.sampleCounts.calls} ${data.sampleCounts.calls === 1 ? 'call' : 'calls'}, ${data.sampleCounts.requests} plan ${data.sampleCounts.requests === 1 ? 'request' : 'requests'}, ${data.sampleCounts.tickets} ${data.sampleCounts.tickets === 1 ? 'ticket' : 'tickets'}${data.sampleCounts.tests ? ', a test run' : ''}). They are marked S or "sample".`}
           </span>
-          <Link href={data.hideSample ? '/dashboard' : '/dashboard?samples=hide'} prefetch={false}>
+          <Link
+            href={
+              data.hideSample ? '/dashboard/engineering' : '/dashboard/engineering?samples=hide'
+            }
+            prefetch={false}
+          >
             {data.hideSample ? 'Show sample rows' : 'Hide sample rows'}
           </Link>
         </div>
@@ -335,7 +340,7 @@ function PipelinePanel({ data }: { data: DashboardData }) {
             <button
               key={s.id}
               type="button"
-              className={`hit node${i === 0 ? 'first' : ''}${seen ? 'seen' : ''}`}
+              className={`hit node ${i === 0 ? 'first' : ''} ${seen ? 'seen' : ''}`}
               aria-pressed={sel === s.id}
               onClick={() => {
                 setSel(s.id);
@@ -575,7 +580,7 @@ function CreditsPanel({ credits }: { credits: CreditRow[] }) {
               </span>
             </div>
             <div
-              className={`blocks${c.used === null ? 'na' : ''}`}
+              className={`blocks ${c.used === null ? 'na' : ''}`}
               role="img"
               aria-label={c.used === null ? 'Not measured' : `${Math.round(pct)} percent used`}
             >

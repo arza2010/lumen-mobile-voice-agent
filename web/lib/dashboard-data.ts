@@ -400,7 +400,7 @@ async function loadDashboardData(hideSample: boolean): Promise<DashboardData> {
     row({
       id: 'agent-min',
       name: 'Agent session minutes',
-      detail: `${minutes.toFixed(1)} of ${ALLOWANCES.agentSessionMinutes.toLocaleString('en-US')}`,
+      detail: `${minutes.toFixed(1)} of ${ALLOWANCES.agentSessionMinutes.toLocaleString('en-IN')}`,
       icon: 'clock',
       used: minutes / ALLOWANCES.agentSessionMinutes,
       usedLabel: 'estimate from call length',
@@ -409,7 +409,7 @@ async function loadDashboardData(hideSample: boolean): Promise<DashboardData> {
     row({
       id: 'webrtc',
       name: 'Web call minutes',
-      detail: `${(minutes * 2).toFixed(1)} of ${ALLOWANCES.webrtcParticipantMinutes.toLocaleString('en-US')}`,
+      detail: `${(minutes * 2).toFixed(1)} of ${ALLOWANCES.webrtcParticipantMinutes.toLocaleString('en-IN')}`,
       icon: 'globe',
       used: (minutes * 2) / ALLOWANCES.webrtcParticipantMinutes,
       usedLabel: 'estimate: caller plus agent',

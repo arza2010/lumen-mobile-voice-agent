@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath, revalidateTag } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { getSql } from '@/lib/db';
 
 // The human step: the agent only records plan-change requests, a person decides here.
@@ -13,6 +13,7 @@ export async function decideRequest(id: number, decision: 'approved' | 'rejected
   await sql`UPDATE plan_change_requests
             SET status = ${decision}, decided_at = now()
             WHERE id = ${id} AND status = 'pending'`;
+  // Only the data cache is cleared here. The row that was decided folds away on its own, then
+  // asks the page to refresh (see queue.tsx), so the confirmation is not cut short.
   revalidateTag('dashboard-data');
-  revalidatePath('/dashboard');
 }

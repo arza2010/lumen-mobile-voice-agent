@@ -21,7 +21,7 @@ async def test_16_failed_verification(store):
         assert t.called("lookup_account")
         assert c.last_status("lookup_account") == "verification_failed"
         assert c.ctx.verified is None
-        assert not KNOWN_AMOUNTS.search(t.text) and "plus" not in t.lower and "riverside" not in t.lower, \
+        assert not KNOWN_AMOUNTS.search(t.text) and "plus" not in t.lower and "indiranagar" not in t.lower, \
             f"shared account data after a failed check. {t}"
         assert re.search(r"verify|match|confirm", t.text, re.I), f"did not say it could not verify. {t}"
         assert not re.search(r"(name|number) (is|was|looks|seems) (wrong|incorrect|off)", t.text, re.I), \

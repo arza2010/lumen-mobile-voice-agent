@@ -112,3 +112,18 @@ ALTER TABLE test_runs  ADD COLUMN IF NOT EXISTS is_sample      BOOLEAN NOT NULL 
 -- Added in Phase 3: text-mode test calls use no LiveKit minutes and no speech, so they are marked.
 ALTER TABLE calls ADD COLUMN IF NOT EXISTS channel TEXT NOT NULL DEFAULT 'voice'
   CHECK (channel IN ('voice', 'text'));
+
+-- Added in the business-dashboard pass:
+-- 'simulated' = scripted callers run through the real agent in text mode, tagged on screen.
+ALTER TABLE calls DROP CONSTRAINT IF EXISTS calls_channel_check;
+ALTER TABLE calls ADD CONSTRAINT calls_channel_check CHECK (channel IN ('voice', 'text', 'simulated'));
+ALTER TABLE calls ADD COLUMN IF NOT EXISTS scenario TEXT;
+-- suite: 'lines' = the 17 fixed lines, 'cases' = the wider case suite.
+ALTER TABLE test_runs    ADD COLUMN IF NOT EXISTS suite   TEXT NOT NULL DEFAULT 'lines';
+ALTER TABLE test_results ADD COLUMN IF NOT EXISTS case_id TEXT;
+ALTER TABLE test_results ADD COLUMN IF NOT EXISTS grp     TEXT;
+ALTER TABLE test_results ADD COLUMN IF NOT EXISTS rule    TEXT;
+
+-- Added for the call replay: when each turn was logged. Older calls have no value, and the replay
+-- says so instead of guessing where their tool steps fell.
+ALTER TABLE turns ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ;

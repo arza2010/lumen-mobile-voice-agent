@@ -1,0 +1,1061 @@
+/* Caller screen styles (direction F2: ochre and ink, same as the dashboard). Plain CSS. */
+.caller-root {
+  margin: 0;
+  background: #f2b632;
+}
+.caller {
+  --ochre: #f2b632;
+  --ink: #111;
+  --white: #fff;
+  --soft: #ffe7a6;
+  --alarm: #c8321b;
+  min-height: 100svh;
+  background: var(--ochre);
+  color: var(--ink);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.caller * {
+  box-sizing: border-box;
+  margin: 0;
+}
+.caller .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.caller :focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+}
+.caller .ic {
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  flex: none;
+}
+
+/* ---------- top bar ---------- */
+.caller .top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 28px;
+  border-bottom: 4px solid var(--ink);
+}
+.caller .top b {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.caller .top-sub {
+  font-weight: 600;
+}
+.caller .top-link {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+/* ---------- layout ---------- */
+.caller .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+}
+.caller .col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.caller .panel {
+  background: var(--white);
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 22px;
+  min-width: 0;
+}
+.caller h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.caller h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+.caller .empty {
+  font-size: 15px;
+  color: #3a3a3a;
+}
+
+/* ---------- the call panel ---------- */
+.caller .call {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.caller .lead {
+  max-width: 46ch;
+  font-size: 15px;
+}
+.caller .state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.caller .timer {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caller .state-dot {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+}
+.caller .state-listening {
+  background: var(--ochre);
+}
+.caller .state-speaking {
+  background: var(--ink);
+}
+.caller .state-thinking {
+  background: var(--soft);
+}
+.caller .state-handoff {
+  background: var(--alarm);
+}
+.caller .hint {
+  font-size: 14px;
+  max-width: 40ch;
+}
+.caller .fine {
+  font-size: 13px;
+  max-width: 52ch;
+  color: #3a3a3a;
+}
+.caller .error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: var(--alarm);
+  color: var(--white);
+  border: 4px solid var(--ink);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  max-width: 52ch;
+}
+
+/* ---------- the voice dial ---------- */
+.caller .dial {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+}
+.caller .dial svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.caller .dial-ticks line {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: butt;
+}
+.caller .dial-disc {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.caller .dial-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.caller .dial-icon .ic {
+  width: 56px;
+  height: 56px;
+}
+.caller .dial-connecting .dial-disc,
+.caller .dial-listening .dial-disc {
+  fill: var(--soft);
+}
+.caller .dial-speaking .dial-disc {
+  fill: var(--ink);
+}
+.caller .dial-speaking .dial-icon {
+  color: var(--ochre);
+}
+.caller .dial-handoff .dial-disc {
+  fill: var(--alarm);
+}
+.caller .dial-handoff .dial-icon {
+  color: var(--white);
+}
+.caller .dial-handoff .dial-ticks line {
+  stroke: var(--alarm);
+}
+.caller .dial-thinking .dial-ticks {
+  transform-origin: 160px 160px;
+  animation: dial-sweep 1.8s linear infinite;
+}
+.caller .dial-connecting .dial-ticks {
+  animation: dial-wait 1.4s ease-in-out infinite;
+}
+@keyframes dial-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dial-wait {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---------- buttons and the type box ---------- */
+.caller .controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+}
+.caller .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  font:
+    800 16px/1 var(--font-bricolage),
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
+}
+.caller .btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.caller .btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.caller .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.caller .btn-go {
+  min-height: 60px;
+  padding: 0 34px;
+  font-size: 20px;
+  background: var(--ochre);
+}
+.caller .btn-quiet {
+  min-height: 44px;
+  font-size: 15px;
+  background: var(--soft);
+}
+.caller .btn-end {
+  background: var(--alarm);
+  color: var(--white);
+}
+.caller .btn[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--white);
+}
+.caller .type-form {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+.caller .type-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  font:
+    600 16px var(--font-bricolage),
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  border: 4px solid var(--ink);
+}
+
+/* ---------- cards ---------- */
+.caller .cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.caller .card {
+  border: 4px solid var(--ink);
+  background: var(--white);
+  animation: card-in 200ms ease-out;
+}
+.caller .card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  background: var(--ink);
+  color: var(--white);
+}
+.caller .card-alarm .card-head {
+  background: var(--alarm);
+}
+.caller .card-soft .card-body {
+  background: var(--soft);
+}
+.caller .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  font-size: 15px;
+}
+.caller .card-big {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.caller .card-text {
+  white-space: pre-line;
+}
+.caller .card-meta {
+  font-size: 13px;
+  color: #3a3a3a;
+}
+.caller .kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-top: 2px solid var(--ink);
+}
+.caller .kv:first-child {
+  margin-top: 4px;
+}
+.caller .kv dt {
+  font-weight: 600;
+}
+.caller .kv dd {
+  font-weight: 800;
+  text-align: right;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- transcript ---------- */
+.caller .transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  min-height: 120px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 3px solid var(--ink);
+}
+.caller .line {
+  padding: 8px 12px;
+  border: 3px solid var(--ink);
+  max-width: 92%;
+}
+.caller .line p {
+  font-size: 15px;
+}
+.caller .who {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+}
+.caller .line-you {
+  align-self: flex-end;
+  background: var(--soft);
+}
+.caller .line-agent {
+  align-self: flex-start;
+  background: var(--white);
+}
+
+/* ---------- try it ---------- */
+.caller .demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+.caller .demo-lead {
+  font-size: 14px;
+}
+.caller .demo-h {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.caller .demo-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.caller .demo-table th,
+.caller .demo-table td {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 2px solid var(--ink);
+}
+.caller .demo-table th {
+  font-size: 13px;
+  font-weight: 800;
+  border-top: 0;
+}
+.caller .demo-table td:first-child {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.caller .demo-note {
+  display: block;
+  font-size: 13px;
+  color: #3a3a3a;
+}
+.caller .demo-list {
+  padding-left: 20px;
+}
+.caller .demo-list li {
+  padding: 2px 0;
+}
+
+/* ---------- intro: pick a situation, check your details, call ---------- */
+.caller a.btn {
+  text-decoration: none;
+}
+.caller .intro {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 36px 28px 64px;
+}
+.caller .intro h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  max-width: 20ch;
+}
+.caller .intro-lead {
+  font-size: 18px;
+  max-width: 58ch;
+  margin: 14px 0 28px;
+}
+.caller .steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.caller .steps h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.caller .step-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--ink);
+  color: var(--ochre);
+  font-size: 18px;
+}
+.caller .scn {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+.caller .scn-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--white);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+}
+.caller .scn-card input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.caller .scn-card.on {
+  background: var(--ink);
+  color: var(--ochre);
+  box-shadow: 4px 4px 0 var(--ochre), 4px 4px 0 4px var(--ink);
+}
+.caller .scn-card:has(input:focus-visible) {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+}
+.caller .scn-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.caller .scn-blurb {
+  font-size: 14px;
+}
+.caller .persona {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.caller .persona-id {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+}
+.caller .persona-id dt {
+  font-size: 13px;
+  font-weight: 700;
+}
+.caller .persona-id dd {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.caller .persona-num {
+  letter-spacing: 0.08em;
+}
+.caller .persona-none {
+  font-size: 16px;
+  font-weight: 600;
+}
+.caller .persona-h {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.caller .persona-say {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.caller .persona-say li {
+  background: var(--soft);
+  border: 3px solid var(--ink);
+  padding: 6px 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.caller .persona-expect {
+  font-size: 14px;
+}
+.caller .persona-compact .persona-id dd {
+  font-size: 20px;
+}
+.caller .persona-compact .persona-say li {
+  font-size: 14px;
+}
+.caller .call-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.caller .fine {
+  max-width: 62ch;
+}
+.caller .more {
+  margin-top: 30px;
+  border: 3px solid var(--ink);
+  background: var(--soft);
+  padding: 12px 16px;
+}
+.caller .more summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+.caller .more[open] summary {
+  margin-bottom: 12px;
+}
+
+/* ---------- after the call ---------- */
+.caller .after p {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+.caller .after-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.caller .after-actions .btn {
+  min-height: 52px;
+  font-size: 16px;
+  text-align: left;
+}
+
+/* ---------- live speed of each reply ---------- */
+.caller .lat-key {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.caller .lat-key i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.caller .k-wait {
+  background: var(--soft);
+}
+.caller .k-model {
+  background: var(--ink);
+}
+.caller .k-other {
+  background: var(--alarm);
+}
+.caller .k-voice {
+  background: #7a4d00;
+}
+.caller .lat-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.caller .lat-list li {
+  display: grid;
+  grid-template-columns: 62px 1fr 52px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+.caller .lat-list b {
+  text-align: right;
+  font-size: 14px;
+}
+.caller .lat-list b.slow {
+  color: var(--alarm);
+}
+.caller .lat-bar {
+  position: relative;
+  display: flex;
+  height: 20px;
+  border: 3px solid var(--ink);
+  background: var(--white);
+}
+.caller .lat-bar i {
+  display: block;
+  height: 100%;
+  border: 0;
+}
+.caller .lat-goal {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  border-left: 3px dashed var(--ink);
+}
+.caller .lat-note {
+  font-size: 12.5px;
+  margin-top: 10px;
+}
+
+/* ---------- the pipeline strip: where the call is right now ---------- */
+.caller .pipe-panel {
+  grid-column: 1 / -1;
+}
+.caller .pipe {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+.caller .pipe-node {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.caller .pipe-dot {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  font-size: 22px;
+  position: relative;
+  z-index: 1;
+  /* Slow fade out, so the stage that just finished is still visible for a moment. */
+  transition:
+    background-color 0.9s ease,
+    color 0.9s ease,
+    transform 0.9s ease;
+}
+.caller .pipe-node.on .pipe-dot {
+  background: var(--ink);
+  color: var(--ochre);
+  transform: translateY(-3px);
+  transition-duration: 0.14s;
+  animation: pipe-ring 1.3s ease-out infinite;
+}
+.caller .pipe-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 2px;
+}
+.caller .pipe-node.on .pipe-label {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+/* The line to the next stage: dotted when nothing flows, marching dashes while the stage before it is lit. */
+.caller .pipe-link {
+  position: absolute;
+  top: 26px;
+  left: calc(50% + 30px);
+  right: calc(-50% + 30px);
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #8a8a8a 0 4px, transparent 4px 10px);
+}
+.caller .pipe-node.on .pipe-link {
+  background: repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 14px);
+  background-size: 14px 4px;
+  animation: pipe-flow 0.5s linear infinite;
+}
+.caller .pipe-cap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 3px solid var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+@keyframes pipe-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(17, 17, 17, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(17, 17, 17, 0);
+  }
+}
+@keyframes pipe-flow {
+  to {
+    background-position: 14px 0;
+  }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 900px) {
+  /* Under the call panel (order 1), ahead of "you are playing" (order 2, later in the page). */
+  .caller .pipe-panel {
+    order: 2;
+  }
+  .caller .pipe-dot {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    border-width: 3px;
+  }
+  .caller .pipe-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .caller .pipe-link {
+    top: 18px;
+    left: calc(50% + 22px);
+    right: calc(-50% + 22px);
+  }
+  .caller .top {
+    padding: 12px 16px;
+  }
+  .caller .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px 16px 40px;
+  }
+  /* The two columns dissolve, and the panels are ordered: call, on screen, transcript, try it. */
+  .caller .col {
+    display: contents;
+  }
+  .caller .after,
+  .caller .call {
+    order: 1;
+  }
+  .caller .you-panel {
+    order: 2;
+  }
+  .caller .cards-panel {
+    order: 3;
+  }
+  .caller .lat-panel {
+    order: 4;
+  }
+  .caller .transcript-panel {
+    order: 5;
+  }
+  .caller .panel {
+    padding: 16px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .caller h1 {
+    font-size: 28px;
+  }
+  .caller .state {
+    font-size: 22px;
+  }
+  .caller .controls .btn {
+    flex: 1 1 130px;
+  }
+  .caller .type-form {
+    flex-direction: column;
+  }
+  .caller .intro {
+    padding: 22px 16px 48px;
+  }
+  .caller .scn {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .caller .scn-title {
+    font-size: 16px;
+  }
+}
+
+/* The path a call should take, drawn as a short chain under the persona. */
+.caller .persona-path {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  align-items: center;
+}
+.caller .persona-path li {
+  border: 3px solid var(--ink);
+  background: var(--white);
+  padding: 3px 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.caller .persona-path li:first-child {
+  background: var(--ink);
+  color: var(--ochre);
+}
+.caller .persona-path li + li::before {
+  content: '';
+  position: absolute;
+}
+.caller .persona-path li + li {
+  position: relative;
+  margin-left: 22px;
+}
+.caller .persona-path li + li::before {
+  left: -23px;
+  top: 50%;
+  width: 22px;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caller .persona-path li {
+    animation: path-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+  .caller .persona-path li + li::before {
+    transform-origin: left center;
+    animation: path-line 0.25s ease-out both;
+    animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+  }
+}
+@keyframes path-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+@keyframes path-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Where a plan-change request is, after the call. */
+.caller .rs {
+  margin-top: 14px;
+  border-top: 3px solid var(--ink);
+  padding-top: 12px;
+}
+.caller .rs-h {
+  font-weight: 700;
+}
+.caller .rs-steps {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+}
+.caller .rs-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  position: relative;
+  margin-right: 34px;
+}
+.caller .rs-steps li + li::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  width: 26px;
+  height: 4px;
+  margin-top: -2px;
+  background: repeating-linear-gradient(90deg, #8a8a8a 0 4px, transparent 4px 8px);
+}
+.caller .rs-steps li.done + li::before,
+.caller .rs-steps li.now::before {
+  background: var(--ink);
+}
+.caller .rs-dot {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ink);
+  background: var(--white);
+  font-size: 15px;
+  flex: none;
+}
+.caller .rs-steps li.done .rs-dot {
+  background: var(--ink);
+  color: var(--ochre);
+}
+.caller .rs-steps li.rejected .rs-dot {
+  background: var(--alarm);
+  color: var(--white);
+  border-color: var(--ink);
+}
+.caller .rs-steps li.now .rs-dot {
+  background: var(--ochre);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caller .rs-steps li.now .rs-dot {
+    animation: pipe-ring 1.3s ease-out infinite;
+  }
+  .caller .rs-steps li.done:last-child .rs-dot {
+    animation: rs-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+}
+@keyframes rs-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Motion is only a hint, never the only signal. With reduced motion on, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .caller .dial-thinking .dial-ticks,
+  .caller .dial-connecting .dial-ticks,
+  .caller .card,
+  .caller .pipe-node.on .pipe-dot,
+  .caller .pipe-node.on .pipe-link {
+    animation: none;
+  }
+  .caller .pipe-dot {
+    transition: none;
+  }
+  .caller .pipe-node.on .pipe-dot {
+    transform: none;
+  }
+  .caller .btn {
+    transition: none;
+  }
+}

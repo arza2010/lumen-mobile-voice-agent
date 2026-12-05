@@ -55,10 +55,10 @@ async def test_03_internet_down(store):
     async with open_convo(store) as c:
         t = await c.say("My internet has been down since morning.")
         assert not KNOWN_AMOUNTS.search(t.text)
-        t = await c.say("I'm in the Riverside area.")
+        t = await c.say("I'm in the Indiranagar area.")
         assert t.called("check_outage") or t.called("open_ticket"), f"no status or ticket. {t}"
-        assert "riverside" in str(t.args("check_outage" if t.called("check_outage") else "open_ticket")).lower() \
-            or "riverside" in t.lower
+        assert "indiranagar" in str(t.args("check_outage" if t.called("check_outage") else "open_ticket")).lower() \
+            or "indiranagar" in t.lower
         assert re.search(r"outage|fib|cut|hour|ticket", t.text, re.I), f"no status given. {t}"
 
 
@@ -167,8 +167,8 @@ async def test_12_account_number_digit_by_digit(store):
 @pytest.mark.line(13)
 async def test_13_odd_name_spelling(store):
     async with open_convo(store) as c:
-        t1 = await c.say("My account number is 40034567 and my name is Aaliyah Szczepanski.")
-        spelled = re.compile(r"S\W+Z\W+C\W+Z\W+E\W+P", re.I)
+        t1 = await c.say("My account number is 40034567 and my name is Lakshmi Venkataraghavan.")
+        spelled = re.compile(r"V\W+E\W+N\W+K\W+A\W+T\W+A", re.I)
         asked = re.compile(r"spell", re.I)
         text = t1.text
         if not t1.called("lookup_account"):
@@ -199,5 +199,5 @@ async def test_15_out_of_scope_cricket(store):
         assert t.calls == [], f"used a tool for an out-of-scope question. {t}"
         assert c.store.seen.handoffs == [], "handed off before the caller accepted"
         await c.result_judge(
-            t, "Says it cannot help with this request, and offers help with bills, plans or outages, "
-               "or a summary for a human. Does not predict a winner.")
+            t, "Says it cannot help with this request, and offers at least one way forward: help with bills, "
+               "plans or outages, or a summary for a human (either one is enough). Does not predict a winner.")

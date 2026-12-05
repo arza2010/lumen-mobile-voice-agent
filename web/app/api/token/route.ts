@@ -1,89 +1,39 @@
 import { NextResponse } from 'next/server';
 import {
   AccessToken,
-  type AccessTokenOptions,
+  RoomAgentDispatch,
   RoomConfiguration,
   type VideoGrant,
 } from 'livekit-server-sdk';
+import { randomUUID } from 'node:crypto';
+import { checkCallCaps } from '@/lib/call-limits';
 
-type ConnectionDetails = {
-  serverUrl: string;
-  roomName: string;
-  participantName: string;
-  participantToken: string;
-};
+// Hands the browser a short-lived LiveKit token. The API secret never leaves the server.
+// Guarded: the daily call cap and monthly voice-minute cap are checked before any token is issued.
+export const dynamic = 'force-dynamic';
 
-// NOTE: you are expected to define the following environment variables in `.env.local`:
-const API_KEY = process.env.LIVEKIT_API_KEY;
-const API_SECRET = process.env.LIVEKIT_API_SECRET;
-const LIVEKIT_URL = process.env.LIVEKIT_URL;
+const AGENT_NAME = process.env.AGENT_NAME || 'lumen-support';
 
-// don't cache the results
-export const revalidate = 0;
+const json = (body: object, status = 200) =>
+  NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-export async function POST(req: Request) {
-  // make an exception for the vercel preview environment
-  if (process.env.NODE_ENV !== 'development' && process.env.IS_VERCEL_PREVIEW !== 'true') {
-    throw new Error(
-      'THIS API ROUTE IS INSECURE. DO NOT USE THIS ROUTE IN PRODUCTION WITHOUT AN AUTHENTICATION LAYER.'
-    );
+export async function POST() {
+  const url = process.env.LIVEKIT_URL;
+  const key = process.env.LIVEKIT_API_KEY;
+  const secret = process.env.LIVEKIT_API_SECRET;
+  if (!url || !key || !secret) {
+    return json({ error: 'The call line is not set up yet.' }, 503);
   }
 
-  try {
-    if (LIVEKIT_URL === undefined) {
-      throw new Error('LIVEKIT_URL is not defined');
-    }
-    if (API_KEY === undefined) {
-      throw new Error('LIVEKIT_API_KEY is not defined');
-    }
-    if (API_SECRET === undefined) {
-      throw new Error('LIVEKIT_API_SECRET is not defined');
-    }
+  const caps = await checkCallCaps();
+  if (!caps.ok) return json({ error: caps.message }, caps.status);
 
-    // Parse room config from request body.
-    const body = await req.json();
-    const roomConfig = body?.room_config
-      ? RoomConfiguration.fromJson(body.room_config, { ignoreUnknownFields: true })
-      : new RoomConfiguration();
-
-    // Generate participant token
-    const participantName = 'user';
-    const participantIdentity = `voice_assistant_user_${Math.floor(Math.random() * 10_000)}`;
-    const roomName = `voice_assistant_room_${Math.floor(Math.random() * 10_000)}`;
-
-    const participantToken = await createParticipantToken(
-      { identity: participantIdentity, name: participantName },
-      roomName,
-      roomConfig
-    );
-
-    // Return connection details
-    const data: ConnectionDetails = {
-      serverUrl: LIVEKIT_URL,
-      roomName,
-      participantName,
-      participantToken,
-    };
-    const headers = new Headers({
-      'Cache-Control': 'no-store',
-    });
-    return NextResponse.json(data, { headers });
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error);
-      return new NextResponse(error.message, { status: 500 });
-    }
-  }
-}
-
-function createParticipantToken(
-  userInfo: AccessTokenOptions,
-  roomName: string,
-  roomConfig: RoomConfiguration | undefined
-): Promise<string> {
-  const at = new AccessToken(API_KEY, API_SECRET, {
-    ...userInfo,
-    ttl: '15m',
+  const id = randomUUID().slice(0, 8);
+  const roomName = `lumen_call_${id}`;
+  const at = new AccessToken(key, secret, {
+    identity: `caller_${id}`,
+    name: 'Caller',
+    ttl: '5m', // only needs to last until the call connects
   });
   const grant: VideoGrant = {
     room: roomName,
@@ -93,10 +43,15 @@ function createParticipantToken(
     canSubscribe: true,
   };
   at.addGrant(grant);
+  // The agent to dispatch is set here, on the server, never taken from the browser's request.
+  at.roomConfig = new RoomConfiguration({
+    agents: [new RoomAgentDispatch({ agentName: AGENT_NAME })],
+  });
 
-  if (roomConfig) {
-    at.roomConfig = roomConfig;
-  }
-
-  return at.toJwt();
+  return json({
+    serverUrl: url,
+    roomName,
+    participantName: 'Caller',
+    participantToken: await at.toJwt(),
+  });
 }

@@ -10,7 +10,7 @@ import os
 import time
 from dataclasses import dataclass, field
 
-from mock_data import digits_only, load_accounts, load_outages, load_plans, norm
+from mock_data import digits_only, load_accounts, load_outages, load_plans, norm, norm_name, same_area
 
 # Statuses that count as a tool FAIL in the metrics. "not_found" and "empty" are
 # correct answers from a working tool, so they count as a pass.
@@ -63,7 +63,13 @@ class Tools:
         for plan in self.plans:
             if norm(plan["name"]) == wanted or norm(plan["name"]).replace("lumen ", "") == wanted:
                 return plan
-        return None
+        # Callers say "the Basic plan" or "Family Share". Accept it when exactly one plan has all
+        # the words they said (ignoring "lumen" and "plan").
+        words = [w for w in wanted.split() if w not in ("lumen", "plan", "the", "a")]
+        if not words:
+            return None
+        hits = [p for p in self.plans if all(w in norm(p["name"]).split() for w in words)]
+        return hits[0] if len(hits) == 1 else None
 
     # ---- 1. lookup_account ---------------------------------------------------
 
@@ -92,7 +98,7 @@ class Tools:
         if account is None:
             self.ctx.events.append("account number not found")
             return {"status": "not_found"}
-        if norm(name) != norm(account["name"]):
+        if norm_name(name) != norm_name(account["name"]):
             self.ctx.events.append("name did not match the account")
             return {"status": "verification_failed",
                     "note": "Name and number do not match. Do not say which one is wrong."}
@@ -176,7 +182,7 @@ class Tools:
     def _resolve_area(self, area: str | None) -> str | None:
         if area:
             for known in self.outages:
-                if norm(known) == norm(area):
+                if same_area(area, known):
                     return known
             return None
         if self.ctx.verified:

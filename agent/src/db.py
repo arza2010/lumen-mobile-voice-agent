@@ -46,7 +46,7 @@ class PgStore:
     _END_FIELDS = {
         "ended_at", "minutes", "outcome", "verified", "llm_model", "stt_audio_seconds",
         "llm_in_tokens", "llm_out_tokens", "tts_chars", "est_cost_usd",
-        "account_number", "caller_name",
+        "account_number", "caller_name", "scenario",
     }
 
     def end_call(self, call_id: int, **fields) -> None:
@@ -96,20 +96,22 @@ class PgStore:
         with self._c().cursor() as cur:
             cur.execute(
                 "INSERT INTO turns (call_id, idx, role, text, transcription_delay,"
-                " end_of_turn_delay, llm_node_ttft, tts_node_ttfb, e2e_latency)"
-                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
+                " end_of_turn_delay, llm_node_ttft, tts_node_ttfb, e2e_latency, created_at)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, now())"
                 " ON CONFLICT (call_id, idx) DO NOTHING",
                 (call_id, idx, role, text, *[m.get(k) for k in self._TURN_METRICS]),
             )
 
-    def start_test_run(self, model, mode="text") -> int:
-        return self._one("INSERT INTO test_runs (model, mode) VALUES (%s, %s) RETURNING id",
-                         (model, mode))
+    def start_test_run(self, model, mode="text", suite="lines") -> int:
+        return self._one(
+            "INSERT INTO test_runs (model, mode, suite) VALUES (%s, %s, %s) RETURNING id",
+            (model, mode, suite))
 
-    def add_test_result(self, run_id, line_no, label, passed, notes=None) -> None:
+    def add_test_result(self, run_id, line_no, label, passed, notes=None,
+                        case_id=None, grp=None, rule=None) -> None:
         with self._c().cursor() as cur:
             cur.execute(
-                "INSERT INTO test_results (run_id, line_no, label, passed, notes)"
-                " VALUES (%s, %s, %s, %s, %s)",
-                (run_id, line_no, label, passed, notes),
+                "INSERT INTO test_results (run_id, line_no, label, passed, notes, case_id, grp, rule)"
+                " VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                (run_id, line_no, label, passed, notes, case_id, grp, rule),
             )

@@ -24,14 +24,14 @@ CALLS = [
     (83, "Priya Nair", "40012345", 2.5, "resolved", ["lookup_account", "check_outage", "open_ticket"], None),
     (111, "Tenzin Wangchuk", "40045678", 1.2, "resolved", ["lookup_account"], None),
     (136, "Meera Iyer", "40056789", 1.5, "resolved", ["lookup_account"], None),
-    (161, "Aaliyah Szczepanski", "40034567", 1.1, "handoff", ["lookup_account", "create_handoff"],
-     "Reason: Caller is upset\nCaller: Aaliyah Szczepanski (account 40034567)\nWhat happened: verified Aaliyah Szczepanski"),
+    (161, "Lakshmi Venkataraghavan", "40034567", 1.1, "handoff", ["lookup_account", "create_handoff"],
+     "Reason: Caller is upset\nCaller: Lakshmi Venkataraghavan (account 40034567)\nWhat happened: verified Lakshmi Venkataraghavan"),
     (193, "Meera Iyer", "40056789", 3.1, "resolved", ["lookup_account", "propose_plan_change", "confirm_plan_change"], None),
     (230, "Tenzin Wangchuk", "40045678", 1.4, "resolved", ["lookup_account"], None),
     (271, "Priya Nair", "40012345", 1.2, "resolved", ["lookup_account"], None),
     (306, None, None, 2.2, "handoff", ["lookup_account", "create_handoff"],
      "Reason: Lookup failed; caller accepted a human\nCaller: not verified\nWhat happened: account lookup timed out"),
-    (339, "Aaliyah Szczepanski", "40034567", 1.7, "resolved", ["lookup_account"], None),
+    (339, "Lakshmi Venkataraghavan", "40034567", 1.7, "resolved", ["lookup_account"], None),
     (381, "Rahul Menon", "40023456", 2.0, "resolved", ["lookup_account", "propose_plan_change", "confirm_plan_change"], None),
 ]
 
@@ -85,7 +85,7 @@ def seed(cur) -> None:
             cur.execute("INSERT INTO handoffs (call_id, reason, summary, is_sample) VALUES (%s,%s,%s,true)",
                         (call_id, "sample", summary))
         if "open_ticket" in tools:
-            cur.execute("INSERT INTO tickets (call_id, account_number, area, summary, is_sample) VALUES (%s,%s,'Riverside','Internet down since morning',true)",
+            cur.execute("INSERT INTO tickets (call_id, account_number, area, summary, is_sample) VALUES (%s,%s,'Indiranagar','Internet down since morning',true)",
                         (call_id, acct))
         if "confirm_plan_change" in tools and name == "Meera Iyer":
             cur.execute("INSERT INTO plan_change_requests (call_id, account_number, from_plan, to_plan, is_sample) VALUES (%s,%s,'Lumen Plus 50GB','Lumen Family Share',true)",

@@ -6,7 +6,7 @@ from store import MemoryStore
 from tools import CallContext, Tools
 
 PRIYA = ("40012345", "Priya Nair")
-ODD = ("40034567", "Aaliyah Szczepanski")
+ODD = ("40034567", "Lakshmi Venkataraghavan")
 
 
 @pytest.fixture(autouse=True)
@@ -60,7 +60,7 @@ def test_number_with_spaces_and_hyphens_is_accepted(box):
 def test_odd_spelling_must_match_exactly_apart_from_case(box):
     tools, _, _ = box
     assert tools.lookup_account(*ODD)["status"] == "ok"
-    assert tools.lookup_account("40034567", "Aaliyah Shepanski")["status"] == "verification_failed"
+    assert tools.lookup_account("40034567", "Lakshmi Venkatraghavan")["status"] == "verification_failed"
 
 
 def test_wrong_name_gives_no_data(box):
@@ -177,14 +177,14 @@ def test_bad_answers_and_bad_plans():
 # ---- R5: outage or ticket ------------------------------------------------------
 
 def test_outage_uses_the_callers_area():
-    tools, _, _ = verified_box()          # Priya lives in Riverside
+    tools, _, _ = verified_box()          # Priya lives in Indiranagar
     r = tools.check_outage()
-    assert (r["status"], r["area"], r["area_status"]) == ("ok", "Riverside", "outage")
+    assert (r["status"], r["area"], r["area_status"]) == ("ok", "Indiranagar", "outage")
 
 
 def test_outage_by_named_area_without_verification(box):
     tools, _, _ = box
-    assert tools.check_outage("hillcrest")["area_status"] == "degraded"
+    assert tools.check_outage("whitefield")["area_status"] == "degraded"
     assert tools.check_outage()["status"] == "unknown_area"
     assert tools.check_outage("Narnia")["status"] == "unknown_area"
 
@@ -192,7 +192,7 @@ def test_outage_by_named_area_without_verification(box):
 def test_open_ticket_is_saved_with_account():
     tools, store, _ = verified_box()
     r = tools.open_ticket("Internet down since morning")
-    assert r["status"] == "ticket_opened" and r["area"] == "Riverside"
+    assert r["status"] == "ticket_opened" and r["area"] == "Indiranagar"
     assert store.tickets[0]["account_number"] == "40012345"
 
 
@@ -209,7 +209,7 @@ def test_handoff_summary_has_reason_caller_and_events():
     tools.check_outage()
     r = tools.create_handoff("caller_angry", note="Wants an engineer visit")
     assert r["status"] == "handoff_created"
-    for text in ("Caller is upset", "Priya Nair", "verified Priya Nair", "Riverside", "engineer visit"):
+    for text in ("Caller is upset", "Priya Nair", "verified Priya Nair", "Indiranagar", "engineer visit"):
         assert text in r["summary"]
     assert store.handoffs[0]["reason"] == "caller_angry"
 
@@ -220,3 +220,28 @@ def test_handoff_without_verification_and_bad_reason(box):
     assert "not verified" in r["summary"]
     assert tools.create_handoff("because")["status"] == "invalid_reason"
     assert len(store.handoffs) == 1
+
+
+def test_titles_and_spacing_do_not_break_verification():
+    """Callers say "Ms. Priya Nair". The title is not part of the name on the account."""
+    tools, _, _ = verified_box()
+    assert tools.lookup_account("40012345", "Ms. Priya Nair")["status"] == "ok"
+
+
+def test_area_spoken_with_different_spacing_still_matches(box):
+    tools, _, _ = box
+    for spoken in ("Indira nagar", "indiranagar", "HSR", "hsr layout", "White field"):
+        assert tools.check_outage(spoken)["status"] == "ok", spoken
+    assert tools.check_outage("Mars")["status"] == "unknown_area"
+    assert tools.check_outage("in")["status"] == "unknown_area"   # too short to guess
+
+
+def test_partial_plan_names_match_only_when_one_plan_fits():
+    tools, _, _ = verified_box()
+    for said, expected in (("Lumen Basic", "Lumen Basic 10GB"), ("the Basic plan", "Lumen Basic 10GB"),
+                           ("Family Share", "Lumen Family Share"), ("unlimited", "5G Unlimited"),
+                           ("5G", "5G Unlimited")):
+        r = tools.propose_plan_change(said)
+        assert r["status"] == "needs_confirmation" and r["new_plan"] == expected, (said, r)
+    assert tools.propose_plan_change("Ultra Platinum")["status"] == "unknown_plan"
+    assert tools.propose_plan_change("Lumen")["status"] == "unknown_plan"   # fits several plans

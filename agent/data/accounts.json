@@ -9,7 +9,7 @@
       "renewal_date": "2027-01-14",
       "bill_this_month": 799.0,
       "bill_last_month": 749.0,
-      "area": "Riverside"
+      "area": "Indiranagar"
     },
     {
       "account_number": "40023456",
@@ -18,16 +18,16 @@
       "renewal_date": "2026-12-28",
       "bill_this_month": 399.0,
       "bill_last_month": 399.0,
-      "area": "Hillcrest"
+      "area": "Whitefield"
     },
     {
       "account_number": "40034567",
-      "name": "Aaliyah Szczepanski",
+      "name": "Lakshmi Venkataraghavan",
       "plan": "Lumen Family Share",
       "renewal_date": "2027-02-03",
       "bill_this_month": 1499.0,
       "bill_last_month": 1649.5,
-      "area": "Old Port"
+      "area": "Jayanagar"
     },
     {
       "account_number": "40045678",
@@ -36,7 +36,7 @@
       "renewal_date": "2027-01-30",
       "bill_this_month": 399.0,
       "bill_last_month": 428.0,
-      "area": "Lakeview"
+      "area": "Koramangala"
     },
     {
       "account_number": "40056789",
@@ -45,7 +45,7 @@
       "renewal_date": "2027-03-09",
       "bill_this_month": 799.0,
       "bill_last_month": 899.0,
-      "area": "Greenfield"
+      "area": "HSR Layout"
     }
   ],
   "forced_failures": {

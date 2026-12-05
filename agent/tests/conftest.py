@@ -21,6 +21,7 @@ from store import MemoryStore
 load_env()
 RECORD_TO_NEON = os.environ.get("LUMEN_RECORD") == "neon"
 _line_results: dict[int, tuple[bool, str | None]] = {}
+_case_results: dict[str, tuple[bool, str | None, tuple]] = {}
 
 
 def pytest_collection_modifyitems(config, items):
@@ -48,21 +49,46 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
     marker = item.get_closest_marker("line")
-    if report.when != "call" or marker is None or report.skipped:
+    case_marker = item.get_closest_marker("case")
+    if report.when != "call" or (marker is None and case_marker is None) or report.skipped:
         return
-    line_no = marker.args[0]
     notes = None
     if report.failed:
         text = report.longreprtext.strip().splitlines()
         # The assertion line is the useful part. Keep it short.
         notes = next((ln for ln in reversed(text) if ln.startswith("E ")), text[-1] if text else "")
         notes = notes.lstrip("E ").strip()[:400]
+    if case_marker is not None:
+        _case_results[case_marker.args[0]] = (report.passed, notes, case_marker.args)
+        return
+    line_no = marker.args[0]
+    if report.failed:
+        pass
     elif marker.kwargs.get("proxy"):
         notes = TEXT_PROXY_NOTE
     _line_results[line_no] = (report.passed, notes)
 
 
+def _save_cases() -> None:
+    from cases import CASES
+    if len(_case_results) < len(CASES):
+        print(f"\n[lumen] only {len(_case_results)} of {len(CASES)} cases ran: "
+              "results not saved to the dashboard (the calls themselves were saved)")
+        return
+    from db import PgStore
+    store = PgStore()
+    try:
+        run_id = store.start_test_run(model_name(), "text", suite="cases")
+        for n, (cid, (passed, notes, args)) in enumerate(_case_results.items(), start=1):
+            store.add_test_result(run_id, n, args[3], passed, notes, case_id=cid, grp=args[1], rule=args[2])
+        print(f"\n[lumen] case run {run_id} saved to Neon: {len(_case_results)} cases")
+    finally:
+        store.close()
+
+
 def pytest_sessionfinish(session, exitstatus):
+    if RECORD_TO_NEON and _case_results:
+        _save_cases()
     if not (RECORD_TO_NEON and _line_results):
         return
     if len(_line_results) < len(LABELS):

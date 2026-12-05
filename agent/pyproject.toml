@@ -22,4 +22,5 @@ markers = [
   "neon: needs DATABASE_URL, writes to the real database",
   "llm: calls the real model through OpenRouter (costs money). Runs only with RUN_LLM_TESTS=1",
   "line(n, proxy=None): which of the 17 test lines this test is. proxy explains a text stand-in",
+  "case(id, group, rule, title): one case of the wider suite in tests/cases.py",
 ]

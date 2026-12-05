@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque } from 'next/font/google';
 import './dashboard.css';
+import './manager.css';
+import { DashNav } from './nav';
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -18,7 +20,10 @@ export const metadata: Metadata = {
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={bricolage.variable}>
-      <body className="dash">{children}</body>
+      <body className="dash">
+        <DashNav />
+        {children}
+      </body>
     </html>
   );
 }

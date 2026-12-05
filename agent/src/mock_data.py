@@ -34,3 +34,18 @@ def norm(text: str) -> str:
 
 def digits_only(text: str) -> str:
     return re.sub(r"\D", "", text)
+
+
+HONORIFICS = {"mr", "mrs", "ms", "miss", "shri", "smt", "sri", "dr", "sir", "madam"}
+
+
+def norm_name(text: str) -> str:
+    """Like norm, but ignores titles callers often add in India: "Ms. Priya Nair" is "Priya Nair"."""
+    return " ".join(w for w in norm(text).split() if w not in HONORIFICS)
+
+
+def same_area(spoken: str, known: str) -> bool:
+    """Area names are often heard with different spacing: "Indira nagar", "HSR" for "HSR Layout".
+    Spaces are ignored, and a spoken name of 3+ letters that starts a known name still matches."""
+    a, k = norm(spoken).replace(" ", ""), norm(known).replace(" ", "")
+    return bool(a) and (a == k or (len(a) >= 3 and k.startswith(a)))

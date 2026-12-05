@@ -140,7 +140,7 @@ The brief asked for a password. You decided the dashboard is public so people ca
 
 ## 10. Decisions I made (say if you disagree)
 
-- Model: `google/gemini-3.8-flash`, swappable to `google/gemini-3.1-flash-lite`.
+- Model: `google/gemini-3.1-flash-lite` with reasoning effort `low` (decided 4 Dec 2026, Phase 4, after live voice calls 143 to 148: median 1.22 s to the first word against 1.95 s on 3.8 Flash, and about $0.018 against $0.023 per call minute). Swappable to `google/gemini-3.8-flash` with one env var. The Phase 3 text-test pass was recorded on 3.8 Flash.
 - STT `deepgram/nova-3`, voice `deepgram/aura-2`. Cheaper pair held in reserve.
 - CI runs no LLM calls.
 - Repo under your personal GitHub, private.

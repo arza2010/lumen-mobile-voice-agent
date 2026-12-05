@@ -56,7 +56,7 @@ async def test_tool_wrappers_run_the_real_logic_and_log_to_the_store(monkeypatch
     assert store.plan_changes == []                       # nothing recorded before the yes
     assert (await tool(agent, "confirm_plan_change")(None, "yes"))["status"] == "request_recorded"
     assert store.plan_changes[0]["status"] == "pending"   # a request, never applied
-    assert (await tool(agent, "check_outage")(None))["area"] == "Riverside"
+    assert (await tool(agent, "check_outage")(None))["area"] == "Indiranagar"
     assert (await tool(agent, "open_ticket")(None, "internet down"))["status"] == "ticket_opened"
     assert (await tool(agent, "create_handoff")(None, "caller_requested"))["status"] == "handoff_created"
     assert [t["name"] for t in store.tool_calls] == [
@@ -100,16 +100,31 @@ def test_greeting_says_what_the_agent_can_help_with():
 def test_model_is_pinned_not_auto(monkeypatch):
     monkeypatch.delenv("LLM_MODEL", raising=False)
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key-not-real")
-    assert model_name() == "google/gemini-3.8-flash"
+    assert model_name() == "google/gemini-3.1-flash-lite"
     llm = build_llm()
-    assert llm.model == "google/gemini-3.8-flash"
+    assert llm.model == "google/gemini-3.1-flash-lite"
     assert "auto" not in llm.model and "latest" not in llm.model
 
 
 def test_model_swaps_with_one_env_var(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key-not-real")
-    monkeypatch.setenv("LLM_MODEL", "google/gemini-3.1-flash-lite")
-    assert build_llm().model == "google/gemini-3.1-flash-lite"
+    monkeypatch.setenv("LLM_MODEL", "google/gemini-3.8-flash")
+    assert build_llm().model == "google/gemini-3.8-flash"
+
+
+def test_reasoning_effort_defaults_to_low_and_can_be_changed(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key-not-real")
+    seen = []
+    monkeypatch.setattr(agent_module.openai.LLM, "with_openrouter",
+                        classmethod(lambda cls, **kw: seen.append(kw) or object()))
+    monkeypatch.delenv("LLM_REASONING_EFFORT", raising=False)
+    build_llm()
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "high")
+    build_llm()
+    monkeypatch.setenv("LLM_REASONING_EFFORT", "")
+    build_llm()
+    assert [kw.get("reasoning_effort") for kw in seen] == ["low", "high", None]
+    assert all(kw["model"] == "google/gemini-3.1-flash-lite" for kw in seen)
 
 
 def test_unknown_provider_is_refused(monkeypatch):
@@ -254,3 +269,30 @@ def test_calls_are_marked_voice_or_text():
     _, text = new_call(store, greet=False, channel="text")
     assert store.calls[text.call_id]["channel"] == "text"
     assert store.calls[voice.call_id]["channel"] == "voice"
+
+
+# ---- the caller screen's demo list ----------------------------------------------------------------
+
+def test_web_demo_callers_match_the_mock_data():
+    """The public 'Try it' panel lists made-up callers. It must not drift from the agent's data."""
+    from mock_data import load_accounts
+    ts = (REPO / "web/lib/demo-callers.ts").read_text()
+    data = load_accounts()
+    shown = dict(re.findall(r"number: '(\d{8})',\s*name: '([^']+)'", ts))
+    # The "lookup breaks" scenario pairs a forced-failure number with any name; it is not an account.
+    shown = {n: name for n, name in shown.items() if n not in data["forced_failures"]}
+    assert shown == {n: a["name"] for n, a in data["accounts"].items()}
+    failures = re.findall(r"number: '(\d{8})',\s*effect:", ts)
+    assert sorted(failures) == sorted(data["forced_failures"])
+
+
+def test_every_shutdown_callback_is_a_coroutine_function():
+    """LiveKit awaits each shutdown callback. A lambda that returns a bool (task.cancel()) broke every call."""
+    import ast
+    tree = ast.parse((Path(__file__).resolve().parents[1] / "src/worker.py").read_text())
+    async_defs = {n.name for n in ast.walk(tree) if isinstance(n, ast.AsyncFunctionDef)}
+    registered = [c.args[0] for c in ast.walk(tree)
+                  if isinstance(c, ast.Call) and getattr(c.func, "attr", "") == "add_shutdown_callback"]
+    assert registered, "no shutdown callbacks found"
+    for arg in registered:
+        assert isinstance(arg, ast.Name) and arg.id in async_defs, ast.dump(arg)

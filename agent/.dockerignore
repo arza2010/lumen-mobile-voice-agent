@@ -1,0 +1,18 @@
+# Tests and local reports are not needed to run the agent.
+tests/
+reports/
+
+# Never ship secrets or local environments.
+.env
+.env.*
+.venv/
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Deploy files
+livekit.toml
+.DS_Store

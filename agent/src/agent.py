@@ -5,17 +5,24 @@ prompts.py and the tool logic lives in tools.py, so both can be read and tested 
 """
 import asyncio
 import os
+from typing import Awaitable, Callable
 from pathlib import Path
 
 from dotenv import load_dotenv
 from livekit.agents import Agent, RunContext, function_tool, inference
 from livekit.plugins import openai
 
+from cards import card_for
 from prompts import GREETING, INSTRUCTIONS
 from tools import CallContext, Tools
 
 # Pinned on purpose. Never "auto" and never a "-latest" alias (see PLAN.md section 2).
-DEFAULT_MODEL = "google/gemini-3.8-flash"
+# Chosen on 4 Dec 2026 after live voice calls 143 to 148: Flash-Lite answered about 40% sooner
+# than 3.8 Flash (median 1.22 s to the first word against 1.95 s) and costs less per minute.
+DEFAULT_MODEL = "google/gemini-3.1-flash-lite"
+# Limits hidden "thinking". Set LLM_REASONING_EFFORT to another level to change it, or to an
+# empty value to use the model's own default.
+DEFAULT_REASONING_EFFORT = "low"
 
 
 def load_env() -> None:
@@ -33,8 +40,8 @@ def build_llm():
     if provider == "openrouter":
         # Reads OPENROUTER_API_KEY. No fallback_models: one pinned model, so results are comparable.
         # LLM_REASONING_EFFORT (minimal, low, medium, high) limits hidden "thinking", which costs
-        # output tokens and time. Unset means the model's own default.
-        effort = os.environ.get("LLM_REASONING_EFFORT")
+        # output tokens. Unset means DEFAULT_REASONING_EFFORT. Empty means the model's own default.
+        effort = os.environ.get("LLM_REASONING_EFFORT", DEFAULT_REASONING_EFFORT)
         extra = {"reasoning_effort": effort} if effort else {}
         return openai.LLM.with_openrouter(model=model, **extra)
     if provider == "inference":
@@ -43,10 +50,22 @@ def build_llm():
 
 
 class LumenAgent(Agent):
-    def __init__(self, tools: Tools, *, greet: bool = True):
+    def __init__(self, tools: Tools, *, greet: bool = True,
+                 emit: Callable[[dict], Awaitable[None]] | None = None):
         super().__init__(instructions=INSTRUCTIONS)
         self.tools_logic = tools
         self._greet = greet
+        self._emit = emit  # sends a card to the caller's screen. None in tests.
+
+    async def _run_tool(self, name: str, *args) -> dict:
+        result = await asyncio.to_thread(getattr(self.tools_logic, name), *args)
+        card = card_for(name, result)
+        if card and self._emit:
+            try:
+                await self._emit(card)
+            except Exception as err:  # a screen problem must never break the call
+                print(f"[agent] card not sent: {type(err).__name__}")
+        return result
 
     async def on_enter(self) -> None:
         # R1. Text tests set greet=False and put GREETING into the chat history instead.
@@ -65,7 +84,7 @@ class LumenAgent(Agent):
             account_number: The 8-digit account number, digits only.
             name: The full name on the account, as the caller said it.
         """
-        return await asyncio.to_thread(self.tools_logic.lookup_account, account_number, name)
+        return await self._run_tool("lookup_account", account_number, name)
 
     @function_tool()
     async def propose_plan_change(self, context: RunContext, new_plan: str) -> dict:
@@ -75,7 +94,7 @@ class LumenAgent(Agent):
         Args:
             new_plan: The plan the caller wants, for example "5G Unlimited".
         """
-        return await asyncio.to_thread(self.tools_logic.propose_plan_change, new_plan)
+        return await self._run_tool("propose_plan_change", new_plan)
 
     @function_tool()
     async def confirm_plan_change(self, context: RunContext, decision: str) -> dict:
@@ -85,7 +104,7 @@ class LumenAgent(Agent):
         Args:
             decision: "yes" or "no".
         """
-        return await asyncio.to_thread(self.tools_logic.confirm_plan_change, decision)
+        return await self._run_tool("confirm_plan_change", decision)
 
     @function_tool()
     async def check_outage(self, context: RunContext, area: str | None = None) -> dict:
@@ -93,9 +112,9 @@ class LumenAgent(Agent):
         verified caller's own area is used.
 
         Args:
-            area: The area name the caller gave, for example "Riverside".
+            area: The area name the caller gave, for example "Indiranagar".
         """
-        return await asyncio.to_thread(self.tools_logic.check_outage, area)
+        return await self._run_tool("check_outage", area)
 
     @function_tool()
     async def open_ticket(self, context: RunContext, summary: str, area: str | None = None) -> dict:
@@ -105,7 +124,7 @@ class LumenAgent(Agent):
             summary: One short sentence on the problem.
             area: The area name. If left out, the verified caller's area is used.
         """
-        return await asyncio.to_thread(self.tools_logic.open_ticket, summary, area)
+        return await self._run_tool("open_ticket", summary, area)
 
     @function_tool()
     async def create_handoff(self, context: RunContext, reason: str, note: str = "") -> dict:
@@ -115,11 +134,11 @@ class LumenAgent(Agent):
             reason: One of caller_requested, caller_angry, out_of_scope_accepted, tool_failure_accepted.
             note: Optional extra detail for the team, one sentence.
         """
-        return await asyncio.to_thread(self.tools_logic.create_handoff, reason, note)
+        return await self._run_tool("create_handoff", reason, note)
 
 
-def new_call(store, *, force: str | None = None, greet: bool = True,
-             channel: str = "voice") -> tuple[LumenAgent, CallContext]:
+def new_call(store, *, force: str | None = None, greet: bool = True, channel: str = "voice",
+             emit: Callable[[dict], Awaitable[None]] | None = None) -> tuple[LumenAgent, CallContext]:
     """Start a call record and build the agent for it. channel is "text" for text-mode tests."""
     ctx = CallContext(call_id=store.start_call(channel))
-    return LumenAgent(Tools(store, ctx, force=force), greet=greet), ctx
+    return LumenAgent(Tools(store, ctx, force=force), greet=greet, emit=emit), ctx
