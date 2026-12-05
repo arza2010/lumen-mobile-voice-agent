@@ -66,7 +66,10 @@ class LumenAgent(Agent):
         end_call = EndCallTool(
             extra_description=END_CALL_NOTE,
             delete_room=True,
-            end_instructions="Say one short goodbye sentence to the caller.",
+            end_instructions=(
+                "Say one warm goodbye of at most two short sentences: thank the caller "
+                "for calling Lumen Mobile and wish them a good day. Do not offer more help."
+            ),
             ignore_on_enter=True,  # never during the greeting
         )
         super().__init__(instructions=INSTRUCTIONS, tools=end_call.tools)
