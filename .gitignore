@@ -23,3 +23,37 @@ claude-code-start-prompt.md
 
 # the demo video work stays on this machine only
 video/
+
+# local tool and editor settings
+.claude/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+
+# logs and run output
+*.log
+logs/
+*.out
+
+# caches and build output
+.ruff_cache/
+.mypy_cache/
+.turbo/
+.coverage
+htmlcov/
+coverage/
+dist/
+build/
+*.egg-info/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated media and scratch files
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.tmp
+*.bak
