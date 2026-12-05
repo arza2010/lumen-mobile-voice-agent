@@ -29,7 +29,9 @@
   height: 22px;
   background: var(--ink);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 5px var(--ochre), inset 0 0 0 9px var(--ink);
+  box-shadow:
+    inset 0 0 0 5px var(--ochre),
+    inset 0 0 0 9px var(--ink);
 }
 .dash .m-tabs {
   display: flex;
@@ -50,7 +52,7 @@
   padding: 6px 14px;
   text-decoration: none;
   cursor: pointer;
-  min-height: 40px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -411,7 +413,7 @@
 .dash .m-assume,
 .dash .m-measured {
   font-style: normal;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   padding: 0 6px;
   border: 2px solid var(--ink);
@@ -1049,7 +1051,7 @@
   display: block;
   margin-top: 6px;
   accent-color: var(--ink);
-  height: 28px;
+  height: 44px;
 }
 .dash .m-chart {
   margin: 4px 0 14px;
@@ -1269,7 +1271,7 @@
 .dash .m-rp-scrub input {
   flex: 1;
   accent-color: var(--ink);
-  height: 28px;
+  height: 44px;
 }
 .dash .m-rp-time {
   font-weight: 700;
@@ -1369,4 +1371,36 @@
   to {
     background-position: 14px 0;
   }
+}
+
+/* ---------- design pass: readable sizes, larger targets, red that can be read ---------- */
+.dash {
+  /* The plain alarm red is 2.9 to 1 on ochre, too faint for small text. This one is 4.9 to 1. */
+  --alarm-ink: #8f1f0e;
+}
+.dash .m-wf-head b.bad {
+  color: var(--alarm-ink);
+}
+.dash .m-brand {
+  min-height: 44px;
+}
+.dash .m-feed-list li > a,
+.dash .m-q-meta a,
+.dash .m-back a,
+.dash .banner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.dash .m-did li small {
+  font-size: 12px;
+}
+.dash .ibtn,
+.dash .dash-btn {
+  min-height: 44px;
+}
+.dash .m-more summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }

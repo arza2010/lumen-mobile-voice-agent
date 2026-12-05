@@ -283,7 +283,7 @@ function CallScreen({ arm }: { arm: (open: boolean) => void }) {
           <div className="col">
             {phase === 'after' && (
               <section className="panel after" aria-labelledby="after-h">
-                <h2 id="after-h">Call ended</h2>
+                <h1 id="after-h">Call ended</h1>
                 <p>
                   {cards.some((c) => c.kind === 'handoff')
                     ? 'The agent passed a summary to the team.'

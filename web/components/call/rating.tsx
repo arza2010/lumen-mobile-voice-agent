@@ -32,7 +32,7 @@ export function Rating({ callId }: { callId: number }) {
 
   return (
     <div className="rate">
-      <h3 id="rate-h">How was this call?</h3>
+      <h2 id="rate-h">How was this call?</h2>
       <div className="rate-row" role="group" aria-labelledby="rate-h">
         {WORDS.map((word, i) => (
           <button
@@ -51,7 +51,7 @@ export function Rating({ callId }: { callId: number }) {
       <p className="fine" role="status">
         {error ??
           (value === null
-            ? 'Saved for the manager dashboard. This is a demo, so it is just for testing.'
+            ? 'Optional. Your rating goes to the manager dashboard. This is a demo, so it is only for testing.'
             : `Thanks. You gave it ${value} out of 5. Tap another number to change it.`)}
       </p>
     </div>

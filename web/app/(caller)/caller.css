@@ -95,7 +95,8 @@
   letter-spacing: -0.035em;
   line-height: 1;
 }
-.caller h2 {
+.caller h2,
+.caller .after h1 {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -513,7 +514,9 @@
 .caller .scn-card.on {
   background: var(--ink);
   color: var(--ochre);
-  box-shadow: 4px 4px 0 var(--ochre), 4px 4px 0 4px var(--ink);
+  box-shadow:
+    4px 4px 0 var(--ochre),
+    4px 4px 0 4px var(--ink);
 }
 .caller .scn-card:has(input:focus-visible) {
   outline: 4px solid var(--ink);
@@ -1019,7 +1022,6 @@
   }
 }
 
-
 /* ---------- the front page: a dial screen, call first ---------- */
 .caller .dialer {
   max-width: 680px;
@@ -1101,7 +1103,7 @@
   padding-top: 16px;
   border-top: 3px solid var(--ink);
 }
-.caller .rate h3 {
+.caller .rate h2 {
   font-size: 18px;
   margin-bottom: 10px;
 }
@@ -1147,4 +1149,29 @@
 }
 .caller .rate .fine {
   margin-top: 10px;
+}
+
+/* ---------- design pass: larger targets without a taller header ---------- */
+.caller .top-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+.caller .more summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.caller .btn {
+  line-height: 1.2;
+}
+@media (max-width: 560px) {
+  /* On a phone the header is the name and the dashboard link, nothing wraps. */
+  .caller .top-sub {
+    display: none;
+  }
+  .caller .top-link {
+    white-space: nowrap;
+  }
 }

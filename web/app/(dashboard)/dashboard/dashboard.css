@@ -141,7 +141,7 @@
 }
 .dash .tag {
   display: inline-block;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   border: 2px solid var(--ink);
   padding: 0 6px;
@@ -201,7 +201,7 @@
   top: -4px;
   background: var(--alarm);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   width: 17px;
   height: 17px;
@@ -500,7 +500,7 @@
   top: -4px;
   background: var(--alarm);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   min-width: 18px;
   height: 18px;

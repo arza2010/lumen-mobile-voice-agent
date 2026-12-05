@@ -142,7 +142,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
     (data.sampleCounts.tests ? 1 : 0);
 
   return (
-    <div className="dash-wrap">
+    <main className="dash-wrap">
       <IconSprite />
       <div className="top">
         <b>Under the hood: every call, speed per step, credits and tests</b>
@@ -183,7 +183,7 @@ export function Dashboard({ data }: { data: DashboardData }) {
       </div>
 
       <TestsPanel data={data} />
-    </div>
+    </main>
   );
 }
 
